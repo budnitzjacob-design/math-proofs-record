@@ -1,0 +1,80 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.82in,bottom=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Single-deletion robustness under instant runoff}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.2pt}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\newtheorem*{theorem}{Theorem}
+\hypersetup{pdftitle={A sharp precinct-size threshold for deletion-robust reinforcement failure under instant runoff}}
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+  {\LARGE\bfseries A sharp precinct-size threshold for\par
+  deletion-robust reinforcement failure\par
+  under instant runoff\par}
+\end{center}
+\begin{abstract}\noindent
+How small can two equally large electorates be if they elect the same candidate separately, elect a rival together, and retain this discrepancy after the loss of any single ballot? For three candidates and complete rankings, the minimum is fourteen voters per precinct. We exhibit the ballots and prove the lower bound using only a deletion of a first-preference ballot for the common winner in each precinct. The result holds whether a strict first-round majority ends the count immediately or the count always proceeds to a runoff.
+\end{abstract}
+
+\section*{The question}
+Each ballot strictly ranks $A,B,C$. Under instant-runoff voting (IRV), the candidate with the fewest first preferences is eliminated and each ballot goes to its preferred finalist. We require a unique elimination and a strict final majority whenever those decisions are reached. We consider both the rule that always counts to two finalists and the rule that stops upon a strict first-round majority.
+
+Call a pair of initially equal precincts a \emph{deletion-robust reinforcement failure} if $A$ wins each precinct and a rival wins their union, both before and after the removal of any one existing ballot from either precinct. The original partition is fixed throughout. Only the affected precinct loses a voter, and the same voter is removed from the union. The definition permits either rival to win the union on each recount.
+
+\begin{theorem}
+Under either rule, the smallest common initial size of a pair exhibiting a deletion-robust reinforcement failure is $14$.
+\end{theorem}
+
+\noindent\textit{Construction.}
+The table gives the multiplicities of each ranking, read from best to worst.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Precinct & $ABC$ & $ACB$ & $BAC$ & $BCA$ & $CAB$ & $CBA$ & Total\\
+\midrule
+North & 7 & 0 & 1 & 0 & 0 & 6 & 14\\
+South & 5 & 0 & 0 & 6 & 3 & 0 & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+North eliminates $B$ and elects $A$ over $C$, $8$ to $6$. South eliminates $C$ and elects $A$ over $B$, also $8$ to $6$. In the pooled count the first preferences are $(12,7,9)$ for $(A,B,C)$. Six of the seven $B$ ballots transfer to $C$, who wins $15$ to $13$. In all three counts the first loser trails each survivor by at least two votes. Each final margin is also two. Removing one ballot changes each relevant difference by at most one, so all three winners survive the deletion. Any early majority agrees with the corresponding runoff winner.
+
+\medskip
+\noindent\textit{Relation to earlier examples.}
+Brandt, Matth\"aus and Saile found an unrestricted three-candidate reinforcement failure with $13$ voters in total, split $8+5$ \cite[\S4.3]{brandt}. Unger's Example~8, credited to Warren Smith, uses two precincts of $13$ each \cite{unger}. Removing one $CBA$ ballot changes the first precinct's $7$--$6$ result for $B$ into a tie. McCune and Wilson characterize reinforcement-producing partitions and suggest studying similarly sized subelectorates \cite[\S\S3,8]{mccune}. Here the extremal condition is persistence under every single deletion with a fixed initially equal partition.
+
+\newpage
+\section*{The lower bound}
+Suppose that $n\le13$ voters in each precinct give a deletion-robust failure. The cases $n=0,1$ are impossible because an empty count has no winner. For $2\le n\le 13$, define
+\[
+  s=\lceil n/2\rceil+1,\qquad r=n-s=\lfloor n/2\rfloor-1.
+\]
+In one precinct let $a$ count the original $A$-first ballots. Since a winner must have a majority or outlast a uniquely eliminated rival, $a>0$. Delete an $A$-first ballot. By hypothesis $A$ still wins.
+
+\paragraph{First preferences.} Each rival keeps its original first votes. A uniquely eliminated rival has fewer votes than either survivor. A defeated finalist or a rival of a first-round majority winner has less than half of the $n-1$ votes. Hence each rival originally had at most $r$ first votes, the greatest integer strictly below $(n-1)/2$.
+
+We claim that $a\ge r$. If $A$ has an immediate majority after deletion then $a\ge s$. Otherwise the eliminated rival, trailing $a-1$ strictly, has at most $a-2$ first votes. Consequently $n\le a+(a-2)+r$ and $2a\ge n-r+2$. For $n=2k$ or $2k+1$, the difference $(n-r+2)-2(r-1)$ is respectively $7-k$ or $8-k$. Since $k\le6$, we obtain $a\ge r$.
+
+\paragraph{The pooled contest.} In each original precinct $A$ has at least as many first preferences as either rival. Hence $A$ cannot be uniquely eliminated in the pool. Neither rival has a pooled first-round majority, since each has at most $2r<n$ votes. Relabel the rivals so that $C$ wins the pooled runoff after $B$ is eliminated.
+
+Examine the two local counts used above, each with one $A$-first ballot removed. If both counts eliminated $C$, then $C$ initially had strictly fewer first preferences than $B$ in each precinct. Restoring the two $A$ ballots leaves those inequalities unchanged, making the pooled elimination of $B$ impossible. Thus in at least one local count either $A$ wins immediately by majority or $A$ defeats $C$ after $B$ is eliminated. In either case, at least $\lceil n/2\rceil$ of the $n-1$ remaining ballots prefer $A$ to $C$. Including the removed ballot gives at least $s$ such votes there. The other precinct contributes at least its $a\ge r$ original $A$-first votes. Together these give $A$ at least $s+r=n$ votes against $C$ out of $2n$. This contradicts a decisive pooled win for $C$.\hfill$\square$
+
+\paragraph{Verification.} The Lean~4 file \texttt{Precinct.lean} encodes the six ranking counts as natural numbers. Its theorem \texttt{Precinct.minimum} proves the least-size statement above for both stopping rules. An independent ballot-by-ballot counter replays the example before deletion and after each of the $28$ possible individual deletions.
+
+\begin{thebibliography}{9}\small
+\bibitem{brandt} F.~Brandt, M.~Matth\"aus and C.~Saile. Minimal voting paradoxes. \emph{Journal of Theoretical Politics} \textbf{34} (2022), 527--551. \href{https://doi.org/10.1177/09516298221122104}{doi:10.1177/09516298221122104}.
+\bibitem{unger} S.~H.~Unger. Instant runoff voting: looks good---but look again. Columbia University, 2007, Example~8. \url{https://www.cs.columbia.edu/~unger/articles/irv.html}.
+\bibitem{mccune} D.~McCune and J.~Wilson. Instant runoff voting and the reinforcement paradox. \emph{Mathematical Social Sciences} \textbf{143} (2026), 102563. \href{https://doi.org/10.1016/j.mathsocsci.2026.102563}{doi:10.1016/j.mathsocsci.2026.102563}.
+\end{thebibliography}
+\end{document}
