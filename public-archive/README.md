@@ -67,6 +67,8 @@ The Lean supplements for [arbor cap](lean-verification/arbor-cap-lean-supplement
 
 The Lean supplements for [arbor cap](lean-verification/arbor-cap-lean-supplement.zip), [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip), [dependency variance](lean-verification/dependency-variance-lean-supplement.zip), [clique probes](lean-verification/clique-probes-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/c96a536443bab25335b741e5c21a89ed1876237e).
 
+The Lean supplements for [dependency variance](lean-verification/dependency-variance-lean-supplement.zip), [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip), [arbor cap](lean-verification/arbor-cap-lean-supplement.zip), [clique probes](lean-verification/clique-probes-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/6edc07ae9584ecc6ca925cd3300a5aa8c58d93a3).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
