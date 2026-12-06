@@ -35,6 +35,8 @@ The Lean supplements for [proof 4](lean-verification/proof-4-lean-supplement.zip
 
 The Lean supplements for [product bounds](lean-verification/product-bounds-lean-supplement.zip), [tree reachability](lean-verification/tree-reachability-lean-supplement.zip), [cubic cycles](lean-verification/cubic-cycles-lean-supplement.zip), [radix partitions](lean-verification/radix-partitions-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/fcf5717a809973fa699777b2d1c8f473170bc270).
 
+The Lean supplements for [nonchalant](lean-verification/nonchalant-lean-supplement.zip), [alternating tier](lean-verification/alternating-tier-lean-supplement.zip), [diversity jump](lean-verification/diversity-jump-lean-supplement.zip), [epenthesis star free](lean-verification/epenthesis-star-free-lean-supplement.zip), [arbor cap](lean-verification/arbor-cap-lean-supplement.zip), [ejr counting](lean-verification/ejr-counting-lean-supplement.zip), [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip), [binomial smoothing](lean-verification/binomial-smoothing-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/5775c0862c71ed4ba1b17364f3b43b6092499ab3).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
