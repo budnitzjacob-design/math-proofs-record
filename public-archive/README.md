@@ -5,6 +5,8 @@ Consult the individual proof entries and manuscripts for the proof scope, author
 
 The [claim-level Lean verification register](https://jacobbudnitz.com/math-proof-lean.html) covers all 143 entries at [the reviewed site revision](https://github.com/budnitzjacob-design/portfolio/tree/687bbd3e7ccb330c440038d842fafbf0c03a4cb4). The [replay record](lean-verification/replay-record.zip) gives source hashes, theorem statements, transitive axioms and finite certificate outcomes. Five supplementary source packages cover the [double star](lean-verification/double-star.zip), [edge-Wiener index](lean-verification/edge-wiener.zip), [triangular cylinders](lean-verification/triangle-cylinder.zip), [two-hole tori](lean-verification/two-hole-torus.zip) and [three-hole triangular tori](lean-verification/triangular-torus.zip). The file checksums here cover the reviewed manuscripts and proof sources.
 
+The [freehedron Lean supplement](lean-verification/chapoton-freehedron.zip) proves the existence assertion of Chapoton’s Conjecture 9.2 in every positive dimension. The compatible site edition is [this release](https://github.com/budnitzjacob-design/portfolio/commit/bea3d635a66c402cd2bc49429c2d4b381746a875).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
