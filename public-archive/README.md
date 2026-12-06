@@ -3,6 +3,8 @@
 This snapshot preserves the PDFs and linked verification ZIPs from the public proof index.
 Consult the individual proof entries and manuscripts for the proof scope, author contributions, and priority assessments.
 
+The [claim-level Lean verification register](https://jacobbudnitz.com/math-proof-lean.html) covers all 143 entries at [the reviewed site revision](https://github.com/budnitzjacob-design/portfolio/tree/491e46452557fdb6d411f4ea2d94493a15c765e9). The [replay record](lean-verification/replay-record.zip) gives source hashes, theorem statements, transitive axioms and finite certificate outcomes. Five supplementary source packages cover the [double star](lean-verification/double-star.zip), [edge-Wiener index](lean-verification/edge-wiener.zip), [triangular cylinders](lean-verification/triangle-cylinder.zip), [two-hole tori](lean-verification/two-hole-torus.zip) and [three-hole triangular tori](lean-verification/triangular-torus.zip). The file checksums here cover the reviewed manuscripts and proof sources.
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
