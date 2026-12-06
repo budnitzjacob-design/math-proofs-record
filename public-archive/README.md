@@ -23,6 +23,8 @@ The partial Lean supplements for [arbor cap](lean-verification/arbor-cap-lean-su
 
 The partial Lean supplements for [radix partitions](lean-verification/radix-partitions-lean-supplement.zip), [binomial smoothing](lean-verification/binomial-smoothing-lean-supplement.zip), [clique probes](lean-verification/clique-probes-lean-supplement.zip), [hook threshold](lean-verification/hook-threshold-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/35efebb9161ccd06ef113d96dde7dbef2d7cd44d).
 
+The Lean supplements for [tree reachability](lean-verification/tree-reachability-lean-supplement.zip), [binomial smoothing](lean-verification/binomial-smoothing-lean-supplement.zip), [radix partitions](lean-verification/radix-partitions-lean-supplement.zip), [clique probes](lean-verification/clique-probes-lean-supplement.zip), [hook threshold](lean-verification/hook-threshold-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/cccf87e4813ccd1580592dce72f3e063329cd917).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
