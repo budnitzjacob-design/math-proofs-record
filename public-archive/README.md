@@ -55,6 +55,8 @@ The Lean supplements for [tree tier independence](lean-verification/tree-tier-in
 
 The Lean supplements for [spider thresholds](lean-verification/spider-thresholds-lean-supplement.zip), [tier sample exponent](lean-verification/tier-sample-exponent-lean-supplement.zip), [litt moment transfer](lean-verification/litt-moment-transfer-lean-supplement.zip), [proof 3](lean-verification/proof-3-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/c1cf6ed4244d26486238fc15eaf430ed4b01b2be).
 
+The Lean supplements for [ejr parameter](lean-verification/ejr-parameter-lean-supplement.zip), [cooling kites](lean-verification/cooling-kites-lean-supplement.zip), [theta substitution cooling](lean-verification/theta-substitution-cooling-lean-supplement.zip), [private leaf cooling](lean-verification/private-leaf-cooling-lean-supplement.zip), [diameter three](lean-verification/diameter-three-lean-supplement.zip), [minimum hop grid](lean-verification/minimum-hop-grid-lean-supplement.zip), [additive discretization](lean-verification/additive-discretization-lean-supplement.zip), [reset memory efficiency](lean-verification/reset-memory-efficiency-lean-supplement.zip), [litt moment transfer](lean-verification/litt-moment-transfer-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/b9f67c70c1234f2a9d880cdc98850eaee735c717).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
