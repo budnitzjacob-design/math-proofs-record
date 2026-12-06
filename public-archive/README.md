@@ -17,6 +17,8 @@ The [colored radix partition supplement](lean-verification/radix-partitions-lean
 
 The partial Lean supplements for [radix partitions](lean-verification/radix-partitions-lean-supplement.zip), [arbor tilting](lean-verification/arbor-tilting-lean-supplement.zip), [binomial smoothing](lean-verification/binomial-smoothing-lean-supplement.zip), [clique probes](lean-verification/clique-probes-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/261b6476bb7ff8a87a48f515c520b91940ddcecd).
 
+The partial Lean supplements for [radix partitions](lean-verification/radix-partitions-lean-supplement.zip), [arbor tilting](lean-verification/arbor-tilting-lean-supplement.zip), [binomial smoothing](lean-verification/binomial-smoothing-lean-supplement.zip), [clique probes](lean-verification/clique-probes-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/4e34917e9a530786d7ac1bee9412980aebf11df6).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
