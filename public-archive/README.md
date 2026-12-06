@@ -59,6 +59,8 @@ The Lean supplements for [ejr parameter](lean-verification/ejr-parameter-lean-su
 
 The Lean supplements for [polluted grid deadlines](lean-verification/polluted-grid-deadlines-lean-supplement.zip), [axial ray deadlines](lean-verification/axial-ray-deadlines-lean-supplement.zip), [ilt cooling stability](lean-verification/ilt-cooling-stability-lean-supplement.zip), [petersen cooling threshold](lean-verification/petersen-cooling-threshold-lean-supplement.zip), [kotlar ziv](lean-verification/kotlar-ziv-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/05af125c1f5ec5091904fe600cd409df75036c18).
 
+The Lean supplements for [uniform threshold](lean-verification/uniform-threshold-lean-supplement.zip), [ejr counting](lean-verification/ejr-counting-lean-supplement.zip), [tree substitution decision](lean-verification/tree-substitution-decision-lean-supplement.zip), [nonmonotone cooling spines](lean-verification/nonmonotone-cooling-spines-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/65f21dcee5142a1ec5340e8abb4447a52f14d04a).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
