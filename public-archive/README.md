@@ -47,6 +47,8 @@ The Lean supplements for [bpe two slot cut](lean-verification/bpe-two-slot-cut-l
 
 The Lean supplements for [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip), [spider jumps](lean-verification/spider-jumps-lean-supplement.zip), [coherent paths](lean-verification/coherent-paths-lean-supplement.zip), [shared subtrees](lean-verification/shared-subtrees-lean-supplement.zip), [exchange leaf rank](lean-verification/exchange-leaf-rank-lean-supplement.zip), [ejr counting](lean-verification/ejr-counting-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/283a16a5d8eb7b412b41c04f61498f00320ef3af).
 
+The Lean supplements for [substitution output moduli](lean-verification/substitution-output-moduli-lean-supplement.zip), [narrow tier sample length](lean-verification/narrow-tier-sample-length-lean-supplement.zip), [shared subtrees](lean-verification/shared-subtrees-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/fcb7ddd7460705ba5205bfff59bbe35cfc994eac).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
