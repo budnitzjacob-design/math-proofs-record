@@ -43,6 +43,8 @@ The Lean supplements for [information profile collision](lean-verification/infor
 
 The Lean supplements for [arbor tilting](lean-verification/arbor-tilting-lean-supplement.zip), [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip), [learning output tiers](lean-verification/learning-output-tiers-lean-supplement.zip), [ejr counting](lean-verification/ejr-counting-lean-supplement.zip), [dependency variance](lean-verification/dependency-variance-lean-supplement.zip), [clique probes](lean-verification/clique-probes-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/8f9ee5f8b9efd6d2cfc3bdb4378450f43d0319a1).
 
+The Lean supplements for [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip), [tree reachability](lean-verification/tree-reachability-lean-supplement.zip), [dependency variance](lean-verification/dependency-variance-lean-supplement.zip), [hook threshold](lean-verification/hook-threshold-lean-supplement.zip), [spider jumps](lean-verification/spider-jumps-lean-supplement.zip), [clique probes](lean-verification/clique-probes-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/20715301e7bab66b9d25febd3cab25137f68d98d).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
