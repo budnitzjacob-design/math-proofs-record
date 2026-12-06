@@ -11,6 +11,8 @@ The [plactic cutoff Lean supplement](lean-verification/plactic-cutoff.zip) check
 
 The partial Lean supplements check the marked accordion faces and Möbius transform for the [arbor cap fans](lean-verification/arbor-cap-lean-supplement.zip), the closed-record bijection for [arbor tilting](lean-verification/arbor-tilting-lean-supplement.zip), and the first unequal horizon and later coefficient bounds for [Litt’s game](lean-verification/finite-litt-lean-supplement.zip). Each package names the remaining gaps. See the [site release](https://github.com/budnitzjacob-design/portfolio/commit/da11b72fc6eb31a2c18d9ba0a274c8d040746c05).
 
+The expanded [Litt Lean supplement](lean-verification/finite-litt-lean-supplement.zip) checks the full winner ordering for alphabets with at least three letters and the exact self-overlap kernel. The binary case and half-probability corollary retain partial coverage. See the [site release](https://github.com/budnitzjacob-design/portfolio/commit/76c411abd499e0f9d9be6de5f816f113bfaaa1cb).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
