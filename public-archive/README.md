@@ -15,6 +15,8 @@ The [Litt Lean supplement](lean-verification/finite-litt-lean-supplement.zip) ve
 
 The [colored radix partition supplement](lean-verification/radix-partitions-lean-supplement.zip) verifies the full binary classification at every positive index. It also checks the mixed-radix coefficient and determinant identities, cumulant bounds, principal Gaussian determinant integral, nonprincipal peak masses, and satellite signs. The full mixed-radix determinant asymptotic, total-positivity classification, and critical-multiplicity limit remain open in Lean. See the [site release](https://github.com/budnitzjacob-design/portfolio/commit/7e1137a26a9965f0f7d6bd2499fee8a7d0f815f6).
 
+The partial Lean supplements for [radix partitions](lean-verification/radix-partitions-lean-supplement.zip), [arbor tilting](lean-verification/arbor-tilting-lean-supplement.zip), [binomial smoothing](lean-verification/binomial-smoothing-lean-supplement.zip), [clique probes](lean-verification/clique-probes-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/261b6476bb7ff8a87a48f515c520b91940ddcecd).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
