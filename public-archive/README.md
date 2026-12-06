@@ -156,3 +156,9 @@ The binary subspace deletion note is archived from [site revision 50d274e](https
 | [theta-substitution-cooling](https://jacobbudnitz.com/math-proof.html#theta-substitution-cooling) | [theta-substitution-cooling.pdf](manuscripts/theta-substitution-cooling.pdf) | [theta-substitution-cooling.zip](manuscripts/sources/theta-substitution-cooling.zip) |
 | [two-point-grip](https://jacobbudnitz.com/math-proof.html#two-point-grip) | [two-point-grip.pdf](manuscripts/two-point-grip.pdf) | [two-point-grip.zip](manuscripts/sources/two-point-grip.zip) |
 | [uniform-hypercomb-modes](https://jacobbudnitz.com/math-proof.html#uniform-hypercomb-modes) | [uniform-hypercomb-modes.pdf](manuscripts/uniform-hypercomb-modes.pdf) | [uniform-hypercomb-modes.zip](manuscripts/sources/uniform-hypercomb-modes.zip) |
+
+## Editorial disclosure revision, December 6, 2026
+
+The [website revision 45575e8](https://github.com/budnitzjacob-design/portfolio/commit/45575e886f08e27be98679708f2a407635753896) updates 97 reading editions and their companion packages. Each new statement distinguishes documented research and editorial contributions from work performed with OpenAI Codex. The mathematical text, references and proof and replay inputs are preserved.
+
+Run `shasum -a 256 -c SHA256SUMS` from the repository root to verify the dispersed files in this revision. Download the ZIP linked beside a paper for the project’s proof sources and replay instructions. The PDF comparison covers the editorial change. The archived verification reports retain their original scope.
