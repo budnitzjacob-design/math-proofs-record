@@ -31,6 +31,8 @@ The Lean supplements for [regular jumps](lean-verification/regular-jumps-lean-su
 
 The Lean supplements for [radix partitions](lean-verification/radix-partitions-lean-supplement.zip), [diversity jump](lean-verification/diversity-jump-lean-supplement.zip), [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip), [dependency variance](lean-verification/dependency-variance-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/7ff317bb16b4469782c8ab5f2f9b9e2d4154ea67).
 
+The Lean supplements for [proof 4](lean-verification/proof-4-lean-supplement.zip), [radix partitions](lean-verification/radix-partitions-lean-supplement.zip), [diversity jump](lean-verification/diversity-jump-lean-supplement.zip), [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip), [dependency variance](lean-verification/dependency-variance-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/d8be093c6110ab446a6a894ec1bc1722450f0545).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
