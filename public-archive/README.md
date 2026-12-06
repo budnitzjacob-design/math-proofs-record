@@ -9,6 +9,8 @@ The [freehedron Lean supplement](lean-verification/chapoton-freehedron.zip) prov
 
 The [plactic cutoff Lean supplement](lean-verification/plactic-cutoff.zip) checks the full centralizer theorem and its sharpness in every rank, including the correspondence with literal Schensted insertion. See the [site release](https://github.com/budnitzjacob-design/portfolio/commit/c74965558be61dea9066beb8b3b70a9e8249fd9d).
 
+The partial Lean supplements check the marked accordion faces and Möbius transform for the [arbor cap fans](lean-verification/arbor-cap-lean-supplement.zip), the closed-record bijection for [arbor tilting](lean-verification/arbor-tilting-lean-supplement.zip), and the first unequal horizon and later coefficient bounds for [Litt’s game](lean-verification/finite-litt-lean-supplement.zip). Each package names the remaining gaps. See the [site release](https://github.com/budnitzjacob-design/portfolio/commit/da11b72fc6eb31a2c18d9ba0a274c8d040746c05).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
