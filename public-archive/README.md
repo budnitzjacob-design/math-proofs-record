@@ -13,7 +13,7 @@ The partial Lean supplements check the marked accordion faces and Möbius transf
 
 The [Litt Lean supplement](lean-verification/finite-litt-lean-supplement.zip) verifies all three clauses of the winner-ordering theorem over finite uniform alphabets and the strict half-probability bound when the specified overlap rows or columns agree. See the [site release](https://github.com/budnitzjacob-design/portfolio/commit/e89a6a94e7fc1c46ed7f8db3374908f8754ab3b3).
 
-The [colored radix partition supplement](lean-verification/radix-partitions-lean-supplement.zip) verifies the full binary classification at every positive index. It also checks the mixed-radix coefficient and determinant identities, cumulant bounds, principal Gaussian integral limit, and satellite signs. The remaining mixed-radix asymptotic and strict total-positivity classification remain partial in Lean. See the [site release](https://github.com/budnitzjacob-design/portfolio/commit/86bf97567fae391dd38d66e04d644f5e6da501cf).
+The [colored radix partition supplement](lean-verification/radix-partitions-lean-supplement.zip) verifies the full binary classification at every positive index. It also checks the mixed-radix coefficient and determinant identities, cumulant bounds, principal Gaussian determinant integral, nonprincipal peak masses, and satellite signs. The full mixed-radix determinant asymptotic, total-positivity classification, and critical-multiplicity limit remain open in Lean. See the [site release](https://github.com/budnitzjacob-design/portfolio/commit/7e1137a26a9965f0f7d6bd2499fee8a7d0f815f6).
 
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
