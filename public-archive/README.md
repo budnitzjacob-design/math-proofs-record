@@ -81,6 +81,8 @@ The Lean supplements for [ilt cooling stability](lean-verification/ilt-cooling-s
 
 The Lean supplements for [arbor cap](lean-verification/arbor-cap-lean-supplement.zip), [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip), [exchange leaf rank](lean-verification/exchange-leaf-rank-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/05fc3cab625e85cb7e0474f98a2a1225d2583be3).
 
+The Lean supplements for [arbor cap](lean-verification/arbor-cap-lean-supplement.zip), [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/6376cac75c89f3216838a0a73242e1429c8e24b6).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
