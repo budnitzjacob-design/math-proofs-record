@@ -12,8 +12,11 @@ The two matroid notes added on December 6 are archived from [site revision e24ef
 
 The binary correlation note is archived from [site revision 1aa5c18](https://github.com/budnitzjacob-design/portfolio/commit/1aa5c189e74a4d49a4a898720f4837a2494598ee).
 
+The binary subspace deletion note is archived from [site revision 50d274e](https://github.com/budnitzjacob-design/portfolio/commit/50d274e51e961a2cbecfb5f700004a9464270003).
+
 | Proof entry | Manuscript | Verification files |
 | --- | --- | --- |
+| [Binary subspace deletion](https://jacobbudnitz.com/math-proof.html#bose-burton-deletion) | [PDF](manuscripts/bose-burton-deletion.pdf) | [Verification package](manuscripts/sources/bose-burton-deletion.zip) |
 | [Binary matroid correlation](https://jacobbudnitz.com/math-proof.html#binary-correlation) | [PDF](manuscripts/binary-correlation.pdf) | [Verification package](manuscripts/sources/binary-correlation.zip) |
 | [extremal-direct-sums](https://jacobbudnitz.com/math-proof.html#extremal-direct-sums) | [PDF](manuscripts/extremal-direct-sums.pdf) | [Verification package](manuscripts/sources/extremal-direct-sums.zip) |
 | [kotlar-ziv](https://jacobbudnitz.com/math-proof.html#kotlar-ziv) | [PDF](manuscripts/kotlar-ziv.pdf) | [Verification package](manuscripts/sources/kotlar-ziv.zip) |
