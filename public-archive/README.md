@@ -7,6 +7,8 @@ The [claim-level Lean verification register](https://jacobbudnitz.com/math-proof
 
 The [freehedron Lean supplement](lean-verification/chapoton-freehedron.zip) proves both Chapoton’s Conjecture 9.2 and the complete classification of matching corners in all positive dimensions. The source and proof receipts are in [the site release](https://github.com/budnitzjacob-design/portfolio/commit/3ee101b0de71385750bbef38043188871fc3f50b).
 
+The [plactic cutoff Lean supplement](lean-verification/plactic-cutoff.zip) checks the full centralizer theorem and its sharpness in every rank, including the correspondence with literal Schensted insertion. See the [site release](https://github.com/budnitzjacob-design/portfolio/commit/c74965558be61dea9066beb8b3b70a9e8249fd9d).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
