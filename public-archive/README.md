@@ -85,6 +85,8 @@ The Lean supplements for [arbor cap](lean-verification/arbor-cap-lean-supplement
 
 The Lean supplements for [arbor cap](lean-verification/arbor-cap-lean-supplement.zip), [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip), [ejr voters](lean-verification/ejr-voters-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/701d82c981f081cad5e32411dc98375bd6dae64e).
 
+The Lean supplements for [ejr voters](lean-verification/ejr-voters-lean-supplement.zip), [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/6b0f33041077a9178a770222d655ae99f54d3bc7).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
