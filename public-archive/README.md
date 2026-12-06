@@ -61,6 +61,8 @@ The Lean supplements for [polluted grid deadlines](lean-verification/polluted-gr
 
 The Lean supplements for [uniform threshold](lean-verification/uniform-threshold-lean-supplement.zip), [ejr counting](lean-verification/ejr-counting-lean-supplement.zip), [tree substitution decision](lean-verification/tree-substitution-decision-lean-supplement.zip), [nonmonotone cooling spines](lean-verification/nonmonotone-cooling-spines-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/65f21dcee5142a1ec5340e8abb4447a52f14d04a).
 
+The Lean supplements for [bpe two slot cut](lean-verification/bpe-two-slot-cut-lean-supplement.zip), [arbor cap](lean-verification/arbor-cap-lean-supplement.zip), [clique probes](lean-verification/clique-probes-lean-supplement.zip), [shared subtrees](lean-verification/shared-subtrees-lean-supplement.zip) record the checked declarations and remaining proofs. [Site release](https://github.com/budnitzjacob-design/portfolio/commit/c0c4263f77091972ba9b0f7ca8910780efa0b4a8).
+
 [Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
