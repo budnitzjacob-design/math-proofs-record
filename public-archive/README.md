@@ -8,8 +8,12 @@ Consult the individual proof entries and manuscripts for the proof scope, author
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
 Open each package for its own proof sources, instructions, and certificates. The archive integrity check does not rerun the individual proofs.
 
+The two matroid notes added on December 6 are archived from [site revision e24ef2f](https://github.com/budnitzjacob-design/portfolio/commit/e24ef2f14859e57739e44f33d1a33b9373e5e2c0). Their packages include individual replay instructions and Lean audits.
+
 | Proof entry | Manuscript | Verification files |
 | --- | --- | --- |
+| [extremal-direct-sums](https://jacobbudnitz.com/math-proof.html#extremal-direct-sums) | [PDF](manuscripts/extremal-direct-sums.pdf) | [Verification package](manuscripts/sources/extremal-direct-sums.zip) |
+| [kotlar-ziv](https://jacobbudnitz.com/math-proof.html#kotlar-ziv) | [PDF](manuscripts/kotlar-ziv.pdf) | [Verification package](manuscripts/sources/kotlar-ziv.zip) |
 | [arbor-cap](https://jacobbudnitz.com/math-proof.html#arbor-cap) | [arbor-cap.pdf](manuscripts/arbor-cap.pdf) | [arbor-cap.zip](manuscripts/sources/arbor-cap.zip) |
 | [arbor-tilting](https://jacobbudnitz.com/math-proof.html#arbor-tilting) | [arbor-tilting.pdf](manuscripts/arbor-tilting.pdf) | [arbor-tilting.zip](manuscripts/sources/arbor-tilting.zip) |
 | [typed-memory](https://jacobbudnitz.com/math-proof.html#typed-memory) | [typed-memory.pdf](manuscripts/typed-memory.pdf) | [typed-memory.zip](manuscripts/sources/typed-memory.zip) |
