@@ -10,8 +10,11 @@ Open each package for its own proof sources, instructions, and certificates. The
 
 The two matroid notes added on December 6 are archived from [site revision e24ef2f](https://github.com/budnitzjacob-design/portfolio/commit/e24ef2f14859e57739e44f33d1a33b9373e5e2c0). Their packages include individual replay instructions and Lean audits.
 
+The binary correlation note is archived from [site revision 1aa5c18](https://github.com/budnitzjacob-design/portfolio/commit/1aa5c189e74a4d49a4a898720f4837a2494598ee).
+
 | Proof entry | Manuscript | Verification files |
 | --- | --- | --- |
+| [Binary matroid correlation](https://jacobbudnitz.com/math-proof.html#binary-correlation) | [PDF](manuscripts/binary-correlation.pdf) | [Verification package](manuscripts/sources/binary-correlation.zip) |
 | [extremal-direct-sums](https://jacobbudnitz.com/math-proof.html#extremal-direct-sums) | [PDF](manuscripts/extremal-direct-sums.pdf) | [Verification package](manuscripts/sources/extremal-direct-sums.zip) |
 | [kotlar-ziv](https://jacobbudnitz.com/math-proof.html#kotlar-ziv) | [PDF](manuscripts/kotlar-ziv.pdf) | [Verification package](manuscripts/sources/kotlar-ziv.zip) |
 | [arbor-cap](https://jacobbudnitz.com/math-proof.html#arbor-cap) | [arbor-cap.pdf](manuscripts/arbor-cap.pdf) | [arbor-cap.zip](manuscripts/sources/arbor-cap.zip) |
