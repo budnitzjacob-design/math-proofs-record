@@ -3,7 +3,7 @@
 This snapshot preserves the PDFs and linked verification ZIPs from the public proof index.
 Consult the individual proof entries and manuscripts for the proof scope, author contributions, and priority assessments.
 
-[Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/b5fc20d9f56167eb6ed30c29d068f1ecf23ba76f/math-proof.html)
+[Original proof index at the archived GitHub revision](https://github.com/budnitzjacob-design/portfolio/blob/85592e3f784fe0c468420d31e45631eb751edff7/math-proof.html)
 
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to check archived bytes.
 Open each package for its own proof sources, instructions, and certificates. The archive integrity check does not rerun the individual proofs.
@@ -121,3 +121,24 @@ Open each package for its own proof sources, instructions, and certificates. The
 | [uniform-threshold](https://jacobbudnitz.com/math-proof.html#uniform-threshold) | [uniform-threshold.pdf](manuscripts/uniform-threshold.pdf) | [uniform-threshold.zip](manuscripts/sources/uniform-threshold.zip) |
 | [isolation-packing](https://jacobbudnitz.com/math-proof.html#isolation-packing) | [isolation-packing.pdf](manuscripts/isolation-packing.pdf) | [isolation-packing.zip](manuscripts/sources/isolation-packing.zip) |
 | [isolation-paths](https://jacobbudnitz.com/math-proof.html#isolation-paths) | [isolation-paths.pdf](manuscripts/isolation-paths.pdf) | [isolation-paths.zip](manuscripts/sources/isolation-paths.zip) |
+| [additive-discretization](https://jacobbudnitz.com/math-proof.html#additive-discretization) | [additive-discretization.pdf](manuscripts/additive-discretization.pdf) | [additive-discretization.zip](manuscripts/sources/additive-discretization.zip) |
+| [additive-simplicial-plane](https://jacobbudnitz.com/math-proof.html#additive-simplicial-plane) | [additive-simplicial-plane.pdf](manuscripts/additive-simplicial-plane.pdf) | [additive-simplicial-plane.zip](manuscripts/sources/additive-simplicial-plane.zip) |
+| [circumference-eight](https://jacobbudnitz.com/math-proof.html#circumference-eight) | [circumference-eight.pdf](manuscripts/circumference-eight.pdf) | [circumference-eight.zip](manuscripts/sources/circumference-eight.zip) |
+| [circumference-seven](https://jacobbudnitz.com/math-proof.html#circumference-seven) | [circumference-seven.pdf](manuscripts/circumference-seven.pdf) | [circumference-seven.zip](manuscripts/sources/circumference-seven.zip) |
+| [cooling-joined-cycles](https://jacobbudnitz.com/math-proof.html#cooling-joined-cycles) | [cooling-joined-cycles.pdf](manuscripts/cooling-joined-cycles.pdf) | [cooling-joined-cycles.zip](manuscripts/sources/cooling-joined-cycles.zip) |
+| [cooling-kites](https://jacobbudnitz.com/math-proof.html#cooling-kites) | [cooling-kites.pdf](manuscripts/cooling-kites.pdf) | [cooling-kites.zip](manuscripts/sources/cooling-kites.zip) |
+| [cooling-spiders](https://jacobbudnitz.com/math-proof.html#cooling-spiders) | [cooling-spiders.pdf](manuscripts/cooling-spiders.pdf) | [cooling-spiders.zip](manuscripts/sources/cooling-spiders.zip) |
+| [five-layer-cylinders](https://jacobbudnitz.com/math-proof.html#five-layer-cylinders) | [five-layer-cylinders.pdf](manuscripts/five-layer-cylinders.pdf) | [five-layer-cylinders.zip](manuscripts/sources/five-layer-cylinders.zip) |
+| [four-layer-cylinders](https://jacobbudnitz.com/math-proof.html#four-layer-cylinders) | [four-layer-cylinders.pdf](manuscripts/four-layer-cylinders.pdf) | [four-layer-cylinders.zip](manuscripts/sources/four-layer-cylinders.zip) |
+| [greedy-combs](https://jacobbudnitz.com/math-proof.html#greedy-combs) | [greedy-combs.pdf](manuscripts/greedy-combs.pdf) | [greedy-combs.zip](manuscripts/sources/greedy-combs.zip) |
+| [ilt-cooling-stability](https://jacobbudnitz.com/math-proof.html#ilt-cooling-stability) | [ilt-cooling-stability.pdf](manuscripts/ilt-cooling-stability.pdf) | [ilt-cooling-stability.zip](manuscripts/sources/ilt-cooling-stability.zip) |
+| [lex-path-cycle-cooling](https://jacobbudnitz.com/math-proof.html#lex-path-cycle-cooling) | [lex-path-cycle-cooling.pdf](manuscripts/lex-path-cycle-cooling.pdf) | [lex-path-cycle-cooling.zip](manuscripts/sources/lex-path-cycle-cooling.zip) |
+| [minimum-hop-grid](https://jacobbudnitz.com/math-proof.html#minimum-hop-grid) | [minimum-hop-grid.pdf](manuscripts/minimum-hop-grid.pdf) | [minimum-hop-grid.zip](manuscripts/sources/minimum-hop-grid.zip) |
+| [narrow-cylinders](https://jacobbudnitz.com/math-proof.html#narrow-cylinders) | [narrow-cylinders.pdf](manuscripts/narrow-cylinders.pdf) | [narrow-cylinders.zip](manuscripts/sources/narrow-cylinders.zip) |
+| [nonmonotone-cooling-spines](https://jacobbudnitz.com/math-proof.html#nonmonotone-cooling-spines) | [nonmonotone-cooling-spines.pdf](manuscripts/nonmonotone-cooling-spines.pdf) | [nonmonotone-cooling-spines.zip](manuscripts/sources/nonmonotone-cooling-spines.zip) |
+| [penney-high-bias](https://jacobbudnitz.com/math-proof.html#penney-high-bias) | [penney-high-bias.pdf](manuscripts/penney-high-bias.pdf) | [penney-high-bias.zip](manuscripts/sources/penney-high-bias.zip) |
+| [petersen-cooling-threshold](https://jacobbudnitz.com/math-proof.html#petersen-cooling-threshold) | [petersen-cooling-threshold.pdf](manuscripts/petersen-cooling-threshold.pdf) | [petersen-cooling-threshold.zip](manuscripts/sources/petersen-cooling-threshold.zip) |
+| [private-leaf-cooling](https://jacobbudnitz.com/math-proof.html#private-leaf-cooling) | [private-leaf-cooling.pdf](manuscripts/private-leaf-cooling.pdf) | [private-leaf-cooling.zip](manuscripts/sources/private-leaf-cooling.zip) |
+| [theta-substitution-cooling](https://jacobbudnitz.com/math-proof.html#theta-substitution-cooling) | [theta-substitution-cooling.pdf](manuscripts/theta-substitution-cooling.pdf) | [theta-substitution-cooling.zip](manuscripts/sources/theta-substitution-cooling.zip) |
+| [two-point-grip](https://jacobbudnitz.com/math-proof.html#two-point-grip) | [two-point-grip.pdf](manuscripts/two-point-grip.pdf) | [two-point-grip.zip](manuscripts/sources/two-point-grip.zip) |
+| [uniform-hypercomb-modes](https://jacobbudnitz.com/math-proof.html#uniform-hypercomb-modes) | [uniform-hypercomb-modes.pdf](manuscripts/uniform-hypercomb-modes.pdf) | [uniform-hypercomb-modes.zip](manuscripts/sources/uniform-hypercomb-modes.zip) |
