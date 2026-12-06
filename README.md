@@ -1,6 +1,14 @@
 # Math proofs record
 
-Snapshot dated December 4, 2026. Curated public copies of the manuscripts and verification material. The publication and priority status of each claim is stated separately.
+The [public manuscript archive](public-archive/README.md) mirrors 105 published PDFs and 143 linked verification packages from the December 6, 2026 proof index. The snapshot records the source commit and SHA-256 checksums. The individual proof entries and manuscripts describe the scope and publication priority of each claim.
+
+## Standalone packages
+
+- [Precinct size](precinct/precinct-verification.zip)
+- [Domination modes](leaf-modes/leaf-modes-artifact-v1.zip)
+- [Uniform linear hyperpath](hyperpath/hyperpath-verification.zip)
+- [Polluted bootstrap percolation grid](polluted-grid/polluted-grid-verification.zip)
+- [Odd Cartesian grids](odd-grids/odd-grids-verification.zip)
 
 ## A sharp precinct size for deletion-robust instant runoff
 
