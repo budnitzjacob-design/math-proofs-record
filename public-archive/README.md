@@ -248,3 +248,7 @@ The [website revision 45575e8](https://github.com/budnitzjacob-design/portfolio/
 Run `shasum -a 256 -c SHA256SUMS` from the repository root to verify the dispersed files in this revision. Download the ZIP linked beside a paper for the project’s proof sources and replay instructions. The PDF comparison covers the editorial change. The archived verification reports retain their original scope.
 
 The [December 6 typography release](https://github.com/budnitzjacob-design/portfolio/commit/7dff105) revises all 136 manuscript PDFs for LaTeX attribution, heading and equation spacing, balanced title/abstract spacing, figures and page flow. The [reading-edition LaTeX archive](manuscripts/sources/reading-editions-2026-12-06.zip) contains the corresponding sources and a PDF hash manifest. Mathematical claims and the public priority assessments are unchanged; original verification packages are preserved.
+
+### Square-free words at strides 1, 5 and 8
+
+[Manuscript](manuscripts/square-free-five-eight.pdf) · [Offline Lean theorem and certificate](manuscripts/sources/square-free-five-eight-verification.zip) · [Axiom audit](lean-verification/square-free-five-eight-lean-audit.txt) · [Search programs](https://github.com/budnitzjacob-design/square-free-progression-search). The exact theorem uses the native evaluator for two finite checks.
