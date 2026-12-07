@@ -252,3 +252,5 @@ The [December 6 typography release](https://github.com/budnitzjacob-design/portf
 ### Square-free words at strides 1, 5 and 8
 
 [Manuscript](manuscripts/square-free-five-eight.pdf) · [Offline Lean theorem and certificate](manuscripts/sources/square-free-five-eight-verification.zip) · [Axiom audit](lean-verification/square-free-five-eight-lean-audit.txt) · [Search programs](https://github.com/budnitzjacob-design/square-free-progression-search). The exact theorem uses the native evaluator for two finite checks.
+
+The [December 7 reading editions](manuscripts/sources/reading-editions-2026-12-07.zip) provide matching LaTeX sources and PDF checksums for the footer-spacing update. The paper-specific verification packages document the scope of the original checks.
