@@ -1,0 +1,193 @@
+{
+  "source_sha256": "2e1ab6ce0c5d3d3e9e87021634b436c5557f301fce3ef2ed1b7a2d1b03819b6f",
+  "completed": {
+    "61": {
+      "modulus": 61,
+      "nodes": 3095,
+      "pruned": 3003,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.002347
+    },
+    "67": {
+      "modulus": 67,
+      "nodes": 3808,
+      "pruned": 3712,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.002258
+    },
+    "71": {
+      "modulus": 71,
+      "nodes": 2987,
+      "pruned": 2920,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.002065
+    },
+    "73": {
+      "modulus": 73,
+      "nodes": 2984,
+      "pruned": 2914,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.002086
+    },
+    "79": {
+      "modulus": 79,
+      "nodes": 4226,
+      "pruned": 4140,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.002306
+    },
+    "83": {
+      "modulus": 83,
+      "nodes": 4673,
+      "pruned": 4586,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.002231
+    },
+    "89": {
+      "modulus": 89,
+      "nodes": 5363,
+      "pruned": 5268,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.002654
+    },
+    "97": {
+      "modulus": 97,
+      "nodes": 6187,
+      "pruned": 6084,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.002953
+    },
+    "101": {
+      "modulus": 101,
+      "nodes": 6012,
+      "pruned": 5917,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.002705
+    },
+    "103": {
+      "modulus": 103,
+      "nodes": 5836,
+      "pruned": 5746,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.002975
+    },
+    "107": {
+      "modulus": 107,
+      "nodes": 5586,
+      "pruned": 5506,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.003196
+    },
+    "109": {
+      "modulus": 109,
+      "nodes": 5903,
+      "pruned": 5817,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.003351
+    },
+    "113": {
+      "modulus": 113,
+      "nodes": 6216,
+      "pruned": 6133,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.003381
+    },
+    "121": {
+      "modulus": 121,
+      "nodes": 913735,
+      "pruned": 860571,
+      "assignments_tested": 28260,
+      "witness": null,
+      "seconds": 0.053113
+    },
+    "127": {
+      "modulus": 127,
+      "nodes": 7456,
+      "pruned": 7364,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.003604
+    },
+    "131": {
+      "modulus": 131,
+      "nodes": 8270,
+      "pruned": 8176,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.004041
+    },
+    "137": {
+      "modulus": 137,
+      "nodes": 9327,
+      "pruned": 9223,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.004035
+    },
+    "139": {
+      "modulus": 139,
+      "nodes": 9264,
+      "pruned": 9164,
+      "assignments_tested": 0,
+      "witness": null,
+      "seconds": 0.003725
+    }
+  },
+  "controls": [
+    {
+      "modulus": 11,
+      "literal_subsets": 330,
+      "fast": {
+        "modulus": 11,
+        "nodes": 463,
+        "pruned": 0,
+        "assignments_tested": 210,
+        "witness": null
+      },
+      "slow": {
+        "modulus": 11,
+        "nodes": 463,
+        "pruned": 0,
+        "assignments_tested": 210,
+        "witness": null
+      }
+    },
+    {
+      "modulus": 13,
+      "literal_subsets": 1716,
+      "fast": {
+        "modulus": 13,
+        "nodes": 1717,
+        "pruned": 0,
+        "assignments_tested": 924,
+        "witness": null
+      },
+      "slow": {
+        "modulus": 13,
+        "nodes": 1717,
+        "pruned": 0,
+        "assignments_tested": 924,
+        "witness": null
+      }
+    }
+  ],
+  "rejected_controls": 2,
+  "stop_reason": "range complete",
+  "requested_range": [
+    61,
+    139
+  ]
+}
