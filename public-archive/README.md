@@ -309,3 +309,19 @@ Seventeen edges suffice, and every smaller intersecting six-uniform family has a
 Lean verifies the 17-edge witness, structural reductions, and a formula-level refutation. All 813 Boolean exclusions passed runtime LRAT replay. The unrestricted lower bound also uses written reductions, exhaustive core enumeration and the translation to Boolean formulas.
 
 [Manuscript](manuscripts/erdos-lovasz-six.pdf) · [Source and verification package](manuscripts/sources/erdos-lovasz-six-verification.zip) · [Certificate archive](https://github.com/budnitzjacob-design/math-proofs-record/releases/tag/g6-rank-six-2026-12-09)
+
+### An eight-letter obstruction for stride three
+
+Earlier constructions cover the zero-residue readings at strides 3 and 11. The eight-letter obstruction rules out all three starting residues modulo 3 for every second stride. No earlier proof surfaced in the reviewed sources. Priority is provisional.
+
+Lean checks the eight-letter obstruction, the sharp seven-letter example, and nonexistence for every second stride when all three residues modulo three are required.
+
+[Manuscript](manuscripts/stride-three.pdf) · [Source and replay](manuscripts/sources/stride-three-verification.zip) · [Axiom audit](lean-verification/stride-three-lean-audit.txt)
+
+### An obstruction at strides 3, 11, and 13
+
+The authors gave constructions for each pair of strides. The sharp cutoff of 177 rules out the three strides together. No earlier proof of the triple or its cutoff surfaced in the reviewed sources. Priority is provisional.
+
+Lean checks nonexistence of an infinite ternary square-free word with zero-residue square-free readings at strides 3, 11 and 13. The cutoff at 178 uses native_decide. Independent Python replay checks both the empty length-178 frontier and a valid length-177 word.
+
+[Manuscript](manuscripts/stride-triple.pdf) · [Source and replay](manuscripts/sources/stride-triple-verification.zip) · [Axiom audit](lean-verification/stride-triple-lean-audit.txt)
