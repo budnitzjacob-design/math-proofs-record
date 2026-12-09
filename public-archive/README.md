@@ -279,3 +279,25 @@ The [atlas source and data bundle](manuscripts/sources/polluted-grid-atlas-sourc
 - Exact greedy capacity, including the six-round recurrence and one-round penalty. [Reading edition](manuscripts/greedy-combs.pdf) · [Lean supplement](lean-verification/greedy-combs-lean-2026-12-08.zip)
 - Exact seed budgets for the local and ray rules in the cube supplement. [Reading edition](manuscripts/polluted-cube-boundary.pdf) · [Lean supplement](lean-verification/polluted-squares-lean-2026-12-08.zip)
 - Direct enumeration of the 102 valid colorings of K₃,₃. [Reading edition](manuscripts/monochromatic-stars/monochromatic-stars.pdf) · [Lean supplement](lean-verification/monochromatic-stars-lean-2026-12-08.zip)
+
+### Lean supplements, December 9, 2026
+
+These supplements check named statements, examples, and tables across 15 papers. Each package includes the reading-edition hashes, pinned dependencies, exact Lean types, axiom reports, and replay instructions. The register describes the scope of each check.
+
+[Website revision](https://github.com/budnitzjacob-design/portfolio/commit/60d9efe9de3e79a51357e851c6d31c2e6fb88ac6) · [Lean coverage register](https://jacobbudnitz.com/math-proof-lean.html)
+
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#bpe-ambiguity) · [bpe-ambiguity Lean supplement](lean-verification/bpe-ambiguity-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#bpe-cap-forest) · [bpe-cap-forest Lean supplement](lean-verification/bpe-cap-forest-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#coherent-paths) · [coherent-paths Lean supplement](lean-verification/coherent-paths-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#critical-trees) · [critical-trees Lean supplement](lean-verification/critical-trees-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#edge-deletion) · [edge-deletion Lean supplement](lean-verification/edge-deletion-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#extremal-direct-sums) · [extremal-direct-sums Lean supplement](lean-verification/extremal-direct-sums-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#joining-stars) · [joining-stars Lean supplement](lean-verification/joining-stars-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#leaf-counts) · [leaf-counts Lean supplement](lean-verification/leaf-counts-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#lexical-context-null) · [lexical-context-null Lean supplement](lean-verification/lexical-context-null-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#loose-parity) · [loose-parity Lean supplement](lean-verification/loose-parity-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#module-domination) · [module-domination Lean supplement](lean-verification/module-domination-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#nonmonotone-cooling-spines) · [nonmonotone-cooling-spines Lean supplement](lean-verification/nonmonotone-cooling-spines-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#penney-high-bias) · [penney-high-bias Lean supplement](lean-verification/penney-high-bias-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#single-tier-sample-bounds) · [single-tier-sample-bounds Lean supplement](lean-verification/single-tier-sample-bounds-lean-2026-12-09.zip)
+- [Register entry](https://jacobbudnitz.com/math-proof-lean.html#two-point-grip) · [two-point-grip Lean supplement](lean-verification/two-point-grip-lean-2026-12-09.zip)
