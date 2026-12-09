@@ -1,0 +1,10 @@
+HallRepair.exclude_squares {w : HallRepair.Word} {v : List ℕ} {n L : ℕ} (hf : HallRepair.Free w n) (hL : v.length ≤ L)
+  (short :
+    ∀ s < v.length,
+      ∀ (p : ℕ),
+        0 < p → p < L → s + 2 * p ≤ n → ∃ i < p, HallRepair.patch w v (s + i) ≠ HallRepair.patch w v (s + p + i))
+  (marker :
+    ∀ s < v.length,
+      ∀ (t : ℕ), v.length ≤ t → t + L ≤ n → HallRepair.window (HallRepair.patch w v) s L ≠ HallRepair.window w t L) :
+  HallRepair.Free (HallRepair.patch w v) n
+'HallRepair.exclude_squares' depends on axioms: [propext, Classical.choice, Quot.sound]

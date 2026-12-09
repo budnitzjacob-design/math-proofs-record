@@ -1,0 +1,109 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% Shift the abstract upward while keeping the first section in place.
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amssymb,graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Shared reading-edition format for future manuscripts.
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{0}
+\makeatletter
+% With the paragraph skip below, leave two line returns before a heading and one after.
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+\title{\LARGE\bfseries Hamming isolation in ternary square-free words}
+\author{Jacob Budnitz}
+\date{}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Changing letters at fixed positions can force a square in a ternary word. We show that the maximum number of changes against which a finite factor of the Hall word can resist every alteration is four. The shortest such four-delicate word has length 55, even among unrestricted ternary words. A construction of length 117 attains delicacy five. For ternary words of critical exponent at most $9/5$ and length at least 40, changing at most the first four letters always permits a distinct square-free word.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+17.5pt\relax} % First section: control the gap after the abstract.
+
+\section{The finite question}
+A square is a contiguous block $XX$ with $X$ nonempty. A word is square-free if it contains no square. Throughout, words use the alphabet $\{0,1,2\}$. The Hamming distance counts unequal positions in two words of the same length. A nonempty square-free word is $k$-delicate if every distinct word at distance at most $k$ contains a square. Its delicacy radius is the largest such $k$, allowing zero. A distinct square-free word of the same length always exists by permuting the alphabet.
+
+Przybocki classified lengths for single-letter delicacy and asked whether finite square-free ternary words exist at every prescribed radius \cite[Question 21]{przy}. Shallit earlier asked about infinite words resistant to every finite alteration \cite[Problem 39]{shallit}. Finite factors introduce an endpoint obstruction: a square created in an infinite word can extend beyond the end of a factor.
+
+\begin{theorem}\label{main}
+Among nonempty finite factors of the Hall word, the maximum delicacy radius is four. Among all four-delicate ternary words the minimum length is 55. There exists a five-delicate ternary word of length 117.
+\end{theorem}
+Here the Hall word is the fixed point beginning in $0$ of the substitution $h(0)=012$, $h(1)=02$, $h(2)=1$. Thus the last assertion separates the unrestricted language from the factors of a classical square-free fixed point.
+
+\section{Witnesses and the minimum length}
+Use positions numbered from zero. The block of length 55 starting at position 84 in $h^8(0)$ is four-delicate. For the second witness set
+\[
+ B=\mathtt{01202120102120210120212010210120102120210120212010212021}.
+\]
+Our word is the concatenation $1\,B\,02\,B\,01$. Its length is $1+56+2+56+2=117$. The two identical blocks narrow the search: when a block is itself four-delicate, changing it in a square-free outcome costs at least five edits. At budget five, all remaining letters then stay fixed. The following verification also checks alterations confined to the three short connecting pieces.
+
+For a source word $w$, start with the empty prefix at cost zero. At step $i$ append each of the three possible letters, adding one to the cost exactly when it differs from $w_i$. Discard a prefix when its cost exceeds the budget or its new suffix is a square. By induction, the surviving prefixes are exactly the square-free prefixes within budget: deleting the last letter preserves both tests, and a new square must end at the appended letter. At full length the layer is a singleton for the Hall block at budget four and for $1B02B01$ at budget five. The distributed Lean source constructs both words, computes their layers and proves that membership follows from the mathematical square-free and distance conditions.
+
+For minimality, length one has a legal substitution. At greater lengths the first two letters are distinct, so renaming them $0,1$ loses no source. Enumerate all square-free continuations up to length 54 by the suffix test. At every node run the same budget-four recursion on the source, this time stopping at its first distinct competitor. Every node admits one. The source normalization places no restriction on the competitor. The accompanying C++ program replays the entire traversal. This computation proves the minimum together with the length-55 witness.
+
+\section{A certificate for every Hall factor}
+It suffices to treat lengths at least 36, since minimality already covers the shorter words. Renaming $0$ and $2$ throughout the Hall word does not affect the claim. In this naming there are 112 length-36 prefixes to consider and 40 length-12 factors. These two finite languages can be recovered without a bound on the starting position. For either length $n$, begin with all length-$n$ factors of two successive prefixes $h^j(0),h^{j+1}(0)$ of length at least $n$. Close the set under taking length-$n$ factors of $h^2(u)$ for each current member $u$, then rename the letters. Every generated factor occurs. Conversely, since every letter expands under $h^2$ to at least three letters, each length-$n$ factor at the next stage is covered by the image of at most $n$ consecutive letters. Those letters can be extended within the parent prefix to a length-$n$ window. Induction on the even and odd iterates gives completeness.
+
+For each length-36 prefix $u$ the certificate replaces its first $m\le12$ letters. The new prefix differs at one to five positions. For every start $s<m$ the checker rejects all squares of half-length below 12 by direct comparison. It also checks that the altered length-12 block at $s$ is absent from the Hall factor language. A square starting at $s$ with half-length $p\ge12$ would copy this absent block to $s+p\ge m$, where the word is unchanged. All the short comparisons fit within the 36-letter prefix. Starts at or after $m$ retain square-freeness. The numbers of certified prefixes at costs one through five are respectively 30, 32, 24, 16 and 10. This proves the upper bound in Theorem~\ref{main}.
+
+\section{Repetitions and repairs near the beginning}
+A word has period $p>0$ if letters $p$ places apart agree wherever both are present. Its exponent is its length divided by its least period. Its critical exponent is the maximum exponent of its nonempty factors.
+\begin{theorem}
+Every ternary word of length at least 40 and critical exponent at most $9/5$ admits a distinct square-free word obtained by changing only positions among its first four.
+\end{theorem}
+\begin{proof}
+Suppose a change within the first $m$ letters creates a square starting at $s$ of half-length $p$. Necessarily $s<m$. Put $d=m-s$. If $d\ge p$ the square ends by position $2m$ (exclusive). Otherwise its untouched suffix has length $2p-d$ and period $p$. Hence $(2p-d)/p\le9/5$, or $p\le5d$. Its end $s+2p$ is at most $10m$. Any square-free repair of the prefix of length $10m$ therefore works throughout the word.
+
+Normalize the first two letters to $01$. Enumerate every admissible length-40 prefix by rejecting each new suffix of period $p$ and length $\lfloor9p/5\rfloor+1$. This test is exact because any longer offending repetition has a suffix of that length and period. There are 29,729 prefixes. Each begins with a certified word of length $10m$ for some $1\le m\le4$. The 1,011 entries give explicit distinct square-free repairs for those words confined to their first $m$ letters. The replay enumerates all prefixes, checks coverage and tests every repair.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.82\linewidth]{hall-marker.png}
+\caption{One row of the Hall certificate, in its renamed alphabet. The first twelve letters after the edit form an absent marker. A square of half-length at least twelve starting at the edited letter would force this marker to occur again in the untouched suffix.}
+\end{figure}
+\section{Scope and priority}
+The length-55 object already occurs in the Hall word. The quantitative claims concern its minimum length and the sharp radius of that factor language. Comparisons up to renaming and reversal found no occurrence of the length-117 witness in the Hall and Arshon factor inventories or the bounded morphism families examined. Those checks leave open earlier examples under other terminology. Priority for the exact extremal values and the exponent theorem remains unresolved. The minimum length at radius five and existence at arbitrary radius also remain open in this work.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz selected Przybocki's question, directed the investigation toward the full finite problem and requested the manuscript. His research protocol called for symmetry pruning and reusable local verification programs. Under his direction, OpenAI Codex developed the constructions and arguments, searched the literature, implemented and ran the enumerations, formalized the indicated results in Lean and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{przy} B. Przybocki, Lengths of irreducible and delicate words, \emph{Electron. J. Combin.} 29 (2022), P3.7. \href{https://doi.org/10.37236/10669}{doi:10.37236/10669}.
+\bibitem{shallit} J. Shallit, contribution to \emph{Combinatorics on Words}, Oberwolfach Report 37/2010, Problems 39--40, pp. 2232--2233. \href{https://publications.mfo.de/handle/mfo/3196}{Oberwolfach reports archive}.
+\end{thebibliography}
+\end{document}

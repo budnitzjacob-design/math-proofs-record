@@ -1,0 +1,4 @@
+PowerGap.square_ends_within_horizon.{u_1} {α : Type u_1} {w v : ℕ → α} {n m s p : ℕ}
+  (bound : PowerGap.AtMostNineFifths w n) (agree : ∀ (i : ℕ), m ≤ i → i < n → v i = w i) (hp : 0 < p)
+  (fits : s + 2 * p ≤ n) (sq : ∀ i < p, v (s + i) = v (s + p + i)) : s + 2 * p ≤ 10 * m
+'PowerGap.square_ends_within_horizon' depends on axioms: [propext, Quot.sound]

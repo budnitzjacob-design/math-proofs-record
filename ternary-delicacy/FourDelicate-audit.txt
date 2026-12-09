@@ -1,0 +1,25 @@
+FourDelicate.exact_five_statement :
+  FourDelicate.SquareFree FourDelicate.seedFive ∧
+    ∀ (v : FourDelicate.Word),
+      List.length v = List.length FourDelicate.seedFive →
+        FourDelicate.SquareFree v → FourDelicate.dist FourDelicate.seedFive v ≤ 5 → v = FourDelicate.seedFive
+'FourDelicate.exact_five_statement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourDelicate.seedFive_certificate._native.native_decide.ax_1_1,
+ FourDelicate.seedFive_free._native.native_decide.ax_1_1]
+FourDelicate.exact_hall_witness :
+  FourDelicate.SquareFree FourDelicate.hallFactor ∧
+    ∀ (v : FourDelicate.Word),
+      List.length v = List.length FourDelicate.hallFactor →
+        FourDelicate.SquareFree v → FourDelicate.dist FourDelicate.hallFactor v ≤ 4 → v = FourDelicate.hallFactor
+'FourDelicate.exact_hall_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourDelicate.hallFactor_certificate._native.native_decide.ax_1_1,
+ FourDelicate.hallFactor_free._native.native_decide.ax_1_1]
+FourDelicate.seedFive_length : List.length FourDelicate.seedFive = 117
+'FourDelicate.seedFive_length' depends on axioms: [propext]
+FourDelicate.hallFactor_length : List.length FourDelicate.hallFactor = 55
+'FourDelicate.hallFactor_length' depends on axioms: [propext,
+ FourDelicate.hallFactor_length._native.native_decide.ax_1_1]
