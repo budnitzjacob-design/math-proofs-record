@@ -301,3 +301,11 @@ These supplements check named statements, examples, and tables across 15 papers.
 - [Register entry](https://jacobbudnitz.com/math-proof-lean.html#penney-high-bias) · [penney-high-bias Lean supplement](lean-verification/penney-high-bias-lean-2026-12-09.zip)
 - [Register entry](https://jacobbudnitz.com/math-proof-lean.html#single-tier-sample-bounds) · [single-tier-sample-bounds Lean supplement](lean-verification/single-tier-sample-bounds-lean-2026-12-09.zip)
 - [Register entry](https://jacobbudnitz.com/math-proof-lean.html#two-point-grip) · [two-point-grip Lean supplement](lean-verification/two-point-grip-lean-2026-12-09.zip)
+
+## The Erdős–Lovász minimum at uniformity six
+
+Seventeen edges suffice, and every smaller intersecting six-uniform family has a five-point cover. Barát found the minimum of 18 for lines in the order-five projective plane. The unrestricted exact value appears new in the sources reviewed. Priority remains open.
+
+Lean verifies the 17-edge witness, structural reductions, and a formula-level refutation. All 813 Boolean exclusions passed runtime LRAT replay. The unrestricted lower bound also uses written reductions, exhaustive core enumeration and the translation to Boolean formulas.
+
+[Manuscript](manuscripts/erdos-lovasz-six.pdf) · [Source and verification package](manuscripts/sources/erdos-lovasz-six-verification.zip) · [Certificate archive](https://github.com/budnitzjacob-design/math-proofs-record/releases/tag/g6-rank-six-2026-12-09)
