@@ -312,7 +312,7 @@ Lean verifies the 17-edge witness, structural reductions, and a formula-level re
 
 ### An eight-letter obstruction for stride three
 
-Earlier constructions cover the zero-residue readings at strides 3 and 11. The eight-letter obstruction rules out all three starting residues modulo 3 for every second stride. No earlier proof surfaced in the reviewed sources. Priority is provisional.
+The eight-letter cutoff follows from Delépine, Ochem and Rosenfeld’s Lemma 23. Pelantová and Starosta already published both seven-letter examples in Remark 6. The reading edition gives the corollary for all three starting residues modulo three and a direct proof.
 
 Lean checks the eight-letter obstruction, the sharp seven-letter example, and nonexistence for every second stride when all three residues modulo three are required.
 
