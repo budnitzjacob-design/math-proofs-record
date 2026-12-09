@@ -3,6 +3,8 @@
 This snapshot preserves the PDFs and linked verification ZIPs from the public proof index.
 Consult the individual proof entries and manuscripts for the proof scope, author contributions, and priority assessments.
 
+The [order-68 dihedral manuscript](manuscripts/dihedral-edge-cases/dihedral-edge-cases.pdf) combines the checked degree, rotation, and reflection cases. The [verification package](manuscripts/dihedral-edge-cases/dihedral-edge-cases-verification.zip) contains the exact Lean theorem and the kernel-checked 120-pair certificate table. [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/e22f236ddc122733e7fc9b2fcbdc480984a5bb1b).
+
 The [monochromatic-star manuscript](manuscripts/monochromatic-stars/monochromatic-stars.pdf) derives the conjectured growth rate from the published reverse Sidorenko inequality. The [verification package](manuscripts/monochromatic-stars/monochromatic-stars-verification.zip) checks the local identity and finite arithmetic in Lean. The graph-wide argument is in prose. Priority for the derivation remains unresolved. [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/7541eea4a9681ed3a30850e85de22adcac1a6767).
 
 The [distinct-powers manuscript](manuscripts/distinct-powers.pdf) and its [verification package](lean-verification/distinct-powers-verification.zip) cover the large-order theorem and torsion-free consequence in arbitrary groups. The revised paper describes the cyclic sweep. Browse the [standalone program and results](programs/sun-distinct-powers/) or download the [program ZIP](programs/sun-distinct-powers/sun-distinct-powers-program.zip). See the [site revision](https://github.com/budnitzjacob-design/portfolio/commit/800341d733384a74c1d0ac12fc80527567bf7112).
