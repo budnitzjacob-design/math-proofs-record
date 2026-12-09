@@ -268,3 +268,12 @@ The [atlas source and data bundle](manuscripts/sources/polluted-grid-atlas-sourc
 [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/c70cc696f9aec7861fa30e8fd947c9c1441309a2) · [Site replay receipt](https://github.com/budnitzjacob-design/portfolio/blob/c70cc696f9aec7861fa30e8fd947c9c1441309a2/lean-verification/replay-record.zip)
 
 [Hamming isolation in ternary square-free words](manuscripts/ternary-delicacy/ternary-delicacy.pdf) and its [verification package](manuscripts/ternary-delicacy/ternary-delicacy-verification.zip) give the Hall maximum, the unrestricted minimum at radius four and the radius-five construction. See the [versioned replay sources](../ternary-delicacy/README.md).
+
+### Lean supplements, December 8, 2026
+
+[Website revision](https://github.com/budnitzjacob-design/portfolio/commit/4bd517d158eb6bb5d391551bbd9060ad0ba141f7). Each ZIP contains pinned replay instructions, checked statements, axiom reports, and source hashes.
+
+- Main theorem for laminar approval sets. [Reading edition](manuscripts/ejr-slots.pdf) · [Lean supplement](lean-verification/ejr-slots-lean-2026-12-08.zip)
+- Exact greedy capacity, including the six-round recurrence and one-round penalty. [Reading edition](manuscripts/greedy-combs.pdf) · [Lean supplement](lean-verification/greedy-combs-lean-2026-12-08.zip)
+- Exact seed budgets for the local and ray rules in the cube supplement. [Reading edition](manuscripts/polluted-cube-boundary.pdf) · [Lean supplement](lean-verification/polluted-squares-lean-2026-12-08.zip)
+- Direct enumeration of the 102 valid colorings of K₃,₃. [Reading edition](manuscripts/monochromatic-stars/monochromatic-stars.pdf) · [Lean supplement](lean-verification/monochromatic-stars-lean-2026-12-08.zip)
