@@ -254,3 +254,11 @@ The [December 6 typography release](https://github.com/budnitzjacob-design/portf
 [Manuscript](manuscripts/square-free-five-eight.pdf) · [Offline Lean theorem and certificate](manuscripts/sources/square-free-five-eight-verification.zip) · [Axiom audit](lean-verification/square-free-five-eight-lean-audit.txt) · [Search programs](https://github.com/budnitzjacob-design/square-free-progression-search). The exact theorem uses the native evaluator for two finite checks.
 
 The [December 7 reading editions](manuscripts/sources/reading-editions-2026-12-07.zip) provide matching LaTeX sources and PDF checksums for the footer-spacing update. The paper-specific verification packages document the scope of the original checks.
+
+### Four-hole editorial update, December 8, 2026
+
+The revised [Polluted Grid Atlas](manuscripts/polluted-grid-atlas.pdf) records its original December 6 finite result for sides 5 through 20. [Exact seed costs in polluted squares and boxes](manuscripts/polluted-squares.pdf) credits the atlas with that finite application of diagonal repair. The separate all-size follow-up is undergoing complete Lean verification.
+
+The [atlas source and data bundle](manuscripts/sources/polluted-grid-atlas-source.zip) contains the matching TeX, PDF and embedded program archive. Extract the program archive and run `check_lean_four.py` with its pinned toolchain to replay the finite certificate. The [square-and-box verification bundle](manuscripts/sources/polluted-squares-verification.zip) contains the revised manuscript and the unchanged Lean sources for its four exact checks. Its README lists the replay commands.
+
+[Site revision](https://github.com/budnitzjacob-design/portfolio/commit/c70cc696f9aec7861fa30e8fd947c9c1441309a2) · [Site replay receipt](https://github.com/budnitzjacob-design/portfolio/blob/c70cc696f9aec7861fa30e8fd947c9c1441309a2/lean-verification/replay-record.zip)
