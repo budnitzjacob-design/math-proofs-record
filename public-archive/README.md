@@ -343,3 +343,11 @@ The authors gave constructions for each pair of strides. The sharp cutoff of 177
 Lean checks nonexistence of an infinite ternary square-free word with zero-residue square-free readings at strides 3, 11 and 13. The cutoff at 178 uses native_decide. Independent Python replay checks both the empty length-178 frontier and a valid length-177 word.
 
 [Manuscript](manuscripts/stride-triple.pdf) · [Source and replay](manuscripts/sources/stride-triple-verification.zip) · [Axiom audit](lean-verification/stride-triple-lean-audit.txt)
+
+[A three-state counterexample to two Schur stability bounds](manuscripts/banerjee-conj11-disproof.pdf) · [Verification package](manuscripts/sources/banerjee-conj11-disproof-verification.zip) · [Replay instructions and hashes](lean-verification/banerjee-conj11-disproof-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/bc6c0ba8b09f02f513f1f04357c05637a129e682)
+
+Lean checks the matrix conditions, Rayleigh quotient, inverse and determinant roots above one. The spectral bounds from the quotient, the common determinant argument and the interpretation as eigenvalues are written steps.
+
+[The Hermite coupling spectrum by finite orthogonality](manuscripts/hashemi-conj41-proof.pdf) · [Verification package](manuscripts/sources/hashemi-conj41-proof-verification.zip) · [Replay instructions and hashes](lean-verification/hashemi-conj41-proof-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/bc6c0ba8b09f02f513f1f04357c05637a129e682)
+
+Given distinct real roots, Lean checks heat scaling, orthogonality, mode ratios and the factored matrix spectrum. The paper proves root existence, identifies the root derivative and extracts the singular values.
