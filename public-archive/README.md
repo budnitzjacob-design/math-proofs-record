@@ -3,6 +3,10 @@
 This snapshot preserves the PDFs and linked verification ZIPs from the public proof index.
 Consult the individual proof entries and manuscripts for the proof scope, author contributions, and priority assessments.
 
+[The modal logic of enough](manuscripts/modal-logic-enough.pdf) · [Verification package](manuscripts/sources/modal-logic-enough-verification.zip) · [Replay instructions and hashes](lean-verification/modal-logic-enough-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/e02abb5dedc03d135331b9b9f0144216a920744a)
+
+Lean 4.36.0 checks sound_and_complete_UMP for uniform frames on Type, finite threshold completeness, equivalence of validities, the four-world counterexample and separation of each bounded fragment from the full calculus. The adjacent-level inference is explained in prose. Other finite rule bases are outside the claim.
+
 [Totient fibers at a power of two times an odd prime](manuscripts/he-open-problem-16.pdf) · [Verification package](manuscripts/sources/he-open-problem-16-verification.zip) · [Replay instructions and hashes](lean-verification/he-open-problem-16-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/dc3b860ebe68dbb643a59a2ca8da151903e4014f)
 
 Lean 4.36.0 checks the disjoint formula, nonsingleton theorem, s = 3 progression and examples, and the non-Fermat equivalence starting at one. The general congruence construction, Fermat cases, range starting at three and covering argument are written proofs.
