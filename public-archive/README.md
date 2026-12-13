@@ -3,6 +3,8 @@
 This snapshot preserves the PDFs and linked verification ZIPs from the public proof index.
 Consult the individual proof entries and manuscripts for the proof scope, author contributions, and priority assessments.
 
+[Rosen’s sequence and two criteria for Erdős Problem #954](manuscripts/erdos-954.pdf) is **in progress**. The two conditional bounds do not settle the conjecture. The [verification package](manuscripts/sources/erdos-954-verification.zip) contains the TeX, Lean 4.36.0 source, pinned dependencies, replay instructions and separate finite count. The [audit](lean-verification/erdos-954-lean-audit.txt) records twelve theorem types, their transitive axioms and SHA-256 hashes. [Website revision](https://github.com/budnitzjacob-design/portfolio/commit/9ba44deddcf969fce9ac374f4a5f670e0913c47e).
+
 [A sharp relative-width bound for planks on a triangle](manuscripts/plank-switch/plank-switch.pdf) proves a conditional, sharp case of Bang’s affine plank conjecture. The [verification package](manuscripts/plank-switch/plank-switch-verification.zip) includes the Lean theorem, the equality cover, and two exact linear-arithmetic checks. [Replay instructions and website revision](manuscripts/plank-switch/REPLAY.md).
 
 The [order-68 dihedral manuscript](manuscripts/dihedral-edge-cases/dihedral-edge-cases.pdf) combines the checked degree, rotation, and reflection cases. The [verification package](manuscripts/dihedral-edge-cases/dihedral-edge-cases-verification.zip) contains the exact Lean theorem and the kernel-checked 120-pair certificate table. [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/e22f236ddc122733e7fc9b2fcbdc480984a5bb1b).
