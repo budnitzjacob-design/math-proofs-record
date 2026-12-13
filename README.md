@@ -33,3 +33,9 @@ The [manuscript](odd-grids/odd-grids.pdf) proves Conjectures 1.3 and 2.4 of Ng, 
 ## Verification
 
 Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followed by a Lean file path from `precinct/`, `hyperpath/`, `polluted-grid/` or `odd-grids/`. The leaf modes ZIP contains its own full verification instructions. The PDFs present the written arguments. The source and PDF files are retained for inspection and rebuilding.
+
+## Bridge and torch crossing times for capacities four and five
+
+[Paper](public-archive/manuscripts/ern-sayson-bridge-torch.pdf) · [Lean and TeX with replay instructions](public-archive/manuscripts/sources/ern-sayson-bridge-torch-verification.zip) · [Theorem types and hashes](public-archive/lean-verification/ern-sayson-bridge-torch-lean-audit.txt)
+
+[Source revision](https://github.com/budnitzjacob-design/portfolio/commit/e691992f1f26bf09e8f50b5efa0016f8fd70a890). Lean checks both optimal times and recurrences for the population ranges in Theorem 1.
