@@ -351,3 +351,7 @@ Lean checks the matrix conditions, Rayleigh quotient, inverse and determinant ro
 [The Hermite coupling spectrum by finite orthogonality](manuscripts/hashemi-conj41-proof.pdf) · [Verification package](manuscripts/sources/hashemi-conj41-proof-verification.zip) · [Replay instructions and hashes](lean-verification/hashemi-conj41-proof-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/bc6c0ba8b09f02f513f1f04357c05637a129e682)
 
 Given distinct real roots, Lean checks heat scaling, orthogonality, mode ratios and the factored matrix spectrum. The paper proves root existence, identifies the root derivative and extracts the singular values.
+
+[Three test profiles for fair draft menus](manuscripts/fair-draft-menus.pdf) · [Verification package](manuscripts/sources/fair-draft-menus-verification.zip) · [Replay instructions and hashes](lean-verification/fair-draft-menus-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/02d510e85ae8e6780f1f50e9b3752a1d44c02d26)
+
+Lean 4.36.0 checks both four-agent menu bounds, the three-profile certificate and the five-cycle exclusion. The five-word upper bound on the cycle is cited from Theorem 6.8. C++ reproduces the survivor counts and checks two representative cycle count patterns. Python checks the earlier profiles and their relabelings.
