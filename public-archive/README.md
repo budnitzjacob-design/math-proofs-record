@@ -355,3 +355,7 @@ Given distinct real roots, Lean checks heat scaling, orthogonality, mode ratios 
 [Three test profiles for fair draft menus](manuscripts/fair-draft-menus.pdf) · [Verification package](manuscripts/sources/fair-draft-menus-verification.zip) · [Replay instructions and hashes](lean-verification/fair-draft-menus-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/02d510e85ae8e6780f1f50e9b3752a1d44c02d26)
 
 Lean 4.36.0 checks both four-agent menu bounds, the three-profile certificate and the five-cycle exclusion. The five-word upper bound on the cycle is cited from Theorem 6.8. C++ reproduces the survivor counts and checks two representative cycle count patterns. Python checks the earlier profiles and their relabelings.
+
+[A cotangent proof of Chebotarev’s Fourier pair inequality](manuscripts/chebotarev-conj1.pdf) · [Verification package](manuscripts/sources/chebotarev-conj1-verification.zip) · [Replay instructions and hashes](lean-verification/chebotarev-conj1-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/cb419eff74246d21235ddff77d24d0f675c13d23)
+
+Lean 4.36.0 checks ChebotarevConj1.chebotarev_conj1 for the full index range and closed interval, using the original complex coefficients. The text checks denominator nonvanishing and combines two formal cases with a minimum. Strict negativity above the threshold belongs to the cited prior work.
