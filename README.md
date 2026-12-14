@@ -47,3 +47,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## December 14 reviewed manuscripts
 
 [Eleven papers with scope notes, checksums and verification packages](dec14-reviewed/README.md)
+
+## December 14 logic papers
+
+[Three papers with scope notes, checksums and verification packages](formal-suite3/README.md)
