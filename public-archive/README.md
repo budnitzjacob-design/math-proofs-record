@@ -383,3 +383,8 @@ Extract the ZIP and run `lake build` and `lake env lean Audit.lean` with Lean 4.
 [Modal logic of finite Henkin extensions](manuscripts/walsh-gq.pdf) · [Package](manuscripts/sources/walsh-gq-verification.zip) · [Scope and hashes](lean-verification/walsh-gq-lean-audit.txt) · [Source revision](https://github.com/budnitzjacob-design/portfolio/commit/c57b8da7404dfce34eb71e19b12677e8d47a2d68)
 
 Run lake build, lake env lean Types.lean and lake env lean Audit.lean in the extracted package. See its README for the finite scope and written reductions.
+
+[Uniform contrastive learning on classes closed under finite additions](manuscripts/mcs-uniform-faithfulness.pdf) · [Verification package](manuscripts/sources/mcs-uniform-faithfulness-verification.zip) · [Audit](lean-verification/mcs-uniform-faithfulness-lean-audit.txt)
+
+Extract and run `lake build` and `lake env lean Audit.lean` with Lean 4.36.0. Compare with audit.txt. The README maps the pair calculation, finite-support obstructions, grammar results and positive cases to the declarations. The structural interpretation of Conjecture 25 and the real supremum argument are written separately.
+ [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/0b45b1d26aab40e57aed6e82716b9dc953fde808)
