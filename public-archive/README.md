@@ -401,3 +401,7 @@ Extract and run `lake build` and `lake env lean Audit.lean` with Lean 4.36.0. Co
 [Two fair drafts for the five-cycle](manuscripts/two-fair-drafts.pdf) · [Verification package](manuscripts/sources/two-fair-drafts-verification.zip) · [Audit](lean-verification/two-fair-drafts-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/ab9cbd8745ea37fa19fa559c815a8465613bdaff)
 
 Extract and run `lean -DwarningAsError=true TwoDrafts.lean` with Lean 4.36.0. The combined theorem checks both bounds. Run `python3 pair.py` for the separate defect table. Compare with pair.log.
+
+[Attention without position signals and the role of a start token](manuscripts/softmax-ahat.pdf) · [Package](manuscripts/sources/softmax-ahat-verification.zip) · [Scope and hashes](lean-verification/softmax-ahat-lean-audit.txt) · [Source revision](https://github.com/budnitzjacob-design/portfolio/commit/e909a4b5bb41a000237834b1cfdc7d51b70fd7f2)
+
+Run lake build and lake env lean Audit.lean in the extracted package. Its README covers the one-head restriction, quadratic promise and separate protocol theorem.
