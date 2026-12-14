@@ -405,3 +405,7 @@ Extract and run `lean -DwarningAsError=true TwoDrafts.lean` with Lean 4.36.0. Th
 [Attention without position signals and the role of a start token](manuscripts/softmax-ahat.pdf) · [Package](manuscripts/sources/softmax-ahat-verification.zip) · [Scope and hashes](lean-verification/softmax-ahat-lean-audit.txt) · [Source revision](https://github.com/budnitzjacob-design/portfolio/commit/e909a4b5bb41a000237834b1cfdc7d51b70fd7f2)
 
 Run lake build and lake env lean Audit.lean in the extracted package. Its README covers the one-head restriction, quadratic promise and separate protocol theorem.
+
+[Wall–sink duality by reversing the mex recurrence](manuscripts/wall-sink.pdf) · [Package](manuscripts/sources/wall-sink-verification.zip) · [Scope and hashes](lean-verification/wall-sink-lean-audit.txt) · [Source revision](https://github.com/budnitzjacob-design/portfolio/commit/7eab3a3ee80a956b4c8773bba2cbb1cb1990cb66)
+
+Run lake build and lake env lean Audit.lean in the extracted package. Theorem 1 assumes a pure sink period. The package proves that input in the linear case and cites Bhagat et al. for the quadratic case. Run python3 example.py for the finite table check. McBee’s [Theorem 1.5](https://doi.org/10.5281/zenodo.25023543) predates this alternative proof.
