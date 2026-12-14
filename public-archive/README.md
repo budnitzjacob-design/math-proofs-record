@@ -434,3 +434,15 @@ Run lean CheckersTheorems.lean and the five Python commands in the package READM
 [Word representations of rook graphs and bishop graphs](manuscripts/rook-exact.pdf) · [Package](manuscripts/sources/rook-exact-verification.zip) · [Scope and hashes](lean-verification/rook-exact-lean-audit.txt) · [Source revision](https://github.com/budnitzjacob-design/portfolio/commit/144c5587037558b0beadbcc2817fdb95332de083)
 
 Run lake build and lake env lean Audit.lean in the extracted package. Lean 4.36.0 checks the exact rook minimum and both bishop inequalities. The latter leave the general bishop question open. Run python3 check.py for the optional word comparisons.
+[Optimal activity selection with binary preferences and weights](manuscripts/binary-asgasp-nom.pdf) · [Verification package](manuscripts/sources/binary-asgasp-nom-verification.zip) · [Replay instructions and hashes](lean-verification/binary-asgasp-nom-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/768605076b9498c3610bc201cc718c5621e0123c)
+
+Lean 4.36.0 checks Mstar_is_optimal and Mstar_is_NOM for binary reports with at least one activity, the existence theorem, the best-case proposition, optimality of both alternative rules and their failures at four and five agents with two activities. The extrema interpretation is explained in prose.
+
+[Copying requires a choice of buffer mode](manuscripts/mode-det-fsbm.pdf) · [Verification package](manuscripts/sources/mode-det-fsbm-verification.zip) · [Replay instructions and hashes](lean-verification/mode-det-fsbm-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/768605076b9498c3610bc201cc718c5621e0123c)
+
+Lean 4.36.0 checks no_mode_det_fsbm_for_copy_between over a binary alphabet, the language and mode conflict of Figure 19, both copying impossibilities and strict separation. Definition 11 is read as comparing modes, following example (7). The observation about comparing buffer contents is in prose.
+
+[Word representations for bishops, knights and kings](manuscripts/chessboard-words.pdf) · [Verification package](manuscripts/sources/chessboard-words-verification.zip) · [Replay instructions and hashes](lean-verification/chessboard-words-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/768605076b9498c3610bc201cc718c5621e0123c)
+
+Lean 4.36.0 checks the exact four-row bishop result for at least four columns, the three-copy construction at every width, the shorter-side-plus-one bishop bound, the ten- and four-copy knight bounds and the four-copy king bound. PosRepBridge converts positions to words. The cited king lower bound and dimension comparison are external. Rook modules are included for reproducibility only.
+
