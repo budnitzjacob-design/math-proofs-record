@@ -3,6 +3,10 @@
 This snapshot preserves the PDFs and linked verification ZIPs from the public proof index.
 Consult the individual proof entries and manuscripts for the proof scope, author contributions, and priority assessments.
 
+[A 32-Point Counterexample to Magri’s No-Makeable-Contract Conjecture](manuscripts/magri-32.pdf) · [Verification package](manuscripts/sources/magri-32-verification.zip) · [Replay instructions and hashes](lean-verification/magri-32-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/738e01e2b9d724b319d4e1af1ed9ab8dbaad41da)
+
+The 32–8 deal exceeds Magri’s proposed gap of 20. DDS and a standalone C++ minimax checker agree on all 20 values. Lean 4.36.0 checks the deck, point counts and supplied table bounds. The exact maximum and first publication remain open. See the [priority assessment](https://jacobbudnitz.com/math-proof-priority.html#magri-32).
+
 [Existential frames for multiplicative Lambek calculi with subexponentials](manuscripts/lambek-frames.pdf) · [Verification package](manuscripts/sources/lambek-frames-verification.zip) · [Replay instructions and hashes](lean-verification/lambek-frames-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/3134fc08e0439b708ddf1131092a9b573f52c0e5)
 
 Lean 4.36.0 checks soundness and completeness with cut, unit, ordered lists, adjacent contraction and no additives. Three sequents fail for one index with all structural permissions empty. Separate independence of the rules and cut elimination are outside the result.
