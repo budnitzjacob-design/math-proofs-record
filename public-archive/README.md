@@ -3,6 +3,10 @@
 This snapshot preserves the PDFs and linked verification ZIPs from the public proof index.
 Consult the individual proof entries and manuscripts for the proof scope, author contributions, and priority assessments.
 
+[Conjunctive preimages of tier-based languages](manuscripts/subregular-phonology.pdf) · [Verification package](manuscripts/sources/subregular-phonology-verification.zip) · [Replay instructions and hashes](lean-verification/subregular-phonology-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/8b8faf2807df6903176dd905383a73cf21c7fd9b)
+
+Lean 4.36.0 checks the source grammar, the exclusion of every MITSL language agreeing on nonempty words, the full-word preimage, fixed-width DFA test, tier-count hierarchy and incomparability witnesses. The extension from lists to sets and the implication for varieties are explained in prose. The DFA test takes the factor width as input.
+
 [When rankings and weights agree on every subtableau](manuscripts/ot-hg.pdf) · [Verification package](manuscripts/sources/ot-hg-verification.zip) · [Replay and hashes](lean-verification/ot-hg-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/2d0bba33c1c999d12eb141c2fb98c8844055aaa2)
 
 Run bash verify.sh in the extracted package. Lean checks the minimal-cycle criterion and both families. The audit distinguishes the written reductions.
