@@ -43,3 +43,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Minimax approval voting without a pure candidacy equilibrium
 
 [Paper](mav-candidacy/mav-candidacy.pdf) · [Verification package](mav-candidacy/mav-candidacy-verification.zip) · [Hashes](mav-candidacy/SHA256SUMS). Lean checks MAV.result for both voter profiles and every committee size. The paper explains how lexicographic priority meets the comparison conditions.
+
+## December 14 reviewed manuscripts
+
+[Eleven papers with scope notes, checksums and verification packages](dec14-reviewed/README.md)
