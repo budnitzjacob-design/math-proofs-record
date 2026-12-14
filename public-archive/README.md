@@ -430,3 +430,7 @@ The upper bound and word specialize [Broere and Zantema, Theorem 10](https://arx
 [Testing replies in two-move checkers with kings](manuscripts/checkers-replies.pdf) · [Package](manuscripts/sources/checkers-replies-verification.zip) · [Audit](lean-verification/checkers-replies-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/9c0d74e53afef3d36bd21648e2d49b4e7abbb6c3)
 
 Run lean CheckersTheorems.lean and the five Python commands in the package README. Lean checks nine structural and arithmetic declarations. The polynomial test for restricted king replies is a written proof, and Python verifies the finite tables. The unrestricted problems remain open here.
+
+[Word representations of rook graphs and bishop graphs](manuscripts/rook-exact.pdf) · [Package](manuscripts/sources/rook-exact-verification.zip) · [Scope and hashes](lean-verification/rook-exact-lean-audit.txt) · [Source revision](https://github.com/budnitzjacob-design/portfolio/commit/144c5587037558b0beadbcc2817fdb95332de083)
+
+Run lake build and lake env lean Audit.lean in the extracted package. Lean 4.36.0 checks the exact rook minimum and both bishop inequalities. The latter leave the general bishop question open. Run python3 check.py for the optional word comparisons.
