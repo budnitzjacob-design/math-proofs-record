@@ -3,6 +3,10 @@
 This snapshot preserves the PDFs and linked verification ZIPs from the public proof index.
 Consult the individual proof entries and manuscripts for the proof scope, author contributions, and priority assessments.
 
+[When rankings and weights agree on every subtableau](manuscripts/ot-hg.pdf) · [Verification package](manuscripts/sources/ot-hg-verification.zip) · [Replay and hashes](lean-verification/ot-hg-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/2d0bba33c1c999d12eb141c2fb98c8844055aaa2)
+
+Run bash verify.sh in the extracted package. Lean checks the minimal-cycle criterion and both families. The audit distinguishes the written reductions.
+
 [Balance certificates for syllogistic logic with most](manuscripts/syllogistic-most-neg.pdf) · [Verification package](manuscripts/sources/syllogistic-most-neg-verification.zip) · [Replay instructions and hashes](lean-verification/syllogistic-most-neg-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/9b41e934d03d4474149dbd176ac655a6815ee1dc)
 
 Lean 4.36.0 checks the mixed integer alternative, literal and Boolean completeness for finite premise lists over finite domains, including more and at least as many, and unbounded support for single certificates. The size calculation for the deletion models and passage to nonempty domains are written arguments. The lower bound does not cover arbitrary multistep rules.
