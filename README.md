@@ -79,3 +79,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Four radii in graph burning, December 14
 
 [Spanning trees and the four-radius bound with verification](four-radii/README.md)
+
+## Taiwanese Mahjong, December 14
+
+[Full-sided waits in generalized Taiwanese Mahjong with verification](mahjong/README.md)
