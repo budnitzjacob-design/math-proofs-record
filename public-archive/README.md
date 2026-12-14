@@ -414,3 +414,7 @@ Run lake build and lake env lean Audit.lean in the extracted package. Theorem 1 
 
 Extract the ZIP and run `lake build` and `lake env lean AxiomAudit.lean` with Lean 4.36.0. Compare with audit.txt. The README maps the capture bound under induced exclusions, the structural lemmas and Petersen cop number to the declarations. The comparison with earlier work is outside the formal proof.
  [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/0ba984097489f8ed636e2cbe439fb96a41da9045)
+
+[Three limit shapes in generalized Bulgarian solitaire](manuscripts/bulgarian-solitaire.pdf) · [Package](manuscripts/sources/bulgarian-solitaire-verification.zip) · [Scope and hashes](lean-verification/bulgarian-solitaire-lean-audit.txt) · [Source revision](https://github.com/budnitzjacob-design/portfolio/commit/30eb21dfa6aedfa25b1f546af83a47b97f0a0328)
+
+Run lake build, lake env lean Types.lean and lake env lean GeneralizedBulgarianSolitaire/AxiomAudit.lean in the extracted package. Lean checks the finite family, quantitative gap and padding estimates. Real limits and the assembly across all deck sizes are proved in the text.
