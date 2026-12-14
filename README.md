@@ -75,3 +75,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Zero forcing and graph coalitions, December 14
 
 [Five papers with verification packages](forcing-and-coalitions/README.md)
+
+## Four radii in graph burning, December 14
+
+[Spanning trees and the four-radius bound with verification](four-radii/README.md)
