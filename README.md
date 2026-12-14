@@ -71,3 +71,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Graph burning, December 14
 
 [Three final radii and verification package](three-radii/README.md)
+
+## Zero forcing and graph coalitions, December 14
+
+[Five papers with verification packages](forcing-and-coalitions/README.md)
