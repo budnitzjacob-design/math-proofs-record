@@ -371,3 +371,7 @@ Lean 4.36.0 checks both four-agent menu bounds, the three-profile certificate an
 [A cotangent proof of Chebotarev’s Fourier pair inequality](manuscripts/chebotarev-conj1.pdf) · [Verification package](manuscripts/sources/chebotarev-conj1-verification.zip) · [Replay instructions and hashes](lean-verification/chebotarev-conj1-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/cb419eff74246d21235ddff77d24d0f675c13d23)
 
 Lean 4.36.0 checks ChebotarevConj1.chebotarev_conj1 for the full index range and closed interval, using the original complex coefficients. The text checks denominator nonvanishing and combines two formal cases with a minimum. Strict negativity above the threshold belongs to the cited prior work.
+
+[Cut and bilateral negation as failure in categorial grammar](manuscripts/categorial-naf.pdf) · [Verification package](manuscripts/sources/categorial-naf-verification.zip) · [Audit](lean-verification/categorial-naf-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/d89cdfb52a2a56b3bd7eb6ca287fa06402536767)
+
+Extract the ZIP and run `lake build` and `lake env lean Audit.lean` with Lean 4.36.0. Compare with audit.txt. The README maps singleton collapse, decision, polarity agreement, parity Cut and the atomic counterexample to declarations. The full modal displacement grammar is outside the formal comparison.
