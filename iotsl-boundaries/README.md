@@ -10,6 +10,6 @@ Theorem 2 uses IOTSLBoundaries.L_ab_is_OTSL33, L_ab_on_repeat (n at least two) a
 
 The earlier projection comparison is a written argument with an independent Python check. old.py implements the December 5 keep rule from Theorem 1 at https://jacobbudnitz.com/mathematics/alternating-tier and a reference automaton for the printed language. compare.py swaps the marker roles in the allowed factors. The product explores every reachable pair of reference and streaming states over all five letters. Two pending letters allow the earlier lookahead. The state also keeps one previous input letter and the last six tier letters, or records permanent failure. It flushes pending input and right padding at every state. Width six fails on adcdedb. At width seven the search closes after 627 pairs. The 297 pairs at width six are only the count seen before failure. This auxiliary comparison and the interpretation of the published definitions are outside Lean.
 
-Source revision https://github.com/budnitzjacob-design/portfolio/commit/11330cb5edfb4640025a03033dcb65870e60ff61
+Source revision https://github.com/budnitzjacob-design/portfolio/commit/aa9919a137c7fda3141abee699adb2f6a1921e35
 
 Run shasum -a 256 -c SHA256SUMS and extract the ZIP before replay.

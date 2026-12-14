@@ -1,4 +1,4 @@
-Source revision https://github.com/budnitzjacob-design/portfolio/commit/f433c6d472309b424ea329c5e8973d2152df1890
+Source revision https://github.com/budnitzjacob-design/portfolio/commit/aa9919a137c7fda3141abee699adb2f6a1921e35
 
 The value of Colonel Blotto with capped marginal distributions
 

@@ -12,6 +12,6 @@ All names are in PrinceTour. The sole theorem is mella_open_problem_iff. For n a
 
 The Python programs are illustrative. They are not proof dependencies. check_cases.py uses the equivalent maximum of the absolute changes of x+y and x−y. It checks coverage, cycle closure and retained edges and compares four published tables up to all eight square symmetries, cyclic shifts and reversal. The table on page five is indexed by build_tour(5,9), with the first row at y=9. Earlier tables are from Mella pp.36–37 and Chartrand and Zhang Fig.10. No firstness is claimed for these parameters. The published results and Google DeepMind formalization are credited in the paper.
 
-Source revision https://github.com/budnitzjacob-design/portfolio/commit/4d0d31e89c73c001e16db2a5a31d15cdcc11433c
+Source revision https://github.com/budnitzjacob-design/portfolio/commit/aa9919a137c7fda3141abee699adb2f6a1921e35
 
 Run shasum -a 256 -c SHA256SUMS and extract the ZIP before replay.

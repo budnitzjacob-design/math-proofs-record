@@ -18,6 +18,6 @@ All names below are in WarCycleDivisibility.
 
 Earlier results and overlap are identified in the paper. No priority claim for a first disproof or for the triangular survival bound.
 
-Source revision https://github.com/budnitzjacob-design/portfolio/commit/20cd66b0c16199f995d7e5772c8f95bbdfd46cce
+Source revision https://github.com/budnitzjacob-design/portfolio/commit/aa9919a137c7fda3141abee699adb2f6a1921e35
 
 Check shasum -a 256 -c SHA256SUMS and extract the verification ZIP before running the commands above.

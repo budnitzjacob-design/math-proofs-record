@@ -12,6 +12,6 @@ All declarations belong to QFLFPFig11.
 * Theorem 2 uses no_bare_second. It rules out even agreement on letter positions, leaving endpoint values unconstrained. Its iterative statement applies to all QFWithA bodies. The least fixed point interpretation requires positivity as in the article. It does not rule out using a label test or Boolean operations outside the fixed point.
 * The reading of Chandlee and Jardine (2019), Definitions 2–4, equation (11) and Figure 11, is a written comparison. QFLFPFormula explicitly permits outer Boolean operations. Neither the paper nor the formalization proves or disproves Conjecture 1.
 
-Source revision https://github.com/budnitzjacob-design/portfolio/commit/6499654a586bf01108ffd238dfb7f7fd3900372d
+Source revision https://github.com/budnitzjacob-design/portfolio/commit/aa9919a137c7fda3141abee699adb2f6a1921e35
 
 Run shasum -a 256 -c SHA256SUMS and extract the ZIP before replay.

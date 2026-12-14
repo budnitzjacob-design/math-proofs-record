@@ -1,5 +1,7 @@
 # Public manuscript verification archive
 
+[December 14 abstract revisions and matching downloads](../ABSTRACTS-2026-12-14.md)
+
 This snapshot preserves the PDFs and linked verification ZIPs from the public proof index.
 Consult the individual proof entries and manuscripts for the proof scope, author contributions, and priority assessments.
 
