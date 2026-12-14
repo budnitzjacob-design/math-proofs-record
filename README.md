@@ -55,3 +55,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## December 14 graph papers
 
 [Three papers with scope notes, checksums and verification packages](graph-round-two/README.md)
+
+## December 14 domination and graph papers
+
+[Six papers and a rook companion with scope notes, checksums and verification packages](dec14-domination/README.md)
