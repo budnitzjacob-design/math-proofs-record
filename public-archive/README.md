@@ -396,3 +396,8 @@ Run lake build, lake env lean Types.lean and lake env lean Audit.lean in the ext
 
 Extract and run `lake build` and `lake env lean Audit.lean` with Lean 4.36.0. Compare with audit.txt. The README maps the pair calculation, finite-support obstructions, grammar results and positive cases to the declarations. The structural interpretation of Conjecture 25 and the real supremum argument are written separately.
  [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/0b45b1d26aab40e57aed6e82716b9dc953fde808)
+
+
+[Two fair drafts for the five-cycle](manuscripts/two-fair-drafts.pdf) · [Verification package](manuscripts/sources/two-fair-drafts-verification.zip) · [Audit](lean-verification/two-fair-drafts-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/ab9cbd8745ea37fa19fa559c815a8465613bdaff)
+
+Extract and run `lean -DwarningAsError=true TwoDrafts.lean` with Lean 4.36.0. The combined theorem checks both bounds. Run `python3 pair.py` for the separate defect table. Compare with pair.log.
