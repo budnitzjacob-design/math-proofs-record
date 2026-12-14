@@ -418,3 +418,7 @@ Extract the ZIP and run `lake build` and `lake env lean AxiomAudit.lean` with Le
 [Three limit shapes in generalized Bulgarian solitaire](manuscripts/bulgarian-solitaire.pdf) · [Package](manuscripts/sources/bulgarian-solitaire-verification.zip) · [Scope and hashes](lean-verification/bulgarian-solitaire-lean-audit.txt) · [Source revision](https://github.com/budnitzjacob-design/portfolio/commit/30eb21dfa6aedfa25b1f546af83a47b97f0a0328)
 
 Run lake build, lake env lean Types.lean and lake env lean GeneralizedBulgarianSolitaire/AxiomAudit.lean in the extracted package. Lean checks the finite family, quantitative gap and padding estimates. Real limits and the assembly across all deck sizes are proved in the text.
+
+[Representation numbers of rook graphs with three rows](manuscripts/rook-representation.pdf) · [Package](manuscripts/sources/rook-representation-verification.zip) · [Audit](lean-verification/rook-representation-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/65a8f4f3909db4fb7c0b86b265add6451403348e)
+
+Run python3 closure.py in the extracted package, then lake build and lake env lean Audit.lean in ChessboardRepNumber. Lean checks the rook bounds and three-row equality and excludes fewer than four copies for bishops on boards at least six by six. The independent case counts and the citation for bishop representability are separate.
