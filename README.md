@@ -87,3 +87,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Forcing, domination and the four-cycle game, December 14
 
 [Six papers with verification packages](forcing-and-four-cycles/README.md)
+
+## December 14 logic papers
+
+[Fourteen papers with scope notes, checksums and verification packages](logic-dec14-fourteen/README.md)
