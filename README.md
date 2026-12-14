@@ -39,3 +39,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 [Paper](public-archive/manuscripts/ern-sayson-bridge-torch.pdf) · [Lean and TeX with replay instructions](public-archive/manuscripts/sources/ern-sayson-bridge-torch-verification.zip) · [Theorem types and hashes](public-archive/lean-verification/ern-sayson-bridge-torch-lean-audit.txt)
 
 [Source revision](https://github.com/budnitzjacob-design/portfolio/commit/e691992f1f26bf09e8f50b5efa0016f8fd70a890). Lean checks both optimal times and recurrences for the population ranges in Theorem 1.
+
+## Minimax approval voting without a pure candidacy equilibrium
+
+[Paper](mav-candidacy/mav-candidacy.pdf) · [Verification package](mav-candidacy/mav-candidacy-verification.zip) · [Hashes](mav-candidacy/SHA256SUMS). Lean checks MAV.result for both voter profiles and every committee size. The paper explains how lexicographic priority meets the comparison conditions.
