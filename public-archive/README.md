@@ -379,3 +379,7 @@ Lean 4.36.0 checks ChebotarevConj1.chebotarev_conj1 for the full index range and
 [Cut and bilateral negation as failure in categorial grammar](manuscripts/categorial-naf.pdf) · [Verification package](manuscripts/sources/categorial-naf-verification.zip) · [Audit](lean-verification/categorial-naf-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/d89cdfb52a2a56b3bd7eb6ca287fa06402536767)
 
 Extract the ZIP and run `lake build` and `lake env lean Audit.lean` with Lean 4.36.0. Compare with audit.txt. The README maps singleton collapse, decision, polarity agreement, parity Cut and the atomic counterexample to declarations. The full modal displacement grammar is outside the formal comparison.
+
+[Modal logic of finite Henkin extensions](manuscripts/walsh-gq.pdf) · [Package](manuscripts/sources/walsh-gq-verification.zip) · [Scope and hashes](lean-verification/walsh-gq-lean-audit.txt) · [Source revision](https://github.com/budnitzjacob-design/portfolio/commit/c57b8da7404dfce34eb71e19b12677e8d47a2d68)
+
+Run lake build, lake env lean Types.lean and lake env lean Audit.lean in the extracted package. See its README for the finite scope and written reductions.
