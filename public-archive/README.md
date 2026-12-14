@@ -422,3 +422,7 @@ Run lake build, lake env lean Types.lean and lake env lean GeneralizedBulgarianS
 [Representation numbers of rook graphs with three rows](manuscripts/rook-representation.pdf) · [Package](manuscripts/sources/rook-representation-verification.zip) · [Audit](lean-verification/rook-representation-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/19703fc1c0a38fc183981debc49b6535b8eb678b)
 
 The upper bound and word specialize [Broere and Zantema, Theorem 10](https://arxiv.org/pdf/1808.01800#page=6). The new step appears to be the three-copy exclusion. Run python3 closure.py in the extracted package, then lake build and lake env lean Audit.lean in ChessboardRepNumber. Lean checks the rook bounds and three-row equality and excludes fewer than four copies for bishops on boards at least six by six. The independent case counts and the citation for bishop representability are separate.
+
+[Testing replies in two-move checkers with kings](manuscripts/checkers-replies.pdf) · [Package](manuscripts/sources/checkers-replies-verification.zip) · [Audit](lean-verification/checkers-replies-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/9c0d74e53afef3d36bd21648e2d49b4e7abbb6c3)
+
+Run lean CheckersTheorems.lean and the five Python commands in the package README. Lean checks nine structural and arithmetic declarations. The polynomial test for restricted king replies is a written proof, and Python verifies the finite tables. The unrestricted problems remain open here.
