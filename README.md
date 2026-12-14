@@ -83,3 +83,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Taiwanese Mahjong, December 14
 
 [Full-sided waits in generalized Taiwanese Mahjong with verification](mahjong/README.md)
+
+## Forcing, domination and the four-cycle game, December 14
+
+[Six papers with verification packages](forcing-and-four-cycles/README.md)
