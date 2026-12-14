@@ -63,3 +63,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Guarding an edge, December 14
 
 [Expository note with verification package](matching-cops-note/README.md)
+
+## Timed capture, December 14
+
+[Timed strategy with Lean verification](square-pursuit/README.md)
