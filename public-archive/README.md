@@ -3,6 +3,14 @@
 This snapshot preserves the PDFs and linked verification ZIPs from the public proof index.
 Consult the individual proof entries and manuscripts for the proof scope, author contributions, and priority assessments.
 
+[Existential frames for multiplicative Lambek calculi with subexponentials](manuscripts/lambek-frames.pdf) · [Verification package](manuscripts/sources/lambek-frames-verification.zip) · [Replay instructions and hashes](lean-verification/lambek-frames-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/3134fc08e0439b708ddf1131092a9b573f52c0e5)
+
+Lean 4.36.0 checks soundness and completeness with cut, unit, ordered lists, adjacent contraction and no additives. Three sequents fail for one index with all structural permissions empty. Separate independence of the rules and cut elimination are outside the result.
+
+[Reduced normal form for strongly congruential grammars](manuscripts/guarded-rnf.pdf) · [Verification package](manuscripts/sources/guarded-rnf-verification.zip) · [Replay instructions and hashes](lean-verification/guarded-rnf-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/3134fc08e0439b708ddf1131092a9b573f52c0e5)
+
+Lean 4.36.0 checks the unrestricted third and fourth conditions imply empty yields. With the nonempty-context guard it checks nonexistence for positive equal blocks and two nonisomorphic useful grammars for four words. Strong congruentiality uses full class equality. The left-side length bound suffices in Lean. The paper also explains the right side.
+
 [Conjunctive preimages of tier-based languages](manuscripts/subregular-phonology.pdf) · [Verification package](manuscripts/sources/subregular-phonology-verification.zip) · [Replay instructions and hashes](lean-verification/subregular-phonology-lean-audit.txt) · [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/8b8faf2807df6903176dd905383a73cf21c7fd9b)
 
 Lean 4.36.0 checks the source grammar, the exclusion of every MITSL language agreeing on nonempty words, the full-word preimage, fixed-width DFA test, tier-count hierarchy and incomparability witnesses. The extension from lists to sets and the implication for varieties are explained in prose. The DFA test takes the factor width as input.
