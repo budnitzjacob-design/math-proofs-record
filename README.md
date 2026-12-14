@@ -67,3 +67,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Timed capture, December 14
 
 [Timed strategy with Lean verification](square-pursuit/README.md)
+
+## Graph burning, December 14
+
+[Three final radii and verification package](three-radii/README.md)
