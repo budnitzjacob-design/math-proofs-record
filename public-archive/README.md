@@ -409,3 +409,8 @@ Run lake build and lake env lean Audit.lean in the extracted package. Its README
 [Wall–sink duality by reversing the mex recurrence](manuscripts/wall-sink.pdf) · [Package](manuscripts/sources/wall-sink-verification.zip) · [Scope and hashes](lean-verification/wall-sink-lean-audit.txt) · [Source revision](https://github.com/budnitzjacob-design/portfolio/commit/7eab3a3ee80a956b4c8773bba2cbb1cb1990cb66)
 
 Run lake build and lake env lean Audit.lean in the extracted package. Theorem 1 assumes a pure sink period. The package proves that input in the linear case and cites Bhagat et al. for the quadratic case. Run python3 example.py for the finite table check. McBee’s [Theorem 1.5](https://doi.org/10.5281/zenodo.25023543) predates this alternative proof.
+
+[Two moves at the end of a Gyárfás path](manuscripts/gyarfas-two-moves.pdf) · [Verification package](manuscripts/sources/gyarfas-two-moves-verification.zip) · [Audit](lean-verification/gyarfas-two-moves-lean-audit.txt)
+
+Extract the ZIP and run `lake build` and `lake env lean AxiomAudit.lean` with Lean 4.36.0. Compare with audit.txt. The README maps the capture bound under induced exclusions, the structural lemmas and Petersen cop number to the declarations. The comparison with earlier work is outside the formal proof.
+ [Site revision](https://github.com/budnitzjacob-design/portfolio/commit/0ba984097489f8ed636e2cbe439fb96a41da9045)
