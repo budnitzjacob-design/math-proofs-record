@@ -95,3 +95,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## December 15 compression papers
 
 [Two papers with scope notes, checksums and verification packages](compression-dec15/README.md)
+
+## Quantitative linguistics, December 15
+
+[Four papers with verification packages](dependency-orders/README.md)
