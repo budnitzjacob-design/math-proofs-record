@@ -1,6 +1,6 @@
 # Verification packages, December 15, 2026
 
-[Website source revision](https://github.com/budnitzjacob-design/portfolio/commit/edcb184d71d0d50367cabc4cdf0ba44a9c42549e). Verify with `shasum -a 256 -c SHA256SUMS` here. Extract each verification ZIP separately and run `sh verify.sh` with elan, Lean 4.36.0 and Python 3.11 or newer and Mathlib v4.36.0. Each package includes the TeX source and the exact type and axiom audit. See the individual scope statements below.
+[Website source revision](https://github.com/budnitzjacob-design/portfolio/commit/3ce4ba4dd205292e29de00ea7f698cc07f2ad4ea). Verify with `shasum -a 256 -c SHA256SUMS` here. Extract each verification ZIP separately and run `sh verify.sh` with elan, Lean 4.36.0 and Python 3.11 or newer and Mathlib v4.36.0. Each package includes the TeX source and the exact type and axiom audit. See the individual scope statements below.
 
 ## The sharp lower bound for syntactic dependency optimality
 
@@ -37,3 +37,5 @@ Lean verifies the main theorem for the stated three-coordinate formula on distin
 In Partnership with [Luminal](https://www.luminal.com/)
 
 [Original editions before the byline revision](https://github.com/budnitzjacob-design/math-proofs-record/tree/bc5b6b72a81999d6336a40172276f1d69b86e96e/dependency-orders).
+
+[Previous editions before the spacing revision](https://github.com/budnitzjacob-design/math-proofs-record/tree/83ee188fbd1b19c20c2a333b51360bbf0f154c77/dependency-orders).
