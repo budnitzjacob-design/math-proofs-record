@@ -1,6 +1,6 @@
 # Verification packages, December 15, 2026
 
-[Website source revision](https://github.com/budnitzjacob-design/portfolio/commit/77d6152c7af85beef023423f6efef54b19fcf221). Verify with `shasum -a 256 -c SHA256SUMS` here. Extract each verification ZIP separately and follow its README with Lean 4.36.0, the specified Mathlib revision and Python 3. Each package includes the TeX source and the exact type and axiom audit. See the individual scope statements below.
+[Website source revision](https://github.com/budnitzjacob-design/portfolio/commit/edcb184d71d0d50367cabc4cdf0ba44a9c42549e). Verify with `shasum -a 256 -c SHA256SUMS` here. Extract each verification ZIP separately and follow its README with Lean 4.36.0, the specified Mathlib revision and Python 3. Each package includes the TeX source and the exact type and axiom audit. See the individual scope statements below.
 
 ## Three greedy merges in byte-pair encoding
 
@@ -19,3 +19,5 @@ Hucke proved a growing loss for global Greedy with a growing alphabet. The same 
 Lean checks the unary driver comparison and two numerical margins. The binary encoding, shared marker invariant, forced substitutions and asymptotic conclusion are proved in writing using the cited factor lemmas.
 
 In Partnership with [Luminal](https://www.luminal.com/)
+
+[Original editions before the byline revision](https://github.com/budnitzjacob-design/math-proofs-record/tree/bc5b6b72a81999d6336a40172276f1d69b86e96e/compression-dec15).
