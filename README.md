@@ -4,6 +4,8 @@ The [public manuscript archive](public-archive/README.md) mirrors 105 published 
 
 ## Standalone packages
 
+- [Exponential constant windows in minimum-time firing squads](firing-squad-windows/README.md)
+
 - [Precinct size](precinct/precinct-verification.zip)
 - [Domination modes](leaf-modes/leaf-modes-artifact-v1.zip)
 - [Uniform linear hyperpath](hyperpath/hyperpath-verification.zip)
