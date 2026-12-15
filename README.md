@@ -101,3 +101,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Quantitative linguistics, December 15
 
 [Four papers with verification packages](dependency-orders/README.md)
+
+## Voting, forcing, graphs, automata and logic, December 15
+
+[Nine papers with verification packages](dec15-reviewed-proofs/README.md)
