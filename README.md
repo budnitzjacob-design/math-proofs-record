@@ -91,3 +91,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## December 14 logic papers
 
 [Fourteen papers with scope notes, checksums and verification packages](logic-dec14-fourteen/README.md)
+
+## December 15 compression papers
+
+[Two papers with scope notes, checksums and verification packages](compression-dec15/README.md)
