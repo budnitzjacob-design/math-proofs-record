@@ -133,3 +133,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## A linear threshold for exact metric distortion in top-k voting, December 16
 
 [Manuscript and verification](top-k-threshold/README.md)
+
+## Peak inventory and the number of maximizing epochs, December 16
+
+[Manuscript and verification](peak-inventory/README.md)
