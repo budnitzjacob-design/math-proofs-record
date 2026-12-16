@@ -129,3 +129,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Dichromatic growth for arbitrary local transitivity sequences, December 16
 
 [Manuscript and verification](mixed-steps/README.md)
+
+## A linear threshold for exact metric distortion in top-k voting, December 16
+
+[Manuscript and verification](top-k-threshold/README.md)
