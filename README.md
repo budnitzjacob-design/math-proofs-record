@@ -161,3 +161,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Counterpoint, strict variety and Szeged–Wiener proofs, December 16
 
 [Three papers with verification packages](dec16-counterpoint-sv4-szeged/README.md)
+
+## Stable outcomes for proportional contracts, December 16
+
+[One paper with verification packages](proportional-contracts/README.md)
