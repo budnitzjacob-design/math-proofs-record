@@ -125,3 +125,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Approximation bounds for distributed proportionate flow shops, December 16
 
 [Manuscript and verification](flow-shop-bounds/README.md)
+
+## Dichromatic growth for arbitrary local transitivity sequences, December 16
+
+[Manuscript and verification](mixed-steps/README.md)
