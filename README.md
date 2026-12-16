@@ -121,3 +121,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Two forbidden patterns in bounded confidence dynamics, December 16
 
 [Manuscript and verification](cluster-patterns/README.md)
+
+## Approximation bounds for distributed proportionate flow shops, December 16
+
+[Manuscript and verification](flow-shop-bounds/README.md)
