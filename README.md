@@ -105,3 +105,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Voting, forcing, graphs, automata and logic, December 15
 
 [Nine papers with verification packages](dec15-reviewed-proofs/README.md)
+
+## Word representations of king and toroidal graphs, December 15
+
+[Two papers with verification packages](king-and-torus/README.md)
