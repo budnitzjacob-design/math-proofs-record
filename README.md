@@ -165,3 +165,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Stable outcomes for proportional contracts, December 16
 
 [One paper with verification packages](proportional-contracts/README.md)
+
+## Full option sets in half-electorate voting, December 16
+
+[One paper with verification packages](half-electorate-options/README.md)
