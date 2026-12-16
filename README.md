@@ -117,3 +117,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## The semi-perfect threshold in the repeated prisoner’s dilemma, December 16
 
 [Manuscript and verification](state-cost/README.md)
+
+## Two forbidden patterns in bounded confidence dynamics, December 16
+
+[Manuscript and verification](cluster-patterns/README.md)
