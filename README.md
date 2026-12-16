@@ -149,3 +149,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Tight examples for sequential greedy drone coverage, December 16
 
 [Manuscript and verification](greedy-coverage/README.md)
+
+## Enum-MB scheduling bounds, December 16
+
+[One paper with verification packages](enum-mb/README.md)
