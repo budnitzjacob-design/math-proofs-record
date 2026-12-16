@@ -113,3 +113,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Sharp envy bounds for cyclic partition matroids, December 16
 
 [Manuscript and verification](matroid-envy/README.md)
+
+## The semi-perfect threshold in the repeated prisoner’s dilemma, December 16
+
+[Manuscript and verification](state-cost/README.md)
