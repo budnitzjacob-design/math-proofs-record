@@ -153,3 +153,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Enum-MB scheduling bounds, December 16
 
 [One paper with verification packages](enum-mb/README.md)
+
+## Rhythm and game proofs, December 16
+
+[Three papers with verification packages](dec16-rhythm-and-games/README.md)
