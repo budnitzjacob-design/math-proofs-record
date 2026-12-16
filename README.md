@@ -157,3 +157,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Rhythm and game proofs, December 16
 
 [Three papers with verification packages](dec16-rhythm-and-games/README.md)
+
+## Counterpoint, strict variety and Szeged–Wiener proofs, December 16
+
+[Three papers with verification packages](dec16-counterpoint-sv4-szeged/README.md)
