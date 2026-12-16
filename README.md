@@ -169,3 +169,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Full option sets in half-electorate voting, December 16
 
 [One paper with verification packages](half-electorate-options/README.md)
+
+## Aperiodicity of infinite tempo canons, December 16
+
+[One paper with verification packages](tempo-canon-aperiodicity/README.md)
