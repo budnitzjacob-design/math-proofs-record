@@ -145,3 +145,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Support languages of probabilistic tier grammars, December 16
 
 [Manuscript and verification](tier-support/README.md)
+
+## Tight examples for sequential greedy drone coverage, December 16
+
+[Manuscript and verification](greedy-coverage/README.md)
