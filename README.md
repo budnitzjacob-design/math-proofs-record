@@ -141,3 +141,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Convergence and cycles in ordinal opinion dynamics, December 16
 
 [Manuscript and verification](ordinal-masks/README.md)
+
+## Support languages of probabilistic tier grammars, December 16
+
+[Manuscript and verification](tier-support/README.md)
