@@ -109,3 +109,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Word representations of king and toroidal graphs, December 15
 
 [Two papers with verification packages](king-and-torus/README.md)
+
+## Sharp envy bounds for cyclic partition matroids, December 16
+
+[Manuscript and verification](matroid-envy/README.md)
