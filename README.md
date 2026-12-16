@@ -137,3 +137,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Peak inventory and the number of maximizing epochs, December 16
 
 [Manuscript and verification](peak-inventory/README.md)
+
+## Convergence and cycles in ordinal opinion dynamics, December 16
+
+[Manuscript and verification](ordinal-masks/README.md)
