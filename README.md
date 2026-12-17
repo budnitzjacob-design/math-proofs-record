@@ -189,3 +189,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Choice, balanced words and graphs, December 16
 
 [Six papers with verification packages](dec16-six-manuscripts/README.md)
+
+## Two Sombor indices at fixed cyclomatic number, December 16
+
+[Manuscript and verification](sombor-cut/README.md)
