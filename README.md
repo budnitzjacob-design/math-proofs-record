@@ -181,3 +181,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Full participation in Bakers and Millers games, December 16
 
 [One paper with verification packages](bakers-millers-full-participation/README.md)
+
+## Sombor coindex, dichotomy counts, and enharmonic reflection, December 16
+
+[Three papers with verification packages](dec16-sombor-dichotomy-enharmonic/README.md)
