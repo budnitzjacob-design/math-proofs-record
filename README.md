@@ -203,3 +203,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Graph invariants, chessboards and formal languages, December 16
 
 [Nine manuscripts and verification packages](dec16-graphs-and-languages/README.md)
+
+## Static information pricing and robust appointment scheduling, December 16
+
+[Manuscripts and verification](pricing-and-scheduling/README.md)
