@@ -1,0 +1,18 @@
+import ContractLattice
+
+#print axioms ContractLattice.ContractMarket.firm_subst_of_strong_subst
+#print axioms ContractLattice.ContractMarket.choice_path_indep_firm
+#print axioms ContractLattice.ContractMarket.geF_refl
+#print axioms ContractLattice.ContractMarket.geF_trans
+#print axioms ContractLattice.ContractMarket.geF_antisymm
+#print axioms ContractLattice.ContractMarket.empty_wqs
+#print axioms ContractLattice.ContractMarket.empty_le_wqs
+#print axioms ContractLattice.ContractMarket.joinO_wqs
+#print axioms ContractLattice.ContractMarket.joinO_is_lub
+#print axioms ContractLattice.ContractMarket.meetO_is_glb
+#print axioms ContractLattice.ContractMarket.wqs_is_lattice
+#print axioms ContractLattice.ContractMarket.tarskiF_wqs
+#print axioms ContractLattice.ContractMarket.tarskiF_extensive
+#print axioms ContractLattice.ContractMarket.tarskiF_isotone
+#print axioms ContractLattice.ContractMarket.tarskiF_fixed_iff_stable
+#print axioms ContractLattice.ContractMarket.stable_is_nonempty_lattice

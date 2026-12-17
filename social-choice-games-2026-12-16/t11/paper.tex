@@ -1,0 +1,219 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Impossibility of Aggregating Coalitional Rankings under Ceteris Paribus Majority and Sharp Power-Set Cycle Thresholds}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We resolve in the negative the open question posed in Section~4.3 of Suzuki (2026, \texttt{arXiv:2611.19021}) asking whether there exists a social ranking solution $R$ satisfying ceteris paribus majority extension (CPE), union consistency (UCON), independence of nondiscriminating sets (INDS), and triple-acyclicity (TA). We show that CPE and TA are already incompatible on singleton profiles---even without invoking UCON or INDS, even when coalitional power relations are restricted to complete power-set domains $2^N \setminus \{\emptyset\}$, and even when restricted further to strict linear orders. Moreover, we establish the exact minimal ground-set thresholds for CP-majority 3-cycles on full power sets $2^N \setminus \{\emptyset\}$: (i)~for weak orders, every CP-majority relation is triple-acyclic when $|N| \le 3$, whereas an explicit weak order at $|N| = 4$ yields a strict 3-cycle with margins $(+1, +1, +1)$; and (ii)~for strict linear orders, a triple-decomposition parity barrier proves that every CP-majority relation is triple-acyclic when $|N| \le 4$, whereas an explicit strict linear order at $|N| = 5$ (all 31 nonempty coalitions strictly ranked) yields a strict 3-cycle with margins $(+2, +4, +2)$.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}
+
+In social ranking theory and cooperative game theory, a fundamental problem is to rank individual agents based on one or more ordinal rankings over coalitions (power relations). In a recent paper, Suzuki~\cite{Suzuki2026} develops an Arrovian aggregation framework for finite multiset profiles $\pi \in \Pi$ of weak orders $\succsim \in \mathcal{R}$ over finite collections of nonempty coalitions $\mathcal{D} \subseteq \mathcal{X}$. Theorem~6 of~\cite{Suzuki2026} proves that no social ranking solution $R : \Pi \to \mathcal{B}(X)$ satisfies Lex-cel extension (LE), union consistency (UCON), independence of nondiscriminating sets (INDS), and triple-acyclicity (TA). In Section~4.3 (\emph{under Arrow's impossibility}), Suzuki explicitly asks whether this impossibility persists when Lex-cel extension is replaced by \emph{ceteris paribus majority extension} (CPE).
+
+In this note we answer Suzuki's open question completely and establish sharp combinatorial thresholds for the emergence of CP-majority 3-cycles on full power-set domains $2^N \setminus \{\emptyset\}$. Our main findings are:
+\begin{enumerate}
+\item \textbf{Impossibility (Resolving \texttt{arXiv:2611.19021}, Sec.~4.3):} No social ranking solution satisfies CPE and TA---and therefore none satisfies CPE, UCON, INDS, and TA---on any domain containing the full power-set weak orders on $4$ individuals, or even containing only the strict linear orders on the full power set of $5$ individuals.
+\item \textbf{Sharp Threshold for Weak Orders ($n = 4$):} On $2^N \setminus \{\emptyset\}$ with $|N| = 3$, every weak order has a triple-acyclic CP-majority relation; at $|N| = 4$, an explicit weak order induces a strict 3-cycle $0 \succ^{\mathrm{CP}} 1 \succ^{\mathrm{CP}} 2 \succ^{\mathrm{CP}} 0$ with net margins $(+1, +1, +1)$.
+\item \textbf{Sharp Threshold for Strict Linear Orders ($n = 5$):} On $2^N \setminus \{\emptyset\}$ with $|N| = 4$, \emph{every} strict linear order has a triple-acyclic CP-majority relation, due to a parity obstruction: each pairwise net margin sums $2^{4-2} = 4$ signs in $\{-1, +1\}$, so a strict 3-cycle would require total net margin $\ge 2 + 2 + 2 = 6$, exceeding the $4$-triple upper bound $4$. At $|N| = 5$, this barrier breaks ($6 \le 8$), and an explicit strict linear order on all $31$ nonempty coalitions induces a strict 3-cycle with net margins $(+2, +4, +2)$.
+\end{enumerate}
+
+\section{Preliminaries and the Triple-Decomposition Lemma}
+
+Let $N = \{0, 1, \dots, n-1\}$ be a finite set of individuals and let $\mathcal{P}^+(N) = 2^N \setminus \{\emptyset\}$. A \emph{weak order} (complete, transitive preorder) $\succsim$ on $\mathcal{P}^+(N)$ induces a strict relation $A \succ B \iff A \succsim B \land \neg(B \succsim A)$ and a signed comparison function
+\[
+\operatorname{sign}_\succsim(A, B) =
+\begin{cases}
++1 & \text{if } A \succ B,\\
+-1 & \text{if } B \succ A,\\
+0  & \text{otherwise.}
+\end{cases}
+\]
+A weak order is a \emph{strict linear order} if it is antisymmetric ($A \succsim B \land B \succsim A \implies A = B$). For distinct $x, y \in N$, the \emph{ceteris paribus (CP) net margin} of $x$ over $y$ is
+\[
+m_\succsim(x, y) = \sum_{S \subseteq N \setminus \{x, y\}} \operatorname{sign}_\succsim(S \cup \{x\},\, S \cup \{y\}),
+\]
+and the strict CP-majority relation is defined by $x \succ^{\mathrm{CP}} y \iff m_\succsim(x, y) > 0$.
+
+\begin{lemma}[Triple-Decomposition Bound]
+\label{lem:triple}
+For any weak order $\succsim$ on any set and any three elements $a, b, c$,
+\[
+\operatorname{sign}_\succsim(a, b) + \operatorname{sign}_\succsim(b, c) + \operatorname{sign}_\succsim(c, a) \le 1.
+\]
+\end{lemma}
+
+\begin{proof}
+By transitivity of $\succsim$, it is impossible for $a \succ b$, $b \succ c$, and $c \succ a$ to hold simultaneously. If exactly two of the three clockwise strict preferences hold---say $a \succ b$ and $b \succ c$---then transitivity forces $a \succ c$, so $\operatorname{sign}_\succsim(c, a) = -1$ and the sum equals $1 + 1 - 1 = 1$. If at most one clockwise strict preference holds, the sum is at most $1 + 0 + 0 = 1$.
+\end{proof}
+
+\section{Sharp Acyclicity Thresholds on Full Power Sets}
+
+For any three distinct individuals $\{x, y, z\} \subseteq N$ (without loss of generality $\{0, 1, 2\}$), the $3 \cdot 2^{n-2}$ pairwise ceteris paribus comparisons contributing to $m_\succsim(0,1) + m_\succsim(1,2) + m_\succsim(2,0)$ partition into exactly $2^{n-2}$ triples, indexed by $S \subseteq N \setminus \{0,1,2\}$:
+\begin{itemize}
+\item $2^{n-3}$ \emph{Type~A} triples $(S \cup \{0\},\, S \cup \{1\},\, S \cup \{2\})$, contributing
+\[
+\operatorname{sign}(S\cup\{0\}, S\cup\{1\}) + \operatorname{sign}(S\cup\{1\}, S\cup\{2\}) + \operatorname{sign}(S\cup\{2\}, S\cup\{0\});
+\]
+\item $2^{n-3}$ \emph{Type~B} triples $(S \cup \{0,2\},\, S \cup \{1,2\},\, S \cup \{0,1\})$, contributing
+\[
+\operatorname{sign}(S\cup\{0,2\}, S\cup\{1,2\}) + \operatorname{sign}(S\cup\{1,2\}, S\cup\{0,1\}) + \operatorname{sign}(S\cup\{0,1\}, S\cup\{0,2\}).
+\]
+\end{itemize}
+Summing Lemma~\ref{lem:triple} over all $2^{n-2}$ triples yields the universal bound
+\begin{equation}
+\label{eq:universal-bound}
+m_\succsim(0,1) + m_\succsim(1,2) + m_\succsim(2,0) \le 2^{n-2}.
+\end{equation}
+
+\begin{theorem}[Weak-Order Acyclicity at $n = 3$ and Strict-Order Parity Barrier at $n = 4$]
+\label{thm:acyclic}
+\leavevmode
+\begin{enumerate}
+\item For $n = 3$, every weak order $\succsim$ on $2^{\{0,1,2\}} \setminus \{\emptyset\}$ has a triple-acyclic CP-majority relation.
+\item For $n = 4$, every strict linear order $\succsim$ on $2^{\{0,1,2,3\}} \setminus \{\emptyset\}$ has a triple-acyclic CP-majority relation.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Suppose $0 \succ^{\mathrm{CP}} 1 \succ^{\mathrm{CP}} 2 \succ^{\mathrm{CP}} 0$. Each net margin is an integer $\ge 1$, so their sum is $\ge 3$. However, \eqref{eq:universal-bound} at $n = 3$ gives $m_\succsim(0,1) + m_\succsim(1,2) + m_\succsim(2,0) \le 2^{3-2} = 2$, a contradiction.
+
+(2)~Suppose $\succsim$ is a strict linear order on $2^{\{0,1,2,3\}} \setminus \{\emptyset\}$ and $0 \succ^{\mathrm{CP}} 1 \succ^{\mathrm{CP}} 2 \succ^{\mathrm{CP}} 0$. For each pair $(x, y)$, the four compared pairs $S \cup \{x\}$ vs.\ $S \cup \{y\}$ are distinct, so each of the four terms in $m_\succsim(x, y)$ belongs to $\{-1, +1\}$. The sum of four odd integers is even; hence $m_\succsim(x, y) > 0$ implies $m_\succsim(x, y) \ge 2$. Therefore $m_\succsim(0,1) + m_\succsim(1,2) + m_\succsim(2,0) \ge 2 + 2 + 2 = 6$, contradicting \eqref{eq:universal-bound} at $n = 4$, which gives at most $2^{4-2} = 4$.
+\end{proof}
+
+\section{Sharp Witnesses and Impossibility Resolution}
+
+Both thresholds in Theorem~\ref{thm:acyclic} are exact.
+
+\begin{theorem}[Sharp Cycle Witnesses at $n = 4$ (Weak) and $n = 5$ (Strict)]
+\label{thm:witnesses}
+\leavevmode
+\begin{enumerate}
+\item On $N = \{0,1,2,3\}$, define the weak order $\succsim_4$ via tier ranks (smaller rank = strictly better):
+\begin{align*}
+\{0\} &\mapsto 0,\quad \{1\} \mapsto 1,\quad \{2\} \mapsto 2,\\
+\{1,2\} &\mapsto 0,\quad \{0,1\} \mapsto 1,\quad \{0,2\} \mapsto 2,\\
+\{2,3\} &\mapsto 0,\quad \{0,3\} \mapsto 1,\quad \{1,3\} \mapsto 2,
+\end{align*}
+and rank $3$ for all remaining $6$ nonempty coalitions. Then $m_{\succsim_4}(0,1) = m_{\succsim_4}(1,2) = m_{\succsim_4}(2,0) = +1$, so $0 \succ^{\mathrm{CP}} 1 \succ^{\mathrm{CP}} 2 \succ^{\mathrm{CP}} 0$.
+
+\item On $N = \{0,1,2,3,4\}$, assign all $31$ nonempty coalitions distinct strict ranks $0, 1, \dots, 30$ across the $8$ disjoint triples (3 oriented to boost $(0,1),(1,2)$; 3 oriented to boost $(1,2),(2,0)$; 2 oriented to boost $(2,0),(0,1)$), followed by the remaining $7$ coalitions. Then $\succsim_5$ is a strict linear order on $2^N \setminus \{\emptyset\}$ with
+\[
+m_{\succsim_5}(0,1) = +2,\qquad m_{\succsim_5}(1,2) = +4,\qquad m_{\succsim_5}(2,0) = +2,
+\]
+yielding a strict 3-cycle $0 \succ^{\mathrm{CP}} 1 \succ^{\mathrm{CP}} 2 \succ^{\mathrm{CP}} 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Negative Resolution of Suzuki (2026, Sec.~4.3)]
+\label{cor:impossibility}
+There exists no social ranking solution $R : \Pi \to \mathcal{B}(X)$ satisfying CP-majority extension (CPE) and triple-acyclicity (TA)---and hence none satisfying CPE, union consistency (UCON), independence of nondiscriminating sets (INDS), and TA---on any domain containing the weak orders on $2^N \setminus \{\emptyset\}$ with $|N| \ge 4$ (or even restricted solely to strict linear orders on $2^N \setminus \{\emptyset\}$ with $|N| \ge 5$).
+\end{corollary}
+
+\begin{proof}
+By CPE, on the singleton profile $\{\!\{\succsim_4\}\!\}$ (respectively $\{\!\{\succsim_5\}\!\}$), the strict part of $R_{\{\!\{\succsim_4\}\!\}}$ coincides with $\succ^{\mathrm{CP}}$, which contains the strict 3-cycle $0 \succ^{\mathrm{CP}} 1 \succ^{\mathrm{CP}} 2 \succ^{\mathrm{CP}} 0$ by Theorem~\ref{thm:witnesses}, directly violating TA.
+\end{proof}
+
+
+\section{Scope of verification}
+Lean checks the small-domain obstructions and explicit cycles. The impossibility uses the singleton-profile extension defined here. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+\bibitem{Suzuki2026}
+T.~Suzuki,
+\emph{Aggregating Rankings of Coalitions to Rank Individuals},
+arXiv:2611.19021 (November 2026), \url{https://arxiv.org/abs/2611.19021}.
+\end{thebibliography}
+
+\end{document}

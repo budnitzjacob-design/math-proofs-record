@@ -1,0 +1,246 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Eleven Goods Do Not Suffice to Test Compatibility of Partition Matroid Ranks}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Alkassar, Ashuri, Fouz, and Mehlhorn (2026) introduced the notion of \emph{compatible} pairs of valuations to prove that EFX allocations exist for three agents when one has a general monotone valuation and the other two have compatible valuations. For partition-matroid rank valuations $v_1, v_2$ induced by partitions $\Pi_1, \Pi_2$ of a finite good set $M$, we test whether $(v_1, v_2)$ is compatible if and only if every restriction to at most $10$ goods is compatible, with $10$ being sharp. We refute this conjecture by exhibiting an explicit $12$-good pair $(v_1, v_2)$ whose incidence bipartite multigraph consists of two disjoint double-edges and four disjoint $V_2$-cherries: $(v_1, v_2)$ is incompatible on $M$ ($v_1(P_1)=v_1(P_2)=5 < 6 = v_1(Q_1)=v_1(Q_2)$ and $v_2(Q_1)=v_2(Q_2)=4 < 5 = v_2(P_1)=v_2(P_2)$), yet every proper subset $T \subsetneq M$ ($|T| \le 11$, and in particular every $|T| \le 10$) is compatible. Our proof rests on an exact blockwise surplus identity that also yields a general two-nonsingleton necessary condition for incompatibility. We further exhibit incompatible witnesses of sizes $4$, $6$, and $8$, as well as a second structurally distinct $12$-good counterexample.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}
+
+In fair division of indivisible goods, the existence of \emph{envy-free up to any good} (EFX) allocations for general monotone valuations remains one of the central open problems in computational social choice and algorithmic game theory. Recently, Alkassar, Ashuri, Fouz, and Mehlhorn~\cite{AAFM26} proved that EFX allocations exist for three agents whenever one agent has an arbitrary monotone valuation and the remaining two agents have a \emph{compatible} pair of valuations $(v_1, v_2)$.
+
+\begin{definition}[Compatibility~\cite{AAFM26}]
+Let $M$ be a finite set of goods and $v_1, v_2 : 2^M \to \mathbb{N}$ be valuations. The pair $(v_1, v_2)$ is \emph{compatible} if for every subset $S \subseteq M$ and every pair of bipartitions $P = (P_1, P_2)$ and $Q = (Q_1, Q_2)$ of $S$,
+\[
+\max\{v_1(P_1), v_1(P_2)\} \ge \min\{v_1(Q_1), v_1(Q_2)\}
+\quad\text{or}\quad
+\max\{v_2(Q_1), v_2(Q_2)\} \ge \min\{v_2(P_1), v_2(P_2)\}.
+\]
+Equivalently, $(v_1, v_2)$ is \emph{incompatible} if there exist $S \subseteq M$ and bipartitions $P, Q$ of $S$ witnessing both strict inequalities
+\begin{equation}\label{eq:incompat}
+\max\{v_1(P_1), v_1(P_2)\} < \min\{v_1(Q_1), v_1(Q_2)\}
+\quad\text{and}\quad
+\max\{v_2(Q_1), v_2(Q_2)\} < \min\{v_2(P_1), v_2(P_2)\}.
+\end{equation}
+\end{definition}
+
+When $v_1, v_2$ are partition-matroid rank valuations---meaning there are partitions $\Pi_1, \Pi_2$ of $M$ such that $v_i(S)$ counts the number of blocks of $\Pi_i$ intersecting $S$---the pair $(\Pi_1, \Pi_2)$ corresponds bijectively to a bipartite multigraph $G = (V_1, V_2, E)$ with vertex sets $V_1 = \Pi_1$, $V_2 = \Pi_2$, and one edge $e_g = (\pi_1(g), \pi_2(g))$ per good $g \in M$ (allowing parallel edges when goods share both blocks).
+
+Consider the proposal that $(v_1, v_2)$ is compatible if and only if its restriction to every subset $T \subseteq M$ of at most $10$ goods is compatible, and that $10$ is the least universal bound. Our main theorem refutes this conjecture and shows that even $11$ goods do not suffice.
+
+\begin{theorem}[Refutation of the Ten- and Eleven-Good Bounds]\label{thm:main}
+There exists a $12$-good ground set $M = \{0,1,\dots,11\}$ with partitions $\Pi_1$ ($10$ blocks) and $\Pi_2$ ($6$ blocks) such that:
+\begin{enumerate}
+\item $(v_1, v_2)$ is incompatible on $M$;
+\item for every proper subset $T \subsetneq M$ (equivalently, every $T \subseteq M$ with $|T| \le 11$, and in particular every $|T| \le 10$), the restriction $(v_1|_T, v_2|_T)$ is compatible.
+\end{enumerate}
+\end{theorem}
+
+\section{Blockwise Surplus Algebra}
+
+For any partition $\Pi$ of $M$ and bipartitions $P = (P_1, P_2)$, $Q = (Q_1, Q_2)$ of $S \subseteq M$, define the \emph{total surplus} in the $Q - P$ direction by
+\[
+\Delta(\Pi; P, Q) := v_\Pi(Q_1) + v_\Pi(Q_2) - v_\Pi(P_1) - v_\Pi(P_2) \in \mathbb{Z}.
+\]
+For each block $B \in \Pi$, let $\mathbf{1}_{B \cap X \neq \emptyset} \in \{0,1\}$ indicate whether $B$ intersects $X$, and define the \emph{block surplus}
+\[
+\delta(B; P, Q) := \mathbf{1}_{B \cap Q_1 \neq \emptyset} + \mathbf{1}_{B \cap Q_2 \neq \emptyset} - \mathbf{1}_{B \cap P_1 \neq \emptyset} - \mathbf{1}_{B \cap P_2 \neq \emptyset}.
+\]
+Clearly $\Delta(\Pi; P, Q) = \sum_{B \in \Pi} \delta(B; P, Q)$ and $\delta(B; Q, P) = -\delta(B; P, Q)$.
+
+\begin{lemma}[Surplus Bounds]\label{lem:surplus}
+Let $P = (P_1, P_2)$ and $Q = (Q_1, Q_2)$ be bipartitions of $S \subseteq M$.
+\begin{enumerate}
+\item If $(S, P, Q)$ witnesses incompatibility~\eqref{eq:incompat}, then $\Delta(\Pi_1; P, Q) \ge 2$ and $\Delta(\Pi_2; Q, P) \ge 2$.
+\item For every block $B \in \Pi$, $\delta(B; P, Q) \le 1$.
+\item If $|B \cap S| \le 1$ (in particular, if $|B| \le 1$, or if $|B| = 2$ and $B \not\subseteq S$), then $\delta(B; P, Q) = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) From $\max\{v_1(P_1), v_1(P_2)\} + 1 \le \min\{v_1(Q_1), v_1(Q_2)\}$, we have $v_1(Q_1) + v_1(Q_2) \ge 2\min\{v_1(Q_1), v_1(Q_2)\} \ge 2\max\{v_1(P_1), v_1(P_2)\} + 2 \ge v_1(P_1) + v_1(P_2) + 2$, and symmetrically for $\Pi_2$.
+
+(2) Since $P_1 \cup P_2 = S = Q_1 \cup Q_2$, the block $B$ hits $P_1$ or $P_2$ if and only if $B$ hits $Q_1$ or $Q_2$. If $B \cap S = \emptyset$, all four indicators vanish and $\delta = 0$. Otherwise at least one of $\mathbf{1}_{B \cap P_1 \neq \emptyset}, \mathbf{1}_{B \cap P_2 \neq \emptyset}$ is $1$, while each of $\mathbf{1}_{B \cap Q_1 \neq \emptyset}, \mathbf{1}_{B \cap Q_2 \neq \emptyset}$ is at most $1$, so $\delta(B; P, Q) \le 2 - 1 = 1$.
+
+(3) If $B \cap S = \emptyset$, $\delta = 0$. If $B \cap S = \{g\}$, then $g$ lies in exactly one of $P_1, P_2$ and in exactly one of $Q_1, Q_2$, so $\delta(B; P, Q) = 1 + 0 - 1 - 0 = 0$.
+\end{proof}
+
+\begin{corollary}[Two-Nonsingleton Necessary Condition]\label{cor:nonsing}
+Every incompatible pair $(\Pi_1, \Pi_2)$ has at least two non-singleton blocks in $\Pi_1$ and at least two non-singleton blocks in $\Pi_2$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:surplus}(1)--(3), $2 \le \Delta(\Pi_1; P, Q) = \sum_{|B| \ge 2} \delta(B; P, Q) \le |\{B \in \Pi_1 : |B| \ge 2\}|$, and symmetrically for $\Pi_2$.
+\end{proof}
+
+\section{The Twelve-Good Counterexample and Proof of Theorem~\ref{thm:main}}
+
+Let $M = \{0, 1, \dots, 11\}$ and define the two partitions
+\begin{align*}
+\Pi_1 &= \bigl\{\{0,1\},\; \{2,3\},\; \{4\},\; \{5\},\; \{6\},\; \{7\},\; \{8\},\; \{9\},\; \{10\},\; \{11\}\bigr\}, \\
+\Pi_2 &= \bigl\{\{0,1\},\; \{2,3\},\; \{4,5\},\; \{6,7\},\; \{8,9\},\; \{10,11\}\bigr\}.
+\end{align*}
+In incidence-graph terms, $(\Pi_1, \Pi_2)$ consists of two disjoint double-edges $c_0 = \{0,1\}$, $c_1 = \{2,3\}$ (each shared identically by $\Pi_1$ and $\Pi_2$) together with four disjoint $V_2$-cherries $c_2 = \{4,5\}$, $c_3 = \{6,7\}$, $c_4 = \{8,9\}$, $c_5 = \{10,11\}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\textbf{(1) Incompatibility on $M$.}
+Set $S = M$ and consider the bipartitions
+\begin{align*}
+P_1 &= \{0, 1, 4, 6, 8, 10\}, & P_2 &= \{2, 3, 5, 7, 9, 11\}, \\
+Q_1 &= \{0, 2, 4, 5, 6, 7\}, & Q_2 &= \{1, 3, 8, 9, 10, 11\}.
+\end{align*}
+Direct evaluation gives:
+\begin{itemize}
+\item $v_1(P_1) = |\{\{0,1\},\{4\},\{6\},\{8\},\{10\}\}| = 5$, $v_1(P_2) = |\{\{2,3\},\{5\},\{7\},\{9\},\{11\}\}| = 5$,
+\item $v_1(Q_1) = |\{\{0,1\},\{2,3\},\{4\},\{5\},\{6\},\{7\}\}| = 6$, $v_1(Q_2) = |\{\{0,1\},\{2,3\},\{8\},\{9\},\{10\},\{11\}\}| = 6$,
+\item $v_2(Q_1) = |\{\{0,1\},\{2,3\},\{4,5\},\{6,7\}\}| = 4$, $v_2(Q_2) = |\{\{0,1\},\{2,3\},\{8,9\},\{10,11\}\}| = 4$,
+\item Each part of $P$ meets one of the first two pairs and all four remaining pairs, so $v_2(P_1)=v_2(P_2)=5$.
+\end{itemize}
+Thus $\max\{v_1(P_1), v_1(P_2)\} = 5 < 6 = \min\{v_1(Q_1), v_1(Q_2)\}$ and $\max\{v_2(Q_1), v_2(Q_2)\} = 4 < 5 = \min\{v_2(P_1), v_2(P_2)\}$, so $(v_1, v_2)$ is incompatible on $M$.
+
+\medskip
+\noindent\textbf{(2) Compatibility on every proper subset $T \subsetneq M$.}
+Suppose $(S, P, Q)$ is any incompatibility witness for $(\Pi_1, \Pi_2)$ with $S \subseteq M$. By Lemma~\ref{lem:surplus}(1), $\Delta(\Pi_1; P, Q) \ge 2$ and $\Delta(\Pi_2; Q, P) \ge 2$. Since the eight blocks $\{4\},\dots,\{11\}$ of $\Pi_1$ are singletons, Lemma~\ref{lem:surplus}(3) gives
+\[
+2 \le \Delta(\Pi_1; P, Q) = \delta(c_0; P, Q) + \delta(c_1; P, Q).
+\]
+By Lemma~\ref{lem:surplus}(2), $\delta(c_0; P, Q) \le 1$ and $\delta(c_1; P, Q) \le 1$, which forces
+\[
+\delta(c_0; P, Q) = 1 \qquad\text{and}\qquad \delta(c_1; P, Q) = 1.
+\]
+By Lemma~\ref{lem:surplus}(3), this forces $c_0 \subseteq S$ and $c_1 \subseteq S$ (so $0,1,2,3 \in S$). Because $c_0$ and $c_1$ are identical blocks in $\Pi_1$ and $\Pi_2$, reversing the direction negates their block surpluses: $\delta(c_0; Q, P) = -1$ and $\delta(c_1; Q, P) = -1$. Consequently,
+\[
+2 \le \Delta(\Pi_2; Q, P) = -1 - 1 + \sum_{r=2}^{5} \delta(c_r; Q, P)
+\implies \sum_{r=2}^{5} \delta(c_r; Q, P) \ge 4.
+\]
+Again by Lemma~\ref{lem:surplus}(2), $\delta(c_r; Q, P) \le 1$ for every $r \in \{2,3,4,5\}$, forcing $\delta(c_r; Q, P) = 1$ for all four cherries $c_2, c_3, c_4, c_5$. By Lemma~\ref{lem:surplus}(3), this forces $c_r \subseteq S$ for every $r \in \{2,3,4,5\}$, hence $S = M$ and $|S| = 12$. Therefore no incompatibility witness can lie inside any proper subset $T \subsetneq M$ ($|T| \le 11$).
+\end{proof}
+
+\begin{remark}[Further Witnesses and a Second $12$-Good Counterexample]
+The same surplus mechanism explains the spectrum of incompatible bipartite multigraphs (Table~\ref{tab:spectrum}): $C_4$ ($4$ goods), $P_6$ ($6$ goods), and four disjoint cherries ($8$ goods) are all incompatible, while replacing $c_1 = \{2,3\}$ in $\Pi_2$ by two singletons $\{2\}, \{3\}$ yields a second structurally distinct $12$-good incompatible pair (one double-edge, one $V_1$-cherry, and four $V_2$-cherries) verified in Lean~4.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Incompatible partition-matroid witnesses verified in Lean~4.36.0.}
+\label{tab:spectrum}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Instance & $|M|$ & $(|\Pi_1|, |\Pi_2|)$ & $(v_1(P), v_1(Q))$ & $(v_2(Q), v_2(P))$ \\
+\midrule
+$C_4$ & $4$ & $(2, 2)$ & $(1, 1) < (2, 2)$ & $(1, 1) < (2, 2)$ \\
+$P_6$ & $6$ & $(3, 4)$ & $(2, 2) < (3, 3)$ & $(2, 2) < (3, 3)$ \\
+Four cherries & $8$ & $(6, 6)$ & $(3, 3) < (4, 4)$ & $(3, 3) < (4, 4)$ \\
+Symmetric $12$-good & $12$ & $(10, 6)$ & $(5, 5) < (6, 6)$ & $(4, 4) < (5, 5)$ \\
+Asymmetric $12$-good & $12$ & $(10, 7)$ & $(5, 5) < (6, 6)$ & $(5, 5) < (6, 6)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Scope of verification}
+Lean checks incompatibility and every proper restriction for the principal twelve-good example. For the other examples the audited conclusions establish incompatibility alone. For an independent check, the accompanying Python program enumerates every nonempty subset and every split of that subset for each of the five pairs. For each possible first-agent maximum it stores the greatest second-agent minimum. A second split witnesses incompatibility precisely when some stored key is below its first-agent minimum and the corresponding stored value exceeds its second-agent maximum. Empty parts cannot witness strict separation. In all five cases only the full set fails compatibility.
+
+The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+\bibitem{AAFM26}
+E.~Alkassar, A.~Ashuri, M.~Fouz, and K.~Mehlhorn,
+\emph{EFX Exists for Three Agents with One General Valuation and Two Compatible Valuations},
+arXiv:2611.37774v1 [cs.GT], November 27, 2026.
+\end{thebibliography}
+
+\end{document}

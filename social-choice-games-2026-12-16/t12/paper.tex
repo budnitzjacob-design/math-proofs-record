@@ -1,0 +1,201 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Anonymous Condorcet-Consistent Voting Rules Immune to Half-Electorate Obvious Group Manipulations}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We address the existence part of the classification question in Section~8 of Arribillaga, Bonifacio and Fioravanti (2026, \texttt{arXiv:2611.26224}) concerning whether there exist voting rules satisfying the majority criterion---and in particular anonymous Condorcet-consistent voting rules---that are $(n/2)$-not obviously manipulable by groups ($(n/2)$-NOMG). For every even electorate size $n = 2h \ge 4$ and every number of alternatives $m \ge 3$, we first show that under \emph{any} voting rule satisfying the majority criterion, no nonempty coalition of size at most $n/2$ can ever perform a best-case (Type~B) obvious group manipulation. We then construct an explicit, elementary, anonymous, Condorcet-consistent voting rule $f^*$ whose tie-breaker among two $n/2$-plurality leaders (when no Condorcet winner exists) uses the parity of their combined positional rank sum. We prove that for every coalition $C$ of size $|C| \le n/2$ and every coalition report $Q_C$, the option set $O_{f^*}(C, Q_C)$ equals the entire alternative set $A$, immediately guaranteeing immunity to both worst-case (Type~W) and best-case (Type~B) obvious group manipulations. Consequently, $f^*$ is anonymous, Condorcet-consistent, and $(n/2)$-NOMG for all even $n \ge 4$ and all $m \ge 3$ (including $n = 4, m = 4$).
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}
+
+In social choice theory, obvious manipulability captures strategic deviations that a voter or coalition can identify purely from the best-case and worst-case outcomes of their option sets, without reasoning about every possible contingency of the remaining voters. In a recent paper, Arribillaga, Bonifacio and Fioravanti~\cite{BF2026} develop a systematic theory of \emph{obvious group manipulations} (OGMs) in voting and characterize a rule as not obviously manipulable by groups (NOMG) via coalition option sets. For voting rules satisfying the majority criterion with $n, m \ge 3$ and $(n, m) \neq (4, 3)$, Proposition~5 of~\cite{BF2026} establishes that no coalition of size strictly less than $n/2$ can obviously manipulate, whereas some coalition of size $\lfloor n/2 \rfloor + 1$ always can. This leaves the exact boundary case of half-electorate coalitions ($|C| = n/2$ for even $n \ge 4$) open. In Section~8, Arribillaga, Bonifacio and Fioravanti explicitly ask which majority-criterion and Condorcet-consistent rules are $(n/2)$-NOMG.
+
+We construct such a rule for \emph{all} even $n = 2h \ge 4$ and \emph{all} $m \ge 3$ (including both $n = 4, m = 4$ and $n = 4, m = 3$). Our construction is completely explicit and elementary, and we also isolate the general structural mechanism behind $(n/2)$-NOMG under the majority criterion.
+
+\section{Model and Preliminaries}
+
+Let $N = \{1, \dots, n\}$ be a finite electorate of even size $n = 2h$ ($h \ge 2$) and let $A$ be a finite set of $m \ge 3$ alternatives. Each voter $i \in N$ submits a strict linear order $P_i \in \mathcal{L}(A)$, encoded by its $0$-indexed position bijection $\operatorname{pos}_{P_i} : A \to \{0, \dots, m-1\}$ ($\operatorname{pos}_{P_i}(x) = 0$ denotes the top choice $\operatorname{top}(P_i)$, and $x \succ_{P_i} y \iff \operatorname{pos}_{P_i}(x) < \operatorname{pos}_{P_i}(y)$). A \emph{voting rule} is a map $f : \mathcal{L}(A)^n \to A$.
+\begin{itemize}
+\item $f$ is \emph{anonymous} if $f(P \circ \pi) = f(P)$ for every bijection $\pi : N \to N$.
+\item $w \in A$ is a \emph{Condorcet winner} at $P$ if $|\{i \in N : w \succ_{P_i} y\}| > n/2$ for all $y \neq w$. The rule $f$ is \emph{Condorcet-consistent} if $f(P) = w$ whenever $w$ is a Condorcet winner at $P$, and satisfies the \emph{majority criterion} if $f(P) = w$ whenever $|\{i \in N : \operatorname{top}(P_i) = w\}| > n/2$.
+\item For a nonempty coalition $C \subseteq N$ and report $Q_C \in \mathcal{L}(A)^C$, the \emph{option set} of $C$ under $f$ is
+\[
+O_f(C, Q_C) = \bigl\{f(Q_C, P_{-C}) : P_{-C} \in \mathcal{L}(A)^{N \setminus C}\bigr\}.
+\]
+\item A misreport $Q'_C$ is a \emph{Type~(W)} (worst-case) obvious group manipulation at truthful profile $Q_C$ if for every $i \in C$ there exists $w_i \in O_f(C, Q_C)$ such that $y \succ_{Q_i} w_i$ for all $y \in O_f(C, Q'_C)$. It is a \emph{Type~(B)} (best-case) obvious group manipulation if for every $i \in C$ there exists $b_i \in O_f(C, Q'_C)$ such that $b_i \succ_{Q_i} y$ for all $y \in O_f(C, Q_C)$.
+\item $f$ is \emph{$k$-NOMG} if no nonempty coalition $C$ with $|C| \le k$ has a Type~(W) or Type~(B) OGM.
+\end{itemize}
+
+\section{General Immunity Principles}
+
+\begin{proposition}[Universal Type~(B) Immunity under the Majority Criterion]
+\label{prop:typeB}
+Let $n = 2h$ be even and let $f : \mathcal{L}(A)^n \to A$ satisfy the majority criterion. Then no nonempty coalition $C \subseteq N$ with $|C| \le h$ has a Type~(B) obvious group manipulation.
+\end{proposition}
+
+\begin{proof}
+Pick any $i_0 \in C$ and let $t = \operatorname{top}(Q_{i_0})$. Because $|N \setminus C| = 2h - |C| \ge h$, setting every voter $j \in N \setminus C$ to rank $t$ first yields at least $h + 1 > n/2$ first-place votes for $t$ (counting $i_0$ and all of $N \setminus C$). By the majority criterion, $t \in O_f(C, Q_C)$. Since no alternative $b \in A$ satisfies $b \succ_{Q_{i_0}} t$, voter $i_0$ cannot strictly improve her best-case outcome.
+\end{proof}
+
+\begin{lemma}[Full-Option-Set Sufficiency]
+\label{lem:full-opt}
+If $O_f(C, Q_C) = A$ for every coalition $C$ with $|C| \le k$ and every report $Q_C$, then $f$ is $k$-NOMG.
+\end{lemma}
+
+\begin{proof}
+For any nonempty coalition $C$ with $|C| \le k$ and any $i_0 \in C$, the bottom alternative of $Q_{i_0}$ belongs to $O_f(C, Q'_C)$ (blocking Type~(W)), and the top alternative of $Q_{i_0}$ belongs to $O_f(C, Q_C)$ (blocking Type~(B)).
+\end{proof}
+
+\section{An Anonymous Condorcet-Consistent $(n/2)$-NOMG Rule}
+
+For any even $n = 2h \ge 4$ and any $m \ge 3$ (with alternatives indexed by $A = \{0, 1, \dots, m-1\}$), define the positional rank sum of an alternative $x \in A$ at profile $P$ by
+\[
+S_P(x) = \sum_{i=1}^{2h} \operatorname{pos}_{P_i}(x),
+\]
+and let $H(P) = \{x \in A : |\{i : \operatorname{top}(P_i) = x\}| = h\}$ be the set of alternatives receiving exactly $h = n/2$ first-place votes (note that $|H(P)| \le 2$ since top choices are disjoint).
+
+\begin{definition}[The Parity-Tiebroken Condorcet Rule $f^*$]
+Given a profile $P \in \mathcal{L}(A)^{2h}$:
+\begin{enumerate}
+\item If $P$ has a Condorcet winner $w$, set $f^*(P) = w$.
+\item Otherwise, if $H(P) = \{x\}$ is a singleton, set $f^*(P) = x$.
+\item Otherwise, if $H(P) = \{u, v\}$ with $u < v$, set
+\[
+f^*(P) =
+\begin{cases}
+u & \text{if } S_P(u) + S_P(v) \equiv 0 \pmod{2},\\
+v & \text{if } S_P(u) + S_P(v) \equiv 1 \pmod{2}.
+\end{cases}
+\]
+\item Otherwise, set $f^*(P) = 0$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Full option sets at half the electorate]
+\label{thm:main}
+For every even $n = 2h \ge 4$ and every $m \ge 3$, the rule $f^*$ is anonymous, Condorcet-consistent (hence satisfies the majority criterion), satisfies $O_{f^*}(C, Q_C) = A$ for every coalition $C$ with $|C| \le h$ and every report $Q_C$, and is $(n/2)$-NOMG. In particular, for $n = 4$ and $m = 4$, there exists an anonymous Condorcet-consistent $2$-NOMG voting rule.
+\end{theorem}
+
+\begin{proof}
+\emph{Anonymity and Condorcet consistency.} Pairwise comparison counts, first-place counts, and positional rank sums $S_P(x)$ are all invariant under arbitrary permutations of the electorate $N$, so $f^*$ is anonymous. Rule~(1) directly enforces Condorcet consistency (and hence the majority criterion, since any majority winner is a Condorcet winner).
+
+\emph{Full option set.} Fix any coalition $C$ with $|C| \le h$, any report $Q_C$, and any target alternative $x \in A$. If $|C| < h$, then $|N \setminus C| \ge h + 1$, so having all voters in $N \setminus C$ rank $x$ first makes $x$ the majority winner and thus $f^*(Q_C, P_{-C}) = x$.
+
+Now suppose $|C| = h$, so $|N \setminus C| = h \ge 2$. First consider any completion $P^0$ in which all $h$ voters in $N \setminus C$ rank $x$ first. Because $x$ defeats every $y \neq x$ on all $h$ voters of $N \setminus C$, no $y \neq x$ can receive strictly more than $h$ pairwise votes against $x$; hence no $y \neq x$ can be a Condorcet winner. If $P^0$ has a Condorcet winner, it must therefore be $x$, so $f^*(P^0) = x$. If $P^0$ has no Condorcet winner and $H(P^0) = \{x\}$, Rule~(2) gives $f^*(P^0) = x$.
+
+The only remaining case is that $P^0$ has no Condorcet winner and $H(P^0) = \{u, x\}$ for some $u \neq x$ (meaning all $h$ voters in $C$ rank $u$ first). Fix one voter $k \in N \setminus C$. Since $m \ge 3$, there exist two strict rankings $r_1, r_2 \in \mathcal{L}(A)$ such that:
+\begin{itemize}
+\item $r_1$ places $x$ at position $0$ and $u$ at position $1$;
+\item $r_2$ places $x$ at position $0$ and $u$ at position $2$.
+\end{itemize}
+Define two completions $P^1, P^2$ agreeing with $Q_C$ on $C$: in $P^1$, every voter $j \in N \setminus C$ submits $r_1$; in $P^2$, voter $k$ submits $r_2$ and every other voter $j \in (N \setminus C) \setminus \{k\}$ submits $r_1$. In both $P^1$ and $P^2$, every voter has the exact same top choice as in $P^0$, so $H(P^1) = H(P^2) = \{u, x\}$, and as before no alternative other than $x$ can be a Condorcet winner. If either $P^1$ or $P^2$ has a Condorcet winner, it is $x$ and we are done. Otherwise, neither has a Condorcet winner, so Rule~(3) applies to both. Comparing positional rank sums gives
+\[
+S_{P^2}(x) = S_{P^1}(x) \qquad\text{and}\qquad S_{P^2}(u) = S_{P^1}(u) + 1.
+\]
+Hence $S_{P^2}(u) + S_{P^2}(x) = S_{P^1}(u) + S_{P^1}(x) + 1$, so the parity in Rule~(3) flips between $P^1$ and $P^2$. Therefore at least one of $f^*(P^1)$ and $f^*(P^2)$ equals $x$, proving $x \in O_{f^*}(C, Q_C)$. By Lemma~\ref{lem:full-opt}, $f^*$ is $h$-NOMG.
+\end{proof}
+
+
+\section{Scope of verification}
+Lean checks the parity rule and its full option sets. The author's earlier default rule already establishes immunity. Full attainability is the additional property. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+\bibitem{BF2026}
+R.~P.~Arribillaga, A.~G.~Bonifacio and F.~Fioravanti,
+\emph{Obvious group manipulations in voting},
+arXiv:2611.26224 (November 19, 2026), \url{https://arxiv.org/abs/2611.26224}.
+\end{thebibliography}
+
+\end{document}

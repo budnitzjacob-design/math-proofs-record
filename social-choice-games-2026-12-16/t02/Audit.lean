@@ -1,0 +1,14 @@
+import CoalitionalEntropy
+
+#print axioms CoalitionalEntropy.OrdField.sq_nonneg
+#print axioms CoalitionalEntropy.OrdField.sq_sum_le_two_sum_sq
+#print axioms CoalitionalEntropy.shannon_lower_bound
+#print axioms CoalitionalEntropy.shannon_upper_bound
+#print axioms CoalitionalEntropy.quad_form_eq_norm_sq
+#print axioms CoalitionalEntropy.rank1_frob_sq
+#print axioms CoalitionalEntropy.renyi2_bottom_right_identity
+#print axioms CoalitionalEntropy.renyi2_sharp_lower_bound
+#print axioms CoalitionalEntropy.power_sum_le_phi_sum
+#print axioms CoalitionalEntropy.renyi_alpha_upper_purity
+#print axioms CoalitionalEntropy.renyi_alpha_lower_purity_part1
+#print axioms CoalitionalEntropy.renyi_alpha_lower_purity_part2

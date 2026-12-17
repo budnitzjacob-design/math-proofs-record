@@ -1,0 +1,67 @@
+BCClusterPatterns.qReduce_eq (n : Int) (d : Nat) (hd : 0 < d) :
+  BCClusterPatterns.qEq (BCClusterPatterns.qReduce n d hd) { num := n, den := d, den_pos := hd } = true
+BCClusterPatterns.qDistLeOne_iff_lt_of_noTie {a b : BCClusterPatterns.Q}
+  (h : BCClusterPatterns.qNoBoundaryTie a b = true) :
+  BCClusterPatterns.qDistLeOne a b = BCClusterPatterns.qDistLtOne a b
+BCClusterPatterns.expandGroups_length (gs : List BCClusterPatterns.Group) :
+  (BCClusterPatterns.expandGroups gs).length = (List.map (fun g => g.wt) gs).sum
+BCClusterPatterns.expandGroups_neighborSum_eq (x : BCClusterPatterns.Q) (gs : List BCClusterPatterns.Group)
+  (acc₁ acc₂ : BCClusterPatterns.Q) (c : Nat) :
+  BCClusterPatterns.qEq acc₁ acc₂ = true →
+    have r₁ :=
+      List.foldl
+        (fun acc y =>
+          if BCClusterPatterns.qDistLeOne x y = true then (BCClusterPatterns.qAdd acc.fst y, acc.snd + 1) else acc)
+        (acc₁, c) (BCClusterPatterns.expandGroups gs);
+    have r₂ :=
+      List.foldl
+        (fun acc g =>
+          if BCClusterPatterns.qDistLeOne x g.pos = true then
+            (BCClusterPatterns.qAdd acc.fst (BCClusterPatterns.qMulNat g.pos g.wt), acc.snd + g.wt)
+          else acc)
+        (acc₂, c) gs;
+    BCClusterPatterns.qEq r₁.fst r₂.fst = true ∧ r₁.snd = r₂.snd
+BCClusterPatterns.witnessA_total_agents : (BCClusterPatterns.expandGroups BCClusterPatterns.witnessA).length = 1064
+BCClusterPatterns.witnessA_strictly_connected : BCClusterPatterns.isStrictlyConnected BCClusterPatterns.witnessA = true
+BCClusterPatterns.witnessA_no_boundary_ties_all_steps :
+  BCClusterPatterns.allNoBoundaryTie (BCClusterPatterns.bcIter 0 BCClusterPatterns.witnessA) = true ∧
+    BCClusterPatterns.allNoBoundaryTie (BCClusterPatterns.bcIter 1 BCClusterPatterns.witnessA) = true ∧
+      BCClusterPatterns.allNoBoundaryTie (BCClusterPatterns.bcIter 2 BCClusterPatterns.witnessA) = true ∧
+        BCClusterPatterns.allNoBoundaryTie (BCClusterPatterns.bcIter 3 BCClusterPatterns.witnessA) = true ∧
+          BCClusterPatterns.allNoBoundaryTie (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessA) = true
+BCClusterPatterns.witnessA_frozen_at_4 :
+  BCClusterPatterns.isFrozen (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessA) = true ∧
+    BCClusterPatterns.distinctClustersSeparated (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessA) = true
+BCClusterPatterns.witnessA_clusters_refute_1111 :
+  BCClusterPatterns.extractClusters (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessA) = [530, 1, 1, 1, 1, 530] ∧
+    BCClusterPatterns.hasContiguousSublist [1, 1, 1, 1]
+        (BCClusterPatterns.extractClusters (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessA)) =
+      true
+BCClusterPatterns.witnessB_total_agents : (BCClusterPatterns.expandGroups BCClusterPatterns.witnessB).length = 6441
+BCClusterPatterns.witnessB_strictly_connected : BCClusterPatterns.isStrictlyConnected BCClusterPatterns.witnessB = true
+BCClusterPatterns.witnessB_no_boundary_ties_all_steps :
+  BCClusterPatterns.allNoBoundaryTie (BCClusterPatterns.bcIter 0 BCClusterPatterns.witnessB) = true ∧
+    BCClusterPatterns.allNoBoundaryTie (BCClusterPatterns.bcIter 1 BCClusterPatterns.witnessB) = true ∧
+      BCClusterPatterns.allNoBoundaryTie (BCClusterPatterns.bcIter 2 BCClusterPatterns.witnessB) = true ∧
+        BCClusterPatterns.allNoBoundaryTie (BCClusterPatterns.bcIter 3 BCClusterPatterns.witnessB) = true ∧
+          BCClusterPatterns.allNoBoundaryTie (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessB) = true
+BCClusterPatterns.witnessB_frozen_at_4 :
+  BCClusterPatterns.isFrozen (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessB) = true ∧
+    BCClusterPatterns.distinctClustersSeparated (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessB) = true
+BCClusterPatterns.witnessB_clusters_refute_2211122 :
+  BCClusterPatterns.extractClusters (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessB) =
+      [3215, 2, 2, 1, 1, 1, 2, 2, 3215] ∧
+    BCClusterPatterns.hasContiguousSublist [2, 2, 1, 1, 1, 2, 2]
+        (BCClusterPatterns.extractClusters (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessB)) =
+      true
+BCClusterPatterns.kurz_conjecture1_both_parts_refuted :
+  (BCClusterPatterns.isStrictlyConnected BCClusterPatterns.witnessA = true ∧
+      BCClusterPatterns.isFrozen (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessA) = true ∧
+        BCClusterPatterns.hasContiguousSublist [1, 1, 1, 1]
+            (BCClusterPatterns.extractClusters (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessA)) =
+          true) ∧
+    BCClusterPatterns.isStrictlyConnected BCClusterPatterns.witnessB = true ∧
+      BCClusterPatterns.isFrozen (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessB) = true ∧
+        BCClusterPatterns.hasContiguousSublist [2, 2, 1, 1, 1, 2, 2]
+            (BCClusterPatterns.extractClusters (BCClusterPatterns.bcIter 4 BCClusterPatterns.witnessB)) =
+          true

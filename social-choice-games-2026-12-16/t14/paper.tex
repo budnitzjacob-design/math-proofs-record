@@ -1,0 +1,227 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Reflexive Subtraction Sets Need Not Be Least}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Takuto Maki (arXiv:2612.03458v1, December 2026) studied reflexivity of normal-play subtraction games on $(\mathbb{N}_0)^n$, where the dual of a subtraction set $S \subseteq (\mathbb{N}_0)^n \setminus \{0\}$ is $S^* = \mathcal{P}(S) \setminus \{0\}$ and $S$ is reflexive if $(S^*)^* = S$. We ask whether every reflexive subtraction set $S$ is the minimum element (under inclusion) of the equivalence class $\mathcal{S}(\mathcal{P}(S)) = \{T \subseteq (\mathbb{N}_0)^n \setminus \{0\} : \mathcal{P}(T) = \mathcal{P}(S)\}$. We refute this property completely in every dimension $n \ge 1$. For every integer $k \ge 2$, we prove that the finite $1$-dimensional set $S_k = \{1, 2k, 2k+1\}$ is reflexive, while the competing finite set $T_k = \{1, 3, \dots, 2k-1\} \cup \{2k, 2k+3\}$ satisfies $\mathcal{P}(T_k) = \mathcal{P}(S_k)$ yet omits $2k+1 \in S_k$. Embedding $S_k$ and $T_k$ onto coordinate~$0$ of $(\mathbb{N}_0)^n$ preserves both reflexivity and $\mathcal{P}$-position equivalence for every $n \ge 1$, giving an infinite family of finite counterexamples in every dimension, with explicit $1$-dimensional witness $S_2 = \{1,4,5\}$ and $T_2 = \{1,3,4,7\}$.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}
+
+Let $n \ge 1$ and $X = (\mathbb{N}_0)^n$ be ordered componentwise by $u \le v$. A \emph{subtraction set} is a subset $S \subseteq X \setminus \{0\}$. In the normal-play subtraction game $G(S)$, a player at position $v \in X$ may move to $v - s$ for any $s \in S$ with $s \le v$, and a player with no legal move loses. The set $\mathcal{P}(S) \subseteq X$ of $\mathcal{P}$-positions (second-player winning positions) is uniquely determined by the well-founded recurrence on $\sum_{i=0}^{n-1} v_i$:
+\[
+  v \in \mathcal{P}(S) \iff \forall s \in S,\; (s \le v \implies v - s \notin \mathcal{P}(S)).
+\]
+Following Maki~\cite{Maki26}, the \emph{dual} of $S$ is $S^* := \mathcal{P}(S) \setminus \{0\}$, and $S$ is \emph{reflexive} if $(S^*)^* = S$. Writing $\mathcal{S}(\mathcal{P}(S)) := \{T \subseteq X \setminus \{0\} : \mathcal{P}(T) = \mathcal{P}(S)\}$ for the family of all subtraction sets generating the same $\mathcal{P}$-positions, we ask whether every reflexive subtraction set $S$ is necessarily the minimum element of $\mathcal{S}(\mathcal{P}(S))$ under set inclusion.
+
+\begin{theorem}[All-Dimension Refutation]\label{thm:main}
+For every dimension $n \ge 1$ and every integer $k \ge 2$, there exist finite subtraction sets $S_k^{(n)}, T_k^{(n)} \subseteq (\mathbb{N}_0)^n \setminus \{0\}$ such that:
+\begin{enumerate}
+  \item $S_k^{(n)}$ is reflexive: $\bigl((S_k^{(n)})^*\bigr)^* = S_k^{(n)}$;
+  \item $\mathcal{P}\bigl(T_k^{(n)}\bigr) = \mathcal{P}\bigl(S_k^{(n)}\bigr)$, so $T_k^{(n)} \in \mathcal{S}\bigl(\mathcal{P}(S_k^{(n)})\bigr)$; and
+  \item $S_k^{(n)} \nsubseteq T_k^{(n)}$, witnessed explicitly by $(2k+1, 0, \dots, 0) \in S_k^{(n)} \setminus T_k^{(n)}$.
+\end{enumerate}
+In particular, for $n = 1$ and $k = 2$, $S_2 = \{1, 4, 5\}$ is reflexive and satisfies $\mathcal{P}(\{1, 3, 4, 7\}) = \mathcal{P}(\{1, 4, 5\})$, yet $5 \in S_2 \setminus T_2$.
+\end{theorem}
+
+\clearpage\section{The One-Dimensional Family}
+
+Fix an integer $k \ge 2$ and define the finite subtraction sets
+\[
+  S_k \;=\; \{1,\, 2k,\, 2k+1\},
+  \qquad
+  T_k \;=\; \{1, 3, \dots, 2k-1\} \cup \{2k,\, 2k+3\}.
+\]
+We use the periodic predicate $Q_k \subseteq \mathbb{N}_0$ of period $4k$ defined by
+\[
+  Q_k(x) \;\iff\; (x \bmod 4k) < 2k \;\text{ and }\; (x \bmod 4k) \equiv 0 \pmod{2}.
+\]
+Thus $Q_k$ consists of all $x \in \mathbb{N}_0$ whose residue modulo $4k$ lies in $\{0, 2, 4, \dots, 2k-2\}$.
+
+\begin{lemma}[$\mathcal{P}$-positions of $S_k$]\label{lem:pSk}
+For every $k \ge 2$ and every $x \in \mathbb{N}_0$, $x \in \mathcal{P}(S_k) \iff Q_k(x)$.
+\end{lemma}
+
+\begin{proof}
+By strong induction on $x$, it suffices to verify that $Q_k$ satisfies the $\mathcal{P}$-position recurrence for $S_k$. Write $r = x \bmod 4k \in \{0, \dots, 4k-1\}$.
+\begin{itemize}
+  \item If $Q_k(x)$ holds, then $r$ is even and $r < 2k$. Subtracting $1$ changes $r$ to $r-1$ (odd) if $r \ge 2$, or to $4k-1 \ge 2k$ if $r = 0$. Subtracting $2k$ changes $r$ to $r + 2k \ge 2k$. Subtracting $2k+1$ changes $r$ to $r + 2k - 1$, which is odd. In all cases $x - s \notin Q_k$.
+  \item Conversely, if $\neg Q_k(x)$, we exhibit $s \in S_k$ with $s \le x$ and $x - s \in Q_k$:
+    \begin{itemize}
+      \item if $r < 2k$ and $r$ is odd, then $x \ge 1$ and $(x-1) \bmod 4k = r - 1 \in Q_k$;
+      \item if $r \ge 2k$ and $r$ is even, then $x \ge 2k$ and $(x-2k) \bmod 4k = r - 2k \in Q_k$;
+      \item if $r \ge 2k$ and $r$ is odd, then $x \ge 2k+1$ and $(x-(2k+1)) \bmod 4k = r - 2k - 1 \in Q_k$. \qedhere
+    \end{itemize}
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Reflexivity of $S_k$]\label{prop:ref}
+For every $k \ge 2$, $\mathcal{P}(S_k^*) = \{0\} \cup S_k = \{0, 1, 2k, 2k+1\}$. Hence $(S_k^*)^* = S_k$, so $S_k$ is reflexive.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:pSk}, $S_k^* = \{s > 0 : Q_k(s)\}$. We verify that $R_k(x) := (x \in \{0, 1, 2k, 2k+1\})$ satisfies the $\mathcal{P}$-position recurrence for $S_k^*$.
+\begin{itemize}
+  \item If $x \in \{0, 1, 2k, 2k+1\}$ and $s \in S_k^*$ satisfies $s \le x$, then $s$ cannot be $1$, $2k$, or $2k+1$ (none of which satisfies $Q_k$), so $s < 2k$ is positive and even. Hence $x - s$ is even and strictly between $0$ and $2k$ (when $x = 2k$) or odd and strictly between $1$ and $2k+1$ (when $x = 2k+1$), so $x - s \notin R_k$.
+  \item Conversely, suppose $x \notin \{0, 1, 2k, 2k+1\}$. Writing $r = x \bmod 4k$:
+    \begin{itemize}
+      \item if $r < 2k$ and $r$ is even, then $x > 0$ and $x \in S_k^*$, so moving by $s = x$ reaches $0 \in R_k$;
+      \item if $r < 2k$ and $r$ is odd, then $x \ge 3$ and $x - 1 \in S_k^*$, so moving by $s = x - 1$ reaches $1 \in R_k$;
+      \item if $r \ge 2k$ and $r$ is even, then $x \ge 2k + 2$ and $x - 2k \in S_k^*$, reaching $2k \in R_k$;
+      \item if $r \ge 2k$ and $r$ is odd, then $x \ge 2k + 3$ and $x - (2k+1) \in S_k^*$, reaching $2k+1 \in R_k$.
+    \end{itemize}
+\end{itemize}
+Thus $\mathcal{P}(S_k^*) = R_k$, and removing $0$ gives $(S_k^*)^* = S_k$.
+\end{proof}
+
+\begin{proposition}[$\mathcal{P}$-position Equivalence of $T_k$ and $S_k$]\label{prop:Tk}
+For every $k \ge 2$, $\mathcal{P}(T_k) = \mathcal{P}(S_k)$, while $2k+1 \in S_k \setminus T_k$.
+\end{proposition}
+
+\begin{proof}
+We again check the $\mathcal{P}$-position recurrence for $Q_k$ under $T_k$. Let $r = x \bmod 4k$.
+\begin{itemize}
+  \item If $Q_k(x)$ holds ($r < 2k$ even), subtracting any odd $t < 2k$ or $t = 2k+3$ yields an odd residue modulo $4k$ (hence outside $Q_k$), and subtracting $t = 2k$ yields $r + 2k \ge 2k$ (also outside $Q_k$).
+  \item If $\neg Q_k(x)$:
+    \begin{itemize}
+      \item if $r < 2k$ is odd, subtract $1 \in T_k$ to reach residue $r - 1 \in Q_k$;
+      \item if $r \ge 2k$ is even, subtract $2k \in T_k$ to reach residue $r - 2k \in Q_k$;
+      \item if $r = 2k + 1$, subtract $3 \in T_k$ (valid since $k \ge 2 \implies 3 \le 2k-1$ and $x \ge 2k+1 \ge 5$) to reach residue $2k - 2 \in Q_k$;
+      \item if $r \ge 2k + 3$ is odd, subtract $2k + 3 \in T_k$ (valid since $x \ge r \ge 2k+3$) to reach residue $r - 2k - 3 \in Q_k$.
+    \end{itemize}
+\end{itemize}
+Therefore $\mathcal{P}(T_k) = Q_k = \mathcal{P}(S_k)$. By definition of $T_k$, every odd element of $T_k$ is either strictly less than $2k$ or equal to $2k+3$, so $2k+1 \notin T_k$.
+\end{proof}
+
+\section{Coordinate-0 Lifting to Every Dimension $n \ge 1$}
+
+For $n \ge 1$ and a $1$-dimensional subtraction set $A \subseteq \mathbb{N}_0 \setminus \{0\}$, define its coordinate-$0$ lift $A^{(n)} \subseteq (\mathbb{N}_0)^n \setminus \{0\}$ by
+\[
+  A^{(n)} \;=\; \{(a, 0, \dots, 0) : a \in A\}.
+\]
+
+\begin{lemma}[Lifting $\mathcal{P}$-positions and Reflexivity]\label{lem:lift}
+For every $n \ge 1$ and every $A \subseteq \mathbb{N}_0 \setminus \{0\}$:
+\begin{enumerate}
+  \item For all $v \in (\mathbb{N}_0)^n$, $v \in \mathcal{P}(A^{(n)}) \iff v_0 \in \mathcal{P}(A)$.
+  \item If $A$ is reflexive in $\mathbb{N}_0$, then $A^{(n)}$ is reflexive in $(\mathbb{N}_0)^n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) is immediate by strong induction on $\sum_i v_i$, since legal moves in $A^{(n)}$ affect only coordinate~$0$ and never depend on coordinates $i \ge 1$. For part~(2), we verify that $v \in \mathcal{P}\bigl((A^{(n)})^*\bigr) \iff v = 0 \text{ or } v \in A^{(n)}$.
+\begin{itemize}
+  \item If $v = 0$, no move exists. If $v = (a, 0, \dots, 0) \in A^{(n)}$ and $s \in (A^{(n)})^*$ with $s \le v$, then $s_i = 0$ for all $i \ge 1$, so $s_0 > 0$ and $s_0 \in A^*$. By reflexivity of $A$, $a \in \mathcal{P}(A^*)$, so $a - s_0 \notin \mathcal{P}(A^*) = \{0\} \cup A$, whence $v - s \notin \{0\} \cup A^{(n)}$.
+  \item Conversely, suppose $v \notin \{0\} \cup A^{(n)}$. If $v_0 \in \{0\} \cup A$, then $v$ must have some nonzero tail coordinate $v_i > 0$ ($i \ge 1$); setting $s = (0, v_1, \dots, v_{n-1}) \neq 0$, we have $s_0 = 0 \in \mathcal{P}(A)$ so $s \in (A^{(n)})^*$ by part~(1), and $v - s = (v_0, 0, \dots, 0) \in \{0\} \cup A^{(n)}$. If instead $v_0 \notin \{0\} \cup A = \mathcal{P}(A^*)$, then there exists $p \in A^*$ with $p \le v_0$ and $v_0 - p \in \mathcal{P}(A^*) = \{0\} \cup A$; setting $s = (p, v_1, \dots, v_{n-1}) \in (A^{(n)})^*$ yields $v - s = (v_0 - p, 0, \dots, 0) \in \{0\} \cup A^{(n)}$.
+\end{itemize}
+Removing $0$ gives $\bigl((A^{(n)})^*\bigr)^* = A^{(n)}$.
+\end{proof}
+
+Combining Propositions~\ref{prop:ref} and~\ref{prop:Tk} with Lemma~\ref{lem:lift} immediately establishes Theorem~\ref{thm:main}.
+
+
+\section{Scope of verification}
+Lean checks the family and its coordinate lift. Maki proves inclusion minimality. Our example rules out the stronger property of being contained in every equivalent set. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+
+\bibitem{Maki26}
+T.~Maki,
+\emph{Reflexivity Criteria and Minimality in Subtraction Games},
+arXiv:2612.03458v1, December 2, 2026.
+
+\end{thebibliography}
+
+\end{document}

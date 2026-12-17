@@ -1,0 +1,213 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Refutation of Both Parts of Kurz's Bounded-Confidence Cluster-Pattern Conjecture}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Sascha Kurz (\emph{Equivalent bounded confidence processes}, \texttt{arXiv:2512.18016v2}, Conjecture~1) conjectured that the sequence of frozen cluster sizes $(c_1,\dots,c_\ell)$ produced by a connected one-dimensional Hegselmann--Krause bounded-confidence process can never contain $(1,1,1,1)$ or $(2,2,1,1,1,2,2)$ as a contiguous subsequence. We refute both halves of Conjecture~1 by constructing explicit, strictly connected, symmetric rational initial profiles that freeze in four synchronous steps without any boundary ties ($|x_i(t)-x_j(t)|\neq 1$ at every step $t\ge 0$). Witness~A ($12$ opinion groups, $N=1{,}064$ agents) freezes to the cluster-size sequence $(530,1,1,1,1,530)$, refuting the forbidden $(1,1,1,1)$ claim. Witness~B ($15$ opinion groups, $N=6{,}441$ agents) freezes to $(3215,2,2,1,1,1,2,2,3215)$, refuting the forbidden $(2,2,1,1,1,2,2)$ claim. Because every pairwise distance stays bounded away from the confidence threshold $1$ at every step, both counterexamples persist under both open ($|x_i-x_j|<1$) and closed ($|x_i-x_j|\le 1$) confidence intervals, as well as under small distinct-opinion perturbations.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}
+
+In the classical one-dimensional Hegselmann--Krause (HK) bounded-confidence (BC) model of opinion dynamics, $n$ agents hold real-valued opinions $x(0)=(x_1(0),\dots,x_n(0))\in\mathbb{R}^n$ with $x_1(0)\le \dots \le x_n(0)$. At each discrete time step $t\ge 0$, every agent $i$ synchronously updates to the arithmetic mean of all opinions within confidence radius $1$:
+\[
+x_i(t+1) = \frac{1}{|N_i(t)|}\sum_{j\in N_i(t)} x_j(t), \qquad N_i(t) = \{j\in\{1,\dots,n\} : |x_i(t)-x_j(t)|\le 1\}.
+\]
+The process is \emph{connected} if $x_{i+1}(0)-x_i(0)\le 1$ for all $1\le i<n$. It is well known that every 1D BC-process freezes in finitely many steps at a profile $x(T)$ partitioned into pairwise separated clusters (distance strictly greater than $1$ between distinct clusters) of sizes $(c_1,\dots,c_\ell)$ ordered from left to right.
+
+In his classification of equivalent bounded-confidence processes, Kurz~\cite{Kurz2025} computed the realizable cluster-size patterns for small populations and observed that neither $(1,1,1,1)$ nor $(2,2,1,1,1,2,2)$ appeared as a contiguous subsequence. He formulated the following conjecture:
+
+\begin{quote}
+\textbf{Conjecture~1 (\cite{Kurz2025}).} \emph{Let $(c_1,\dots,c_\ell)$ be a sequence of cluster sizes of a connected BC-process. Then, there cannot be a contiguous subsequence $(1,1,1,1)$ or $(2,2,1,1,1,2,2)$.}
+\end{quote}
+
+The structural intuition behind Conjecture~1 is that isolated small clusters in the interior of a connected profile tend to be pulled together by mutual interaction or absorbed into adjacent flanking masses. In this paper we show that both parts of Conjecture~1 are false. The key mechanism is \emph{cascading boundary-layer retraction}: by arranging a geometric hierarchy of heavy flanking masses on both sides of the target central motif, the outer masses pull the inner shielding layers outward across the confidence threshold at successive steps $t=1,2,3$, detaching the central small groups from one another just before they can merge and leaving them frozen at mutual distances strictly exceeding $1$ at $t=4$.
+
+\section{Weighted-Group Equivalence and Exact Dynamics}
+
+If an initial profile consists of $m$ opinion groups $(p_1,w_1),\dots,(p_m,w_m)$ where $w_r\in\mathbb{Z}_{>0}$ agents share initial opinion $p_r\in\mathbb{Q}$, then agents within the same group share identical neighborhoods at every step and remain identically positioned forever. Expanding each group $(p_r,w_r)$ into $w_r$ individual agents yields an $N$-agent BC-process with $N=\sum_{r=1}^m w_r$.
+
+\begin{lemma}[Group-Expansion Equivalence]\label{lem:group-equiv}
+Let $G=((p_1,w_1),\dots,(p_m,w_m))$ be a weighted group profile with $p_r\in\mathbb{Q}$ and $w_r\ge 1$, and let $\operatorname{expand}(G)\in\mathbb{Q}^N$ be the list obtained by replicating each $p_r$ exactly $w_r$ times. Then for every query opinion $x\in\mathbb{Q}$, the individual-agent neighbor sum and count over $\operatorname{expand}(G)$ equal the weighted neighbor sum and count over $G$:
+\[
+\sum_{\substack{y\in\operatorname{expand}(G)\\ |x-y|\le 1}} y = \sum_{\substack{r=1\\ |x-p_r|\le 1}}^m w_r p_r, \qquad
+\bigl|\{y\in\operatorname{expand}(G): |x-y|\le 1\}\bigr| = \sum_{\substack{r=1\\ |x-p_r|\le 1}}^m w_r.
+\]
+Consequently, synchronous BC updates commute with $\operatorname{expand}$.
+\end{lemma}
+
+\begin{remark}[Boundary-Tie Freedom and Generic Persistence]
+If $|x_i(t)-x_j(t)|\neq 1$ for all $i,j$ and all $0\le t\le T$ where $x(T)$ is frozen, then the open-interval BC rule ($|x_i-x_j|<1$) and closed-interval BC rule ($|x_i-x_j|\le 1$) produce identical trajectories. Moreover, because each step is continuous on the open set where no pairwise distance equals $1$, any sufficiently small perturbation of the $N$ individual agents into $N$ strictly distinct initial opinions preserves the exact interaction graph at every step $0\le t\le T$ and therefore converges to the exact same cluster-size sequence (with clusters of diameter $<1$ that collapse in one additional step, or converge asymptotically to the same separated cluster partition).
+\end{remark}
+
+\section{Main Results: Explicit Counterexamples to Both Parts}
+
+\begin{theorem}[Refutation of Forbidden $(1,1,1,1)$]\label{thm:witnessA}
+Let Witness~A be the symmetric $12$-group rational profile of $N=1{,}064$ agents whose six nonnegative groups $(p_r,w_r)$ are given in Table~\ref{tab:witnessA} (together with their negatives $(-p_r,w_r)$). Then:
+\begin{enumerate}
+\item Witness~A is strictly connected: every adjacent pair satisfies $0 < p_{r+1}-p_r < 1$ (minimum margin to threshold $1$ at $t=0$ is $0.05$).
+\item No boundary tie occurs at any step $t\in\{0,1,2,3,4\}$: $\min_{i,j}\bigl||x_i(t)-x_j(t)|-1\bigr| \ge 3.33\times 10^{-4} > 0$.
+\item The process freezes at $t=4$ into six pairwise separated clusters (all adjacent gaps $>1$) with exact cluster-size sequence
+\[
+(530,\; 1,\; 1,\; 1,\; 1,\; 530),
+\]
+containing the contiguous subsequence $(1,1,1,1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Nonnegative half of Witness~A ($N=1{,}064$, mirrored symmetrically around $0$).}
+\label{tab:witnessA}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Group $r$ & $p_r(0)$ & Weight $w_r$ & $p_r(4)$ (approx.) & Final cluster & Cluster size \\
+\midrule
+$7$  & $8/20 = 0.40$  & $1$   & $1.389800$ & $C_4$ & $1$ \\
+$8$  & $23/20 = 1.15$ & $1$   & $2.390133$ & $C_5$ & $1$ \\
+$9$  & $25/20 = 1.25$ & $6$   & $3.398769$ & $C_6$ & $530$ \\
+$10$ & $44/20 = 2.20$ & $28$  & $3.398769$ & $C_6$ & $530$ \\
+$11$ & $62/20 = 3.10$ & $198$ & $3.398769$ & $C_6$ & $530$ \\
+$12$ & $74/20 = 3.70$ & $298$ & $3.398769$ & $C_6$ & $530$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Refutation of Forbidden $(2,2,1,1,1,2,2)$]\label{thm:witnessB}
+Let Witness~B be the symmetric $15$-group rational profile of $N=6{,}441$ agents consisting of a central singleton $(0,1)$ together with the seven nonnegative groups $(p_r,w_r)$ in Table~\ref{tab:witnessB} and their negatives $(-p_r,w_r)$. Then:
+\begin{enumerate}
+\item Witness~B is strictly connected: every adjacent pair satisfies $0 < p_{r+1}-p_r < 1$ (minimum margin to threshold $1$ at $t=0$ is $0.016$).
+\item No boundary tie occurs at any step $t\in\{0,1,2,3,4\}$: $\min_{i,j}\bigl||x_i(t)-x_j(t)|-1\bigr| \ge 2.47\times 10^{-3} > 0$.
+\item The process freezes at $t=4$ into nine pairwise separated clusters (all adjacent gaps $>1$) with exact cluster-size sequence
+\[
+(3215,\; 2,\; 2,\; 1,\; 1,\; 1,\; 2,\; 2,\; 3215),
+\]
+containing the contiguous subsequence $(2,2,1,1,1,2,2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Nonnegative half of Witness~B ($N=6{,}441$, mirrored symmetrically around $0$).}
+\label{tab:witnessB}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Group $r$ & $p_r(0)$ & Weight $w_r$ & $p_r(4)$ (approx.) & Final cluster & Cluster size \\
+\midrule
+$8$  & $0/1000 = 0.000$    & $1$    & $0.000000$ & $C_5$ & $1$ \\
+$9$  & $966/1000 = 0.966$  & $1$    & $1.118500$ & $C_6$ & $1$ \\
+$10$ & $1754/1000 = 1.754$ & $2$    & $2.916417$ & $C_7$ & $2$ \\
+$11$ & $2612/1000 = 2.612$ & $2$    & $3.955995$ & $C_8$ & $2$ \\
+$12$ & $2670/1000 = 2.670$ & $14$   & $5.245839$ & $C_9$ & $3215$ \\
+$13$ & $3654/1000 = 3.654$ & $154$  & $5.245839$ & $C_9$ & $3215$ \\
+$14$ & $4633/1000 = 4.633$ & $440$  & $5.245839$ & $C_9$ & $3215$ \\
+$15$ & $5422/1000 = 5.422$ & $2607$ & $5.245839$ & $C_9$ & $3215$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}
+Both parts of Conjecture~1 of Kurz~\cite{Kurz2025} are false.
+\end{corollary}
+
+
+\section{Scope of verification}
+Lean checks the weighted trajectories and frozen patterns. Smaller examples with 258 and 559 agents already appear in the author's public archive. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+\bibitem{Kurz2025}
+S.~Kurz, \emph{Equivalent bounded confidence processes}, preprint, \texttt{arXiv:2512.18016v2}, December 2025.
+\end{thebibliography}
+
+\end{document}

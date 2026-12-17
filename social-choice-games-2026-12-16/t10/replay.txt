@@ -1,0 +1,16 @@
+'ContractLattice.ContractMarket.firm_subst_of_strong_subst' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.choice_path_indep_firm' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.geF_refl' does not depend on any axioms
+'ContractLattice.ContractMarket.geF_trans' does not depend on any axioms
+'ContractLattice.ContractMarket.geF_antisymm' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.empty_wqs' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.empty_le_wqs' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.joinO_wqs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLattice.ContractMarket.joinO_is_lub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLattice.ContractMarket.meetO_is_glb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLattice.ContractMarket.wqs_is_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLattice.ContractMarket.tarskiF_wqs' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.tarskiF_extensive' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.tarskiF_isotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLattice.ContractMarket.tarskiF_fixed_iff_stable' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.stable_is_nonempty_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+'TopKDistortion.diff_le_two_dvc' does not depend on any axioms
+'TopKDistortion.plurality_distortion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopKDistortion.approval_distortion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopKDistortion.sum_apprCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopKDistortion.exists_high_approval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopKDistortion.plurality_or_approval_exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopKDistortion.cyclic_apprCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopKDistortion.cyclic_profile_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopKDistortion.threshold_lower_bound_arithmetic' depends on axioms: [propext, Quot.sound]

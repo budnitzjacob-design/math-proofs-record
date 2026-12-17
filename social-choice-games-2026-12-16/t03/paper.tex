@@ -1,0 +1,279 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\newcommand{\EJR}{\mathrm{EJR{+}}}
+\newcommand{\PJR}{\mathrm{PJR{+}}}
+\newcommand{\Qrand}{\widetilde{Q}_{\mathrm{full}}^{\EJR}}
+\newcommand{\Qdet}{Q_{\mathrm{full}}^{\EJR}}
+\newcommand{\E}{\mathbb{E}}\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Superlinear Randomized Rejection Complexity for Learning EJR+ Committees from Violation Feedback}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We resolve Conjecture~6.1 of Frank Connor (\emph{Learning Proportional Committees from Violation Feedback}, \texttt{arXiv:2608.30111v1}, 2026), which asks whether the randomized full-witness rejection complexity of Extended Justified Representation Plus ($\EJR$) is superlinear in the committee size~$k$, i.e., $\Qrand(k)=\omega(k)$. We prove a stronger exact lifting theorem: for every $k\ge 1$ and every admissible level sequence $\lambda_1,\dots,\lambda_T$, the randomized full-witness rejection complexity satisfies $\Qrand(k)\ge T$. In particular, combining this lifting with Connor's explicit block sequence yields $\Qrand(k)\ge B_k = rk - (r^3-r)/3 = \frac{2}{3}k^{3/2}+O(k)=\omega(k)$, and combining it with the refined greedy sequence yields $\Qrand(k)\ge \gamma k^{3/2}-o(k^{3/2})$, matching the cited deterministic lower bounds without constant-factor loss. The proof constructs a uniform random injective embedding of an all-subsets planted approval profile into an arbitrarily large candidate pool, establishes truthfulness of the idealized violation oracle on the collision-free event, bounds per-round collision probabilities via an exact fiber decomposition of falling factorials, and lifts to arbitrary randomized learners by Yao's minimax principle.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}\label{sec:intro}
+
+In approval-based multiwinner voting~\cite{LacknerSkowron2023}, a voting rule selects a size-$k$ committee $W\in\binom{C}{k}$ from a candidate set $C=[m]$ for a population of voters $N=[n]$ with approval sets $A=(A_i)_{i\in N}$. Extended Justified Representation Plus ($\EJR$), introduced by Brill and Peters~\cite{BrillPeters2023}, strengthens both EJR and $\PJR$ by requiring that no cohesive group $S\subseteq N$ of size $|S|\ge \ell n/k$ unanimously approving an omitted candidate $c\in C\setminus W$ has every member $i\in S$ receiving strictly fewer than $\ell$ approved committee members ($|A_i\cap W|<\ell$).
+
+Connor~\cite{Connor2026} recently introduced the \emph{violation-feedback model} for interactive committee selection, where a learner proposes committees $W\in\binom{C}{k}$ and a truthful oracle either accepts $W$ (when $W$ satisfies $\EJR$) or returns a violation certificate $(\ell,c,S)$ (full-witness feedback) or only $c$ (candidate-only feedback). For deterministic learners, Connor proved that every admissible level sequence of length $T$ forces $\Qdet(k)\ge T$, yielding $\Qdet(k)\ge B_k = \frac{2}{3}k^{3/2}+O(k)$ via an explicit block construction. For randomized learners, however, only the linear lower bound $\Qrand(k)\ge k$ was known, and Connor posed the following conjecture~\cite[Section~6, Conjecture~6.1]{Connor2026}:
+\[
+  \Qrand(k) \;=\; \omega(k).
+\]
+
+\begin{theorem}[Main Theorem: Randomized Admissible-Sequence Lifting]\label{thm:main}
+For every $k\ge 1$ and every admissible sequence $\lambda_1,\dots,\lambda_T$ of length $T$,
+\[
+  \Qrand(k) \;\ge\; T.
+\]
+In particular, applying the explicit block sequence $B_k=\sum_{\ell=1}^k\max\{0,k-\ell(\ell-1)\}$ gives
+\[
+  \Qrand(k) \;\ge\; B_k \;=\; rk - \frac{r^3-r}{3} \;=\; \frac{2}{3}k^{3/2}+O(k) \;=\; \omega(k),
+\]
+where $r=\max\{\ell\ge 0:\ell(\ell-1)<k\}$, resolving Conjecture~6.1 of~\cite{Connor2026} in the affirmative. Moreover, for every $r\ge 1$ with $r^2\le k$, $3B_k\ge 2rk$, and by monotonicity $\widetilde{Q}_{\mathrm{cand}}^{\EJR}(k)\ge \Qrand(k)\ge B_k$.
+\end{theorem}
+
+\section{Preliminaries and Admissible Sequences}\label{sec:prelim}
+
+Following~\cite[Section~2]{Connor2026}, for $n\ge 1$ and $m\ge k$, let $\mathcal{A}_{n,m}=(2^C)^N$ be the set of approval profiles on $N=[n]$ and $C=[m]$. A triple $(\ell,c,S)\in [k]\times C\times 2^N$ is an \emph{$\EJR$ violation} of $W\in\binom{C}{k}$ under $A$ if $c\notin W$, $k|S|\ge \ell n$, $c\in\bigcap_{i\in S}A_i$, and $|A_i\cap W|<\ell$ for all $i\in S$. The randomized full-witness rejection complexity is
+\[
+  \Qrand(k)
+  \;:=\;
+  \sup_{\substack{n\ge 1\\ m\ge k}}
+  \inf_{\mathcal{L}\in\mathfrak{L}_{\mathrm{full}}^{\mathrm{rand}}(n,m,k)}
+  \sup_{A\in\mathcal{A}_{n,m}}
+  \sup_{\mathcal{O}\in\mathfrak{O}_{\mathrm{full}}^{\EJR}(A)}
+  \E\bigl[\tau(\mathcal{L},A,\mathcal{O})\bigr],
+\]
+where $\tau(\mathcal{L},A,\mathcal{O})$ is the number of rejected proposals before acceptance.
+
+\begin{definition}[Admissible sequence]\label{def:admissible}
+A sequence $\lambda=(\lambda_1,\dots,\lambda_T)$ of integers is \emph{$k$-admissible} if $1\le \lambda_1\le\dots\le\lambda_T\le k$ and for every $t\in\{1,\dots,T\}$,
+\[
+  \sum_{s=\max\{1,\,t-k\}}^{t-1} \lambda_s \;<\; \lambda_t(k-\lambda_t+1).
+\]
+\end{definition}
+
+\begin{lemma}[Counting lemma]\label{lem:counting}
+Let $1\le \ell\le k$ and $d:[k]\to\mathbb{Z}_{\ge 0}$. If $\sum_{i=1}^k d(i) < \ell(k-\ell+1)$, then $|\{i\in [k]:d(i)<\ell\}|\ge \ell$.
+\end{lemma}
+
+\begin{proof}
+If fewer than $\ell$ voters satisfy $d(i)<\ell$, then at least $k-\ell+1$ voters satisfy $d(i)\ge \ell$, giving $\sum_{i=1}^k d(i)\ge \ell(k-\ell+1)$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Explicit $\Omega(k^{3/2})$ block sequence]\label{prop:block}
+Let $q_\ell=\max\{0,k-\ell(\ell-1)\}$ for $\ell\in[k]$, and let $\lambda^{(k)}$ be the nondecreasing sequence containing $q_\ell$ copies of each $\ell\in[k]$, of length $B_k=\sum_{\ell=1}^k q_\ell$. Then:
+\begin{enumerate}
+\item $\lambda^{(k)}$ is $k$-admissible;
+\item for every $r\ge 0$ with $r(r-1)\le k$, $3\sum_{\ell=1}^r q_\ell = 3rk-(r^3-r)$;
+\item for every $r\ge 1$ with $r^2\le k$, $3B_k\ge 2rk$; hence for every integer $C\ge 1$ and all $k\ge (2C)^2$, $B_k\ge Ck$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any copy of $\ell$ with $q_\ell\ge 1$, the preceding window of length at most $k$ contains at most $q_\ell-1$ entries equal to $\ell$ and all remaining entries at most $\ell-1$. Its sum is therefore at most $k(\ell-1)+q_\ell-1 = \ell(k-\ell+1)-1$. The closed form $3\sum_{\ell=1}^r q_\ell=3rk-(r^3-r)$ follows by induction on $r$ using $(r+1)^3-(r+1)=(r^3-r)+3r(r+1)$. For $r\ge 1$ with $r^2\le k$, monotonicity gives $3B_k\ge 3rk-(r^3-r)\ge 3rk-rk=2rk$; setting $r=2C$ yields $3B_k\ge 4Ck\ge 3Ck$.
+\end{proof}
+
+\section{All-Subsets Planted Profile and Fiber-Counting Proof}\label{sec:proof}
+
+Fix $k\ge 1$ and a $k$-admissible sequence $\lambda=(\lambda_1,\dots,\lambda_T)$ of length $T\ge 1$. Set $n=k$ so $N=[k]$, and define the finite planted index set
+\[
+  \mathcal{I} \;:=\; \Bigl\{(t,S) : t\in[T],\; S\in\binom{[k]}{\lambda_t}\Bigr\},
+  \qquad
+  M \;:=\; |\mathcal{I}| \;=\; \sum_{t=1}^T \binom{k}{\lambda_t}.
+\]
+Choose any candidate-pool size $m\ge \max\{k,M,T+1\}$, and let $\Omega_{m,M}$ be the set of all injective maps $\pi:\mathcal{I}\hookrightarrow [m]$, so $|\Omega_{m,M}|=m^{\underline{M}}:=m(m-1)\cdots(m-M+1)>0$.
+
+\begin{definition}[Planted profile and oracle]\label{def:planted}
+For each $\pi\in\Omega_{m,M}$, define the fixed approval profile $A_\pi\in\mathcal{A}_{k,m}$ by
+\[
+  A_{\pi,i} \;:=\; \bigl\{\pi(t,S) : (t,S)\in\mathcal{I},\; i\in S\bigr\} \qquad (i\in[k]),
+\]
+so candidates outside $\mathrm{Im}(\pi)$ are approved by no voter. Define an oracle $\mathcal{O}_\pi$ inductively on histories $h=((W_1,r_1),\dots,(W_{t-1},r_{t-1}))$ and current proposal $W_t\in\binom{[m]}{k}$ as follows: if $t\le T$, each $r_s=(\lambda_s,c_s,S_s)$ with $c_s=\pi(s,S_s)$ for $s<t$, and $W_t$ is disjoint from $\mathrm{Im}(\pi)\setminus\{c_1,\dots,c_{t-1}\}$, let
+\[
+  d_i \;:=\; \bigl|\{s<t : c_s\in W_t \text{ and } i\in S_s\}\bigr| \qquad (i\in[k]),
+\]
+let $S_t\in\binom{[k]}{\lambda_t}$ be the lexicographically first $\lambda_t$-subset of $\{i\in[k]:d_i<\lambda_t\}$, and return $(\lambda_t,\pi(t,S_t),S_t)$. On all other histories or proposals, $\mathcal{O}_\pi$ accepts if $\mathcal{V}_{\EJR}(A_\pi,W_t)=\varnothing$ and otherwise returns an arbitrary fixed element of $\mathcal{V}_{\EJR}(A_\pi,W_t)$.
+\end{definition}
+
+\begin{lemma}[Truthfulness on collision-free steps]\label{lem:truthful}
+In Definition~\ref{def:planted}, whenever $W_t\cap(\mathrm{Im}(\pi)\setminus\{c_1,\dots,c_{t-1}\})=\varnothing$, the set $\{i\in[k]:d_i<\lambda_t\}$ has cardinality at least $\lambda_t$, and the triple $(\lambda_t,\pi(t,S_t),S_t)$ is a valid $\EJR$ violation of $W_t$ under the fixed profile $A_\pi$. Consequently, $\mathcal{O}_\pi\in\mathfrak{O}_{\mathrm{full}}^{\EJR}(A_\pi)$.
+\end{lemma}
+
+\begin{proof}
+Since $c_1,\dots,c_{t-1}$ are distinct (as $\pi$ is injective and the indices $(s,S_s)$ have distinct first coordinates $s$), at most $|W_t|=k$ of them lie in $W_t$. By nondecreasing monotonicity and $k$-admissibility of $\lambda$,
+\[
+  \sum_{i=1}^k d_i
+  \;=\;
+  \sum_{\substack{s<t\\ c_s\in W_t}} \lambda_s
+  \;\le\;
+  \sum_{s=\max\{1,t-k\}}^{t-1} \lambda_s
+  \;<\;
+  \lambda_t(k-\lambda_t+1).
+\]
+By Lemma~\ref{lem:counting}, $|\{i\in[k]:d_i<\lambda_t\}|\ge\lambda_t$, so $S_t$ is well-defined with $|S_t|=\lambda_t=\lambda_t n/k$. Since $(t,S_t)$ has first coordinate $t\notin\{1,\dots,t-1\}$ and $\pi$ is injective, $c_t:=\pi(t,S_t)\in\mathrm{Im}(\pi)\setminus\{c_1,\dots,c_{t-1}\}$, which is disjoint from $W_t$; hence $c_t\notin W_t$. Every $i\in S_t$ approves $c_t$ by definition of $A_\pi$. Finally, because $W_t\cap\mathrm{Im}(\pi)\subseteq\{c_1,\dots,c_{t-1}\}$, for every $i\in S_t$ we have $A_{\pi,i}\cap W_t=\{c_s:s<t,\;c_s\in W_t,\;i\in S_s\}$, so $|A_{\pi,i}\cap W_t|=d_i<\lambda_t$.
+\end{proof}
+
+Now fix an arbitrary deterministic learner $\mathcal{L}\in\mathfrak{L}_{\mathrm{full}}^{\mathrm{det}}(k,m,k)$. For any $\pi\in\Omega_{m,M}$, define the \emph{idealized transcript} $(W_1(\pi),S_1(\pi),c_1(\pi)),\dots,(W_T(\pi),S_T(\pi),c_T(\pi))$ inductively by setting $W_t(\pi):=\mathcal{L}((W_1,(\lambda_1,c_1,S_1)),\dots,(W_{t-1},(\lambda_{t-1},c_{t-1},S_{t-1})))$, choosing $S_t(\pi)$ as the lexicographically first $\lambda_t$-subset of $\{i\in[k]:d_i<\lambda_t\}$, and setting $c_t(\pi):=\pi(t,S_t(\pi))$. For each $t\in[T]$, define the round-$t$ collision event
+\[
+  B_t(\mathcal{L})
+  \;:=\;
+  \Bigl\{\pi\in\Omega_{m,M} : W_t(\pi)\cap\bigl(\mathrm{Im}(\pi)\setminus\{c_1(\pi),\dots,c_{t-1}(\pi)\}\bigr)\ne\varnothing\Bigr\}.
+\]
+
+\begin{lemma}[Fiber-counting collision bound]\label{lem:fiber}
+For every deterministic learner $\mathcal{L}$ and every $t\in[T]$,
+\[
+  (m-t+1)\,|B_t(\mathcal{L})| \;\le\; k(M-t+1)\,m^{\underline{M}}.
+\]
+Consequently, for $m>T$ and $B(\mathcal{L}):=\bigcup_{t=1}^T B_t(\mathcal{L})$,
+\[
+  (m-T)\,|B(\mathcal{L})| \;\le\; T k M\,m^{\underline{M}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $t\in[T]$ and partition $\Omega_{m,M}$ into fibers $F_{\vec{c}}:=\{\pi\in\Omega_{m,M}:(c_1(\pi),\dots,c_{t-1}(\pi))=\vec{c}\}$ indexed by $(t-1)$-tuples $\vec{c}=(c_1,\dots,c_{t-1})$ of distinct elements of $[m]$. By induction on $s=1,\dots,t-1$, fixing $\vec{c}$ uniquely determines $W_1,S_1,\dots,W_{t-1},S_{t-1}$ and hence $W_t$, independently of the remaining values of $\pi$. Since $(1,S_1),\dots,(t-1,S_{t-1})$ are $t-1$ distinct elements of $\mathcal{I}$, $F_{\vec{c}}$ is in bijection with all injections from $\mathcal{I}':=\mathcal{I}\setminus\{(1,S_1),\dots,(t-1,S_{t-1})\}$ (size $M-t+1$) into $[m]\setminus\{c_1,\dots,c_{t-1}\}$ (size $m-t+1$), so $|F_{\vec{c}}|=(m-t+1)^{\underline{M-t+1}}$.
+
+For each fixed $u\in\mathcal{I}'$ and each fixed $w\in W_t\setminus\{c_1,\dots,c_{t-1}\}$, the number of $\pi\in F_{\vec{c}}$ with $\pi(u)=w$ is $(m-t)^{\underline{M-t}}$, which satisfies $(m-t+1)\cdot(m-t)^{\underline{M-t}}=(m-t+1)^{\underline{M-t+1}}=|F_{\vec{c}}|$. Summing over all $u\in\mathcal{I}'$ (at most $M-t+1$) and $w\in W_t\setminus\{c_1,\dots,c_{t-1}\}$ (at most $|W_t|=k$) gives $(m-t+1)|B_t(\mathcal{L})\cap F_{\vec{c}}|\le k(M-t+1)|F_{\vec{c}}|$. Summing over all disjoint fibers $F_{\vec{c}}$ yields $(m-t+1)|B_t(\mathcal{L})|\le k(M-t+1)m^{\underline{M}}$. Finally, since $m-T\le m-t+1$ and $M-t+1\le M$, summing over $t=1,\dots,T$ gives $(m-T)|B(\mathcal{L})|\le (m-T)\sum_{t=1}^T|B_t(\mathcal{L})|\le TkM\,m^{\underline{M}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For any $\pi\in\Omega_{m,M}\setminus B(\mathcal{L})$, by Lemma~\ref{lem:truthful} the idealized transcript coincides with the actual interaction of $\mathcal{L}$ with $(A_\pi,\mathcal{O}_\pi)$ through round $T$, so $\tau(\mathcal{L},A_\pi,\mathcal{O}_\pi)\ge T$. Hence, for every deterministic learner $\mathcal{L}$,
+\[
+  (m-T)\sum_{\pi\in\Omega_{m,M}}\tau(\mathcal{L},A_\pi,\mathcal{O}_\pi)
+  \;\ge\;
+  (m-T)\cdot T\bigl(m^{\underline{M}}-|B(\mathcal{L})|\bigr)
+  \;\ge\;
+  T(m-T-TkM)\,m^{\underline{M}}.
+\]
+The hidden profile must be fixed independently of the random bits of the learner. To see why averaging meets this requirement, first draw the embedding uniformly and independently of those bits. Once the bits are fixed the learner is deterministic, so the previous bound applies with the very same embedding distribution. Averaging over the bits preserves the bound. At least one fixed embedding must then have expected cost at least the joint average. Only the embedding is fixed in that last step. The learner still uses its original distribution of random bits.
+
+Now let $\mathcal{L}_{\mathrm{rand}}\in\mathfrak{L}_{\mathrm{full}}^{\mathrm{rand}}(k,m,k)$ be any randomized learner. Viewing $\mathcal{L}_{\mathrm{rand}}$ as a distribution over deterministic learners (for a fixed finite $(k,m)$, the space of deterministic strategies restricted to the first $T$ rounds is finite), averaging over $\pi\sim\mathrm{Unif}(\Omega_{m,M})$ and reversing expectation (Yao's minimax principle) yields
+\[
+  \max_{\pi\in\Omega_{m,M}} \E\bigl[\tau(\mathcal{L}_{\mathrm{rand}},A_\pi,\mathcal{O}_\pi)\bigr]
+  \;\ge\;
+  \E_{\pi}\E\bigl[\tau(\mathcal{L}_{\mathrm{rand}},A_\pi,\mathcal{O}_\pi)\bigr]
+  \;\ge\;
+  T\left(1-\frac{TkM}{m-T}\right).
+\]
+For every integer $\varepsilon\ge 1$, setting $m:=T+T^2kM\varepsilon+1\ge\max\{k,M,T+1\}$ gives $T(1-\frac{TkM}{m-T})\ge T-\frac{1}{\varepsilon}$. Taking the supremum over $m\ge k$ yields $\Qrand(k)\ge T$. Combining with Proposition~\ref{prop:block} gives $\Qrand(k)\ge B_k = \frac{2}{3}k^{3/2}+O(k)=\omega(k)$.
+\end{proof}
+
+\begin{remark}[Refined constant]
+Theorem~\ref{thm:main} applies verbatim to the refined greedy admissible sequence $L_k$ of~\cite[Appendix~A]{Connor2026}, where $\gamma$ denotes the constant in Corollary~A.6 of that paper. This gives $\liminf_{k\to\infty}\Qrand(k)/k^{3/2}\ge\gamma$ as well.
+\end{remark}
+
+
+\section{Scope of verification}
+Lean checks the admissible sequence and a weighted averaging implication given per-step collision and rejection estimates. The argument connecting arbitrary learners to these estimates is in the text. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+\bibitem{BrillPeters2023}
+M.~Brill and J.~Peters,
+\emph{Robust and verifiable proportionality axioms for multiwinner voting},
+in Proceedings of the 24th ACM Conference on Economics and Computation (EC~2023), 2023, p.~301.
+
+\bibitem{Connor2026}
+F.~Connor,
+\emph{Learning proportional committees from violation feedback},
+preprint, \texttt{arXiv:2608.30111v1}, August 2026.
+
+\bibitem{LacknerSkowron2023}
+M.~Lackner and P.~Skowron,
+\emph{Multi-Winner Voting with Approval Preferences},
+SpringerBriefs in Intelligent Systems, Springer, 2023.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,285 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Exact Semi-Perfect Equilibrium Threshold in the Repeated Prisoner's Dilemma with State Costs}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We resolve the semi-perfect conjecture of Muhammad and Joseph (\texttt{arXiv:2611.36033}, 2026) on the exact semi-perfect equilibrium (SPE) complexity-cost threshold $\lambda_3$ in the infinitely repeated Prisoner's Dilemma played by finite Moore machines under linear state costs and limit-of-means payoffs. For every Prisoner's Dilemma payoff tuple $(T,R,P,S)$ satisfying $T > R > P > S$ and $2R > T + S$, we prove that
+\[
+  \lambda_3 \;=\; \max\{0,\; \lambda_{\mathrm{alt}}\}, \qquad
+  \lambda_{\mathrm{alt}} \;=\; \min\!\left\{\frac{T - R}{2},\; \frac{T + S}{2} - P\right\},
+\]
+over all finite Moore machine sizes $n \ge 1$. Our proof combines a cycle-decomposition reduction on the opponent's state transition graph, a discrete Raney cyclic-prefix maximum lemma, an off-diagonal rigidity theorem showing that every Hamiltonian equilibrium cycle under positive state cost $\lambda > 0$ avoids $(C,C)$ and $(D,D)$ entirely, and a state-merging/shortcut dichotomy that forces $\lambda \le (T - R)/2$ and $2\lambda \le (T + S) - 2P$.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}
+
+In the infinitely repeated Prisoner's Dilemma (RPD) with boundedly rational agents modeled by finite Moore machines (Rubinstein, 1986; Abreu and Rubinstein, 1988), each player selects a finite-state automaton $M_i$ of size $|M_i| \ge 1$ and incurs a linear complexity cost $\lambda |M_i|$ subtracted from their limit-of-means stage payoff:
+\[
+  U_i(M_1, M_2; \lambda) \;=\; \pi_i(M_1, M_2) - \lambda |M_i|.
+\]
+Here the stage-game payoffs $(T, R, P, S) \in \mathbb{Z}^4$ satisfy the standard Prisoner's Dilemma inequalities
+\[
+  T > R > P > S \qquad\text{and}\qquad 2R > T + S.
+\]
+Muhammad and Joseph~\cite{MuhammadJoseph2026} recently introduced a sharp threshold hierarchy $(\lambda_1, \lambda_2, \lambda_3)$ governing when non-trivial equilibria exist under Nash equilibrium, subgame-perfect equilibrium, and \emph{semi-perfect equilibrium} (SPE)---the refinement requiring best-response optimality at every continuation state $(q_1(t), q_2(t))$ visited along the equilibrium path. They established that the symmetric 2-state alternating profile $(M_{\mathrm{alt}}^1, M_{\mathrm{alt}}^2)$ (which alternates $(C,D)$ and $(D,C)$ with grim-trigger reversion to $D$ upon deviation) is a semi-perfect equilibrium whenever $0 < \lambda \le \lambda_{\mathrm{alt}}$ with
+\[
+  \lambda_{\mathrm{alt}} \;=\; \min\!\left\{\frac{T - R}{2},\; \frac{T + S}{2} - P\right\},
+\]
+and conjectured (the semi-perfect conjecture of~\cite{MuhammadJoseph2026}) that no finite Moore machine pair of any size can sustain a non-trivial SPE above $\max\{0, \lambda_{\mathrm{alt}}\}$, i.e.,
+\[
+  \lambda_3 \;=\; \max\{0,\; \lambda_{\mathrm{alt}}\}.
+\]
+In particular, when $T + S \le 2P$, no non-trivial SPE exists at any strictly positive state cost $\lambda > 0$, whereas when $T + S > 2P$, the threshold is strictly positive and achieved already by 2-state alternators. Prior computational work~\cite{Transoperability2026} tested three concrete finite words (\texttt{DDCC}, \texttt{DDDCCC}, \texttt{DCCDDC}) at $(T,R,P,S)=(100,99,20,0)$ and noted explicitly that the threshold equality for arbitrary finite machines remained open.
+
+In this paper we give a complete, self-contained proof of the semi-perfect conjecture for all Prisoner's Dilemma payoff tuples and all finite Moore machine sizes $n \ge 1$.
+
+\section{Model and Main Theorem}
+
+\begin{definition}[Moore machines and repeated play]
+A \emph{Moore machine} of size $n \ge 1$ is a tuple $M = (n, q_0, \mathrm{out}, \mathrm{trans})$ with state space $\mathrm{Fin}\,n$, initial state $q_0 \in \mathrm{Fin}\,n$, output map $\mathrm{out} : \mathrm{Fin}\,n \to \{C, D\}$, and transition map $\mathrm{trans} : \mathrm{Fin}\,n \times \{C, D\} \to \mathrm{Fin}\,n$. Given $(M_1, M_2)$, the induced play is the deterministic sequence $(q_1(t), q_2(t))_{t \ge 0}$ starting at $(q_{1,0}, q_{2,0})$ with
+\[
+  (q_1(t+1), q_2(t+1)) \;=\; \bigl(\mathrm{trans}_1(q_1(t), \mathrm{out}_2(q_2(t))),\; \mathrm{trans}_2(q_2(t), \mathrm{out}_1(q_1(t)))\bigr).
+\]
+Since $\mathrm{Fin}\,n_1 \times \mathrm{Fin}\,n_2$ is finite, every run enters a periodic cycle of period $\mathrm{per} \ge 1$ after a finite prefix $\mathrm{pre} \ge 0$, so the limit-of-means payoffs $\pi_1(M_1, M_2), \pi_2(M_1, M_2) \in \mathbb{Q}$ are well-defined rational numbers equal to the average stage payoffs over any period.
+\end{definition}
+
+For any machine $M$ and state $q$, let $M|_q$ denote the restarted machine with initial state $q$.
+
+\begin{definition}[Semi-perfect equilibrium]
+Fix $\lambda \in \mathbb{Q}$ with $\lambda > 0$. A pair $(M_1, M_2)$ of Moore machines of sizes $n_1, n_2 \ge 1$ is a \emph{semi-perfect equilibrium} (SPE) at cost $\lambda$ if for every time $t \ge 0$, letting $(q_1, q_2) = (q_1(t), q_2(t))$:
+\begin{enumerate}
+  \item For every finite machine $M_1'$ of any size $m_1 \ge 1$,
+  \[
+    \pi_1(M_1', M_2|_{q_2}) - \lambda m_1 \;\le\; \pi_1(M_1|_{q_1}, M_2|_{q_2}) - \lambda n_1.
+  \]
+  \item For every finite machine $M_2'$ of any size $m_2 \ge 1$,
+  \[
+    \pi_2(M_1|_{q_1}, M_2') - \lambda m_2 \;\le\; \pi_2(M_1|_{q_1}, M_2|_{q_2}) - \lambda n_2.
+  \]
+\end{enumerate}
+An SPE is \emph{non-trivial} if it is not outcome-equivalent to $(M_D, M_D)$, where $M_D$ is the 1-state Always-Defect machine; equivalently, under $\lambda > 0$, $(M_1, M_2)$ has $n_1 \ge 2$ or $n_2 \ge 2$ (as we prove in Lemma~\ref{lem:equal-size}, every SPE satisfies $n_1 = n_2$, and every 1-state SPE is $(M_D, M_D)$).
+\end{definition}
+
+\begin{theorem}[Resolution of the semi-perfect conjecture of~\cite{MuhammadJoseph2026}]\label{thm:main}
+Let $(T, R, P, S) \in \mathbb{Z}^4$ satisfy $T > R > P > S$ and $2R > T + S$, and set
+\[
+  \lambda_{\mathrm{alt}} \;=\; \min\!\left\{\frac{T - R}{2},\; \frac{T + S}{2} - P\right\}, \qquad
+  \lambda_3 \;=\; \max\{0,\; \lambda_{\mathrm{alt}}\}.
+\]
+For every rational state cost $\lambda > 0$, a non-trivial semi-perfect equilibrium of finite Moore machines exists at cost $\lambda$ if and only if $\lambda \le \lambda_3$. Equivalently:
+\begin{enumerate}
+  \item \emph{Regular regime ($T + S > 2P$):} A non-trivial SPE exists at $\lambda > 0$ if and only if $\lambda \le \lambda_{\mathrm{alt}} > 0$.
+  \item \emph{Zero-threshold regime ($T + S \le 2P$):} No non-trivial SPE exists at any $\lambda > 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof Architecture}
+
+\subsection{Lower bound: 2-state alternators}
+When $T + S > 2P$ and $0 < \lambda \le \lambda_{\mathrm{alt}}$, the 2-state machines $M_{\mathrm{alt}}^1$ (starting at state $0$ outputting $C$) and $M_{\mathrm{alt}}^2$ (starting at state $0$ outputting $D$) cycle through $(C,D) \to (D,C) \to (C,D) \cdots$, reverting permanently to their $D$-state if the opponent deviates. Each achieves limit-of-means payoff $(T+S)/2$ and net utility $(T+S)/2 - 2\lambda$. Any 1-state deviation can earn at most $P$ against the opponent's grim-trigger $D$-state (or $(T+S)/2$ only if it plays $C$ when the opponent plays $D$ and $D$ when the opponent plays $C$, which requires 2 states), yielding net utility at most $P - \lambda \le (T+S)/2 - 2\lambda$. Any deviation of size $m \ge 2$ can at best induce the $(C,C)$-trigger or $(D,C)$-loop, earning at most $R$ per round or $(T+S)/2$ per round, and since $\lambda \le (T-R)/2$ we verify directly that no $m$-state deviation improves net utility at either reachable continuation state (\texttt{alternator\_is\_spe}).
+
+\subsection{Cycle decomposition and equal-size rigidity}
+Fix a non-trivial SPE $(M_1, M_2)$ of sizes $(n_1, n_2)$ at $\lambda > 0$.
+
+\begin{lemma}[Equal-size and minimality]\label{lem:equal-size}
+Every SPE $(M_1, M_2)$ at $\lambda > 0$ satisfies $n_1 = n_2$. If $(M_1, M_2)$ is non-trivial, then $n_1 = n_2 = n \ge 2$ and $\pi_1(M_1, M_2) > P$, $\pi_2(M_1, M_2) > P$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Because $(M_1, M_2)$ is a best response at every reachable continuation state, every state of $M_1$ and $M_2$ must be visited along the periodic cycle (otherwise a strictly smaller machine achieves the same payoff with strictly lower state cost). Moreover, any closed walk $w$ in the transition graph of $M_2$ starting from a reachable state $q_2(t)$ can be implemented by a machine $M_1'$ of size $|w|$. Decomposing the equilibrium walk on $M_2$ into simple cycles (each of length $\le n_2$), at least one simple cycle $c$ has average payoff $\ge \pi_1(M_1, M_2)$. Since $M_1'$ of size $|c| \le n_2$ is a valid deviation at the start of $c$, SPE optimality gives $\pi_1 - \lambda |c| \le \pi_1 - \lambda n_1$, whence $n_1 \le |c| \le n_2$. By symmetry, $n_2 \le n_1$, so $n_1 = n_2 = n$. Furthermore, every simple cycle of length $L < n$ starting from a reachable state has mean payoff strictly less than $\pi_1(M_1, M_2)$ (\texttt{spe\_simpleCycle\_lt}), and every simple cycle of length $n$ has mean payoff at most $\pi_1(M_1, M_2)$ (\texttt{spe\_simpleCycle\_le}). Comparing with the 1-state Always-Defect machine $M_D$ (which earns at least $P$ against any opponent) gives $\pi_1 - n\lambda \ge P - \lambda$, hence $\pi_1 \ge P + (n-1)\lambda > P$ for $n \ge 2$.
+\end{proof}
+
+\subsection{Raney cyclic-prefix lemma and off-diagonal rigidity}
+Let $c = (q_0, a_0), \dots, (q_{n-1}, a_{n-1})$ be any Hamiltonian simple cycle of length $n \ge 2$ in $M_2$'s transition graph with mean payoff $W/n = \pi_1(M_1, M_2)$, where $W = \sum_{k=0}^{n-1} u_1(a_k, \mathrm{out}_2(q_k))$.
+
+\begin{lemma}[Discrete Raney cyclic-prefix maximum]\label{lem:raney}
+For any $n \ge 1$ and any function $f : \mathrm{Fin}\,n \to \mathbb{Z}$ with $\sum_{k=0}^{n-1} f(k) = 0$, there exists an index $u \in \mathrm{Fin}\,n$ such that every cyclic arc ending at $u$ has nonnegative sum:
+\[
+  \forall j \in \mathrm{Fin}\,n, \qquad \sum_{k \in [j \to u]} f(k) \;\ge\; 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Extend $f$ periodically to $\mathbb{Z}$ and consider the prefix sums $S(m) = \sum_{k=0}^{m-1} f(k \bmod n)$. Choosing $u \in \mathrm{Fin}\,n$ maximizing $S(u+1)$ over $0 \le u < n$, every cyclic arc $[j \to u]$ has sum $S(u+1) - S(j)$ (if $j \le u$) or $S(u+1) + (S(n) - S(j)) = S(u+1) - S(j)$ (if $j > u$, since $S(n) = 0$), which is $\ge 0$ by maximality of $S(u+1)$ (\texttt{exists\_raney\_max}).
+\end{proof}
+
+Applying Lemma~\ref{lem:raney} to $f(k) = n \cdot u_1(a_k, \mathrm{out}_2(q_k)) - W$ yields a sharp structural theorem:
+
+\begin{theorem}[Off-diagonal rigidity]\label{thm:off-diag}
+Let $(M_1, M_2)$ be a non-trivial SPE of size $n \ge 2$ at $\lambda > 0$, and let $c$ be any Hamiltonian simple cycle in $M_2$ achieving mean payoff $\pi_1(M_1, M_2)$. Then:
+\begin{enumerate}
+  \item At every index $k \in \mathrm{Fin}\,n$, $\mathrm{out}_2(q_k) = \overline{a_k}$ (the opposite action of $a_k$); in particular, neither $(C,C)$ nor $(D,D)$ ever occurs along $c$.
+  \item Both $(C,D)$ and $(D,C)$ occur along $c$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+First, if two indices $k_1, k_2$ had $a_{k_1} = a_{k_2}$ with $\mathrm{out}_2(q_{k_1}) \neq \mathrm{out}_2(q_{k_2})$, we could merge the corresponding two states of $M_1$ into a single state (distinguished on transitions by $M_2$'s differing output!), producing an $(n-1)$-state machine $M_1'$ that induces the exact same cycle $c$ and payoff $W/n$, contradicting SPE optimality (\texttt{merge\_same\_action\_diff\_opp}). Since neither all-$C$ nor all-$D$ can be optimal for $n \ge 2$ (a 1-state machine would match $c$), both actions $a_{k_C} = C$ and $a_{k_D} = D$ occur, and $\mathrm{out}_2(q_k)$ depends only on $a_k$.
+
+If $\mathrm{out}_2(q_{k_C}) = C$, then either $\mathrm{out}_2(q_{k_D}) = C$ (impossible because $M_D$ would earn $T$ everywhere, exceeding $W/n$) or $\mathrm{out}_2(q_{k_D}) = D$. In the latter case, every stage payoff on $c$ is either $R$ (at $(C,C)$) or $P$ (at $(D,D)$). By Lemma~\ref{lem:raney}, there exists $u \in \mathrm{Fin}\,n$ whose incoming arcs all have $f$-sum $\ge 0$. Since $W > nP$ (by Lemma~\ref{lem:equal-size}), $f(u) \ge 0$ forces $(a_u, \mathrm{out}_2(q_u)) = (C,C)$. Now consider the transition $q' = \mathrm{trans}_2(q_u, D) = q_j$ for some $j \in \mathrm{Fin}\,n$: replacing $a_u = C$ by $D$ closes a shortcut cycle $\mathrm{sw}$ from $q_j$ to $q_u$ of length $L \le n$ whose weight is
+\[
+  w(\mathrm{sw}) \;=\; \sum_{k \in [j \to u]} u_1(k) + (T - R).
+\]
+By the Raney property, $n \cdot \sum_{k \in [j \to u]} u_1(k) \ge L \cdot W$, so $n \cdot w(\mathrm{sw}) \ge L \cdot W + n(T - R) > L \cdot W$, contradicting $w(\mathrm{sw})/L \le W/n$ (\texttt{spe\_simpleCycle\_le}). Hence $\mathrm{out}_2(q_{k_C}) = D$. Finally, $\mathrm{out}_2(q_{k_D})$ cannot be $D$ (else $W \le nP$, contradicting $W > nP$), so $\mathrm{out}_2(q_{k_D}) = C$.
+\end{proof}
+
+\subsection{Upper bounds: $\lambda \le (T - R)/2$ and $2\lambda \le (T + S) - 2P$}
+
+\begin{theorem}[First upper bound]\label{thm:upper-TR}
+Every non-trivial SPE at $\lambda > 0$ satisfies $\lambda \le (T - R)/2$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Take a Hamiltonian simple cycle $c$ of mean $W/n = \pi_1(M_1, M_2)$, which is purely off-diagonal by Theorem~\ref{thm:off-diag}, with both $(D,C)$ (payoff $T$) and $(C,D)$ (payoff $S$) present, so $nS < W < nT$. Apply Lemma~\ref{lem:raney} to $f(k) = n \cdot u_1(k) - W$ to obtain $u \in \mathrm{Fin}\,n$ with every incoming arc having $f$-sum $\ge 0$. Then $f(u) \ge 0$ forces $(a_u, \mathrm{out}_2(q_u)) = (D,C)$, and $f(u+1) \le 0$ (since the full cycle has $f$-sum $0$ and the arc $[u+2 \to u]$ has $f$-sum $\ge 0$) forces $(a_{u+1}, \mathrm{out}_2(q_{u+1})) = (C,D)$. Let $q_j = \mathrm{trans}_2(q_u, C)$.
+\begin{itemize}
+  \item \emph{Case A ($j = u + 1 \bmod n$):} Replacing $a_u = D$ with $C$ yields a closed walk $c'$ of length $n$ with weight $W - (T - R)$ in which both $u$ and $u+1$ play $C$ while $M_2$ outputs $C$ at $u$ and $D$ at $u+1$. Merging states $u$ and $u+1$ (\texttt{merge\_DC\_CD\_deviation}) produces an $(n-1)$-state machine achieving payoff $(W - (T-R))/n$. SPE optimality gives $(W - (T-R))/n - (n-1)\lambda \le W/n - n\lambda$, i.e., $\lambda \le (T - R)/n \le (T - R)/2$.
+  \item \emph{Case B ($j \neq u + 1 \bmod n$):} The shortcut walk $\mathrm{sw}$ from $j$ to $u$ playing $C$ at $u$ has length $L \in \{1, \dots, n-1\}$ and weight $\sum_{k \in [j \to u]} u_1(k) - (T - R) \ge L \cdot W/n - (T - R)$.
+  \begin{itemize}
+    \item If $n = 2$ and $L = 1$, then $W = T + S$ and $\mathrm{sw}$ has weight $R$, so strict cycle optimality gives $R < (T + S)/2$, contradicting the PD condition $2R > T + S$.
+    \item Otherwise $n - L \ge 1$ and $L \le n - 1$; comparing the $L$-state shortcut machine against the $n$-state equilibrium gives
+    \[
+      \frac{W}{n} - \frac{T - R}{L} - L\lambda \;\le\; \frac{W}{n} - n\lambda \implies (n - L)\lambda \;\le\; \frac{T - R}{L},
+    \]
+    and since $L(n - L) \ge 2$ whenever $n \ge 3$ and $1 \le L \le n - 1$ (and for $n=2$ we already ruled out $L=1$), we obtain $2\lambda \le L(n - L)\lambda \le T - R$, hence $\lambda \le (T - R)/2$ (\texttt{spe\_upper\_bound\_half\_TR}).
+  \end{itemize}
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Second upper bound]\label{thm:upper-sum}
+Every non-trivial SPE at $\lambda > 0$ satisfies $T + S > 2P$ and $\lambda \le (T + S)/2 - P$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+By Theorem~\ref{thm:off-diag} applied to every Hamiltonian cycle in the equilibrium walk, no step along the equilibrium periodic cycle can play $(C,C)$: if $(C,C)$ occurred on the equilibrium cycle, decomposing the walk into simple cycles would place that $(C,C)$ edge on a simple cycle of length $\le n$; if the cycle had length $< n$ it could not achieve $\pi_1$, and if it had length $n$ it would be a Hamiltonian cycle of mean $\pi_1$ containing $(C,C)$, contradicting Theorem~\ref{thm:off-diag}. Consequently, at every step of the periodic cycle, the sum of stage payoffs satisfies $u_1 + u_2 \le \max\{T + S, 2P\}$. Since $\pi_1 > P$ and $\pi_2 > P$ by Lemma~\ref{lem:equal-size}, the cycle-average sum satisfies $\pi_1 + \pi_2 > 2P$, which immediately forces $T + S > 2P$ and $\pi_1 + \pi_2 \le T + S$. Finally, comparing both players against the 1-state Always-Defect machine $M_D$ gives $\pi_1 - n\lambda \ge P - \lambda$ and $\pi_2 - n\lambda \ge P - \lambda$; summing yields
+\[
+  2(n - 1)\lambda \;\le\; (\pi_1 + \pi_2) - 2P \;\le\; T + S - 2P.
+\]
+Since $n \ge 2$, we have $n - 1 \ge 1$, so $2\lambda \le T + S - 2P$ (\texttt{spe\_upper\_bound\_sum}).
+\end{proof}
+
+Combining Theorems~\ref{thm:upper-TR} and~\ref{thm:upper-sum} with the 2-state alternator construction proves Theorem~\ref{thm:main}.
+
+
+\clearpage\section{Scope of verification}
+Lean treats integer payoffs and positive rational costs. The real-valued inequalities require the written argument. Only the semi-perfect threshold is at issue. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+
+\bibitem{AbreuRubinstein1988}
+D.~Abreu and A.~Rubinstein,
+\emph{The structure of Nash equilibrium in repeated games with finite automata},
+Econometrica \textbf{56} (1988), no.~6, 1259--1281.
+
+\bibitem{MuhammadJoseph2026}
+O.~Muhammad and A.~M.~Joseph,
+\emph{Equilibrium thresholds in the repeated Prisoner's Dilemma with state costs},
+arXiv preprint \texttt{arXiv:2611.36033} (November 26, 2026),
+\url{https://arxiv.org/abs/2611.36033}.
+
+\bibitem{Rubinstein1986}
+A.~Rubinstein,
+\emph{Finite automata play the repeated Prisoner's Dilemma},
+Journal of Economic Theory \textbf{39} (1986), no.~1, 83--96.
+
+\bibitem{Transoperability2026}
+Transoperability Art Center,
+\emph{Finite equilibrium tests for the repeated Prisoner's Dilemma with state costs},
+OIKOS No.~117 (December 2, 2026),
+\url{https://www.transoperability.com/research/117/},
+DOI: \texttt{10.5281/zenodo.24731937}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,17 @@
+'HeterogeneousMatroidEF1.unitPartMatroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousMatroidEF1.unshifted_chromaticLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousMatroidEF1.shifted_chromaticLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousMatroidEF1.hetMatroids_chromaticLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousMatroidEF1.cycle_rigidity_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousMatroidEF1.conjecture4_refuted_EFr_goods_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousMatroidEF1.conjecture4_refuted_EFr_chores_all_n' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeterogeneousMatroidEF1.conjecture4_refuted_epistemic_EFr_goods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeterogeneousMatroidEF1.conjecture4_refuted_epistemic_EFr_chores' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeterogeneousMatroidEF1.conjecture4_refuted_minimal_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeterogeneousMatroidEF1.homogeneous_partMatroid_EF1' depends on axioms: [propext, Classical.choice, Quot.sound]

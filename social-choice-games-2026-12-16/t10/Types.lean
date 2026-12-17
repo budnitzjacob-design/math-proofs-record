@@ -1,0 +1,18 @@
+import ContractLattice
+
+#check ContractLattice.ContractMarket.firm_subst_of_strong_subst
+#check ContractLattice.ContractMarket.choice_path_indep_firm
+#check ContractLattice.ContractMarket.geF_refl
+#check ContractLattice.ContractMarket.geF_trans
+#check ContractLattice.ContractMarket.geF_antisymm
+#check ContractLattice.ContractMarket.empty_wqs
+#check ContractLattice.ContractMarket.empty_le_wqs
+#check ContractLattice.ContractMarket.joinO_wqs
+#check ContractLattice.ContractMarket.joinO_is_lub
+#check ContractLattice.ContractMarket.meetO_is_glb
+#check ContractLattice.ContractMarket.wqs_is_lattice
+#check ContractLattice.ContractMarket.tarskiF_wqs
+#check ContractLattice.ContractMarket.tarskiF_extensive
+#check ContractLattice.ContractMarket.tarskiF_isotone
+#check ContractLattice.ContractMarket.tarskiF_fixed_iff_stable
+#check ContractLattice.ContractMarket.stable_is_nonempty_lattice

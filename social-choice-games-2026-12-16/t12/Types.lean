@@ -1,0 +1,10 @@
+import CondorcetHalfNOMG
+
+#check CondorcetHalfNOMG.majority_no_typeB_ogm
+#check CondorcetHalfNOMG.nomg_of_full_option_set
+#check CondorcetHalfNOMG.fStar_anonymous
+#check CondorcetHalfNOMG.fStar_condorcet
+#check CondorcetHalfNOMG.fStar_majority
+#check CondorcetHalfNOMG.fStar_full_option_set
+#check CondorcetHalfNOMG.fStar_half_nomg
+#check CondorcetHalfNOMG.exists_anon_condorcet_half_nomg_4_4

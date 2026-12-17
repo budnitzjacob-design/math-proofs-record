@@ -1,0 +1,15 @@
+import HeterogeneousMatroidEF1
+
+open HeterogeneousMatroidEF1
+
+#check unitPartMatroid
+#check unshifted_chromaticLe
+#check shifted_chromaticLe
+#check hetMatroids_chromaticLe
+#check cycle_rigidity_dichotomy
+#check conjecture4_refuted_EFr_goods_all_n
+#check conjecture4_refuted_EFr_chores_all_n
+#check conjecture4_refuted_epistemic_EFr_goods
+#check conjecture4_refuted_epistemic_EFr_chores
+#check conjecture4_refuted_minimal_4
+#check homogeneous_partMatroid_EF1

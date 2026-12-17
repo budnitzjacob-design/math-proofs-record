@@ -1,0 +1,11 @@
+import TopKDistortion
+
+#check TopKDistortion.diff_le_two_dvc
+#check TopKDistortion.plurality_distortion_bound
+#check TopKDistortion.approval_distortion_bound
+#check TopKDistortion.sum_apprCount_eq
+#check TopKDistortion.exists_high_approval
+#check TopKDistortion.plurality_or_approval_exact_bound
+#check TopKDistortion.cyclic_apprCount
+#check TopKDistortion.cyclic_profile_lower_bound
+#check TopKDistortion.threshold_lower_bound_arithmetic

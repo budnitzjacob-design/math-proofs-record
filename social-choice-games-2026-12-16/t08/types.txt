@@ -1,0 +1,46 @@
+HeterogeneousMatroidEF1.unitPartMatroid {N B : Nat} (blk : Fin N → Fin B) : Matroid N
+HeterogeneousMatroidEF1.unshifted_chromaticLe (n m : Nat) (hn : 0 < n) :
+  ChromaticLe (unitPartMatroid (unshiftedBlk n m hn))
+HeterogeneousMatroidEF1.shifted_chromaticLe (n m : Nat) (hn : 0 < n) (hm : 0 < m) :
+  ChromaticLe (unitPartMatroid (shiftedBlk n m hn hm))
+HeterogeneousMatroidEF1.hetMatroids_chromaticLe (n m : Nat) (hn : 0 < n) (hm : 0 < m) (a : Fin n) :
+  ChromaticLe (hetMatroids n m hn hm a)
+HeterogeneousMatroidEF1.cycle_rigidity_dichotomy (n m : Nat) (hn : 0 < n) (hm : 0 < m) (f : Fin (n * m) → Fin n)
+  (hf : IsFeasible (hetMatroids n m hn hm) f) :
+  (∀ (j : Fin m), ↑(f ⟨n * ↑j, ⋯⟩) = 0) ∨ ∀ (j : Fin m), ↑(f ⟨n * ↑j, ⋯⟩) ≠ 0
+HeterogeneousMatroidEF1.conjecture4_refuted_EFr_goods_all_n (n r : Nat) (hn : 2 ≤ n) (hr : 1 ≤ r) :
+  let m := (r + 1) * (n - 1);
+  have hn0 := ⋯;
+  have hm0 := ⋯;
+  ∀ (f : Fin (n * m) → Fin n), IsFeasible (hetMatroids n m hn0 hm0) f → ¬IsEFrGoods (fun x => multVal n m) r f
+HeterogeneousMatroidEF1.conjecture4_refuted_EFr_chores_all_n (n r : Nat) (hn : 2 ≤ n) (hr : 1 ≤ r) :
+  let m := (r + 1) * (n - 1);
+  have hn0 := ⋯;
+  have hm0 := ⋯;
+  ∀ (f : Fin (n * m) → Fin n), IsFeasible (hetMatroids n m hn0 hm0) f → ¬IsEFrChores (fun x => multVal n m) r f
+HeterogeneousMatroidEF1.conjecture4_refuted_epistemic_EFr_goods (r : Nat) (hr : 1 ≤ r) :
+  let m := r + 1;
+  have hn0 := ⋯;
+  have hm0 := ⋯;
+  ∀ (f : Fin (2 * m) → Fin 2),
+    IsFeasible (hetMatroids 2 m hn0 hm0) f → ¬IsEpistemicEFrGoods (hetMatroids 2 m hn0 hm0) (fun x => multVal 2 m) r f
+HeterogeneousMatroidEF1.conjecture4_refuted_epistemic_EFr_chores (r : Nat) (hr : 1 ≤ r) :
+  let m := r + 1;
+  have hn0 := ⋯;
+  have hm0 := ⋯;
+  ∀ (f : Fin (2 * m) → Fin 2),
+    IsFeasible (hetMatroids 2 m hn0 hm0) f → ¬IsEpistemicEFrChores (hetMatroids 2 m hn0 hm0) (fun x => multVal 2 m) r f
+HeterogeneousMatroidEF1.conjecture4_refuted_minimal_4 :
+  have hn0 := ⋯;
+  have hm0 := hn0;
+  (∀ (a : Fin 2), ChromaticLe (hetMatroids 2 2 hn0 hm0 a)) ∧
+    ∀ (f : Fin 4 → Fin 2),
+      IsFeasible (hetMatroids 2 2 hn0 hm0) f →
+        ¬IsEFrGoods (fun x => multVal 2 2) 1 f ∧
+          ¬IsEFrChores (fun x => multVal 2 2) 1 f ∧
+            ¬IsEpistemicEFrGoods (hetMatroids 2 2 hn0 hm0) (fun x => multVal 2 2) 1 f ∧
+              ¬IsEpistemicEFrChores (hetMatroids 2 2 hn0 hm0) (fun x => multVal 2 2) 1 f
+HeterogeneousMatroidEF1.homogeneous_partMatroid_EF1 (n m : Nat) (hn : 0 < n) :
+  ∃ f,
+    IsFeasible (fun x => unitPartMatroid (unshiftedBlk n m hn)) f ∧
+      IsEFrGoods (fun x => multVal n m) 1 f ∧ IsEFrChores (fun x => multVal n m) 1 f

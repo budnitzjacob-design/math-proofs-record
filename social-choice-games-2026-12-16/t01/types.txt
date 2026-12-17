@@ -1,0 +1,32 @@
+OrdinalHK.maskSelector_valid (δ : Nat → Bool) (h1 : δ 1 = false) :
+  OrdinalHK.ValidRankSelector (OrdinalHK.maskSelector δ)
+OrdinalHK.maskSelector_two_lipschitz (δ : Nat → Bool) : OrdinalHK.Lipschitz 2 (OrdinalHK.maskSelector δ)
+OrdinalHK.maskSelector_strictly_two_lipschitz (δ : Nat → Bool) (hjump : ∃ m, 1 ≤ m ∧ δ m = true ∧ δ (m + 1) = false) :
+  OrdinalHK.StrictlyLipschitz 2 (OrdinalHK.maskSelector δ)
+OrdinalHK.singleJump_valid (k : Nat) (hk : 2 ≤ k) :
+  OrdinalHK.ValidRankSelector (OrdinalHK.maskSelector (OrdinalHK.singleJumpMask k))
+OrdinalHK.singleJump_strictly_two_lipschitz (k : Nat) (hk : 2 ≤ k) :
+  OrdinalHK.StrictlyLipschitz 2 (OrdinalHK.maskSelector (OrdinalHK.singleJumpMask k))
+OrdinalHK.evenJump_valid : OrdinalHK.ValidRankSelector (OrdinalHK.maskSelector OrdinalHK.evenJumpMask)
+OrdinalHK.evenJump_strictly_two_lipschitz :
+  OrdinalHK.StrictlyLipschitz 2 (OrdinalHK.maskSelector OrdinalHK.evenJumpMask)
+OrdinalHK.evenJump_infinitely_many_jumps (N : Nat) :
+  ∃ m,
+    N ≤ m ∧ OrdinalHK.maskSelector OrdinalHK.evenJumpMask (m + 1) = OrdinalHK.maskSelector OrdinalHK.evenJumpMask m + 2
+OrdinalHK.maskSelector_injective (δ₁ δ₂ : Nat → Bool)
+  (h : ∀ (m : Nat), 1 ≤ m → OrdinalHK.maskSelector δ₁ m = OrdinalHK.maskSelector δ₂ m) (m : Nat) : 1 ≤ m → δ₁ m = δ₂ m
+OrdinalHK.rightward_forces_singleton {L : Nat} (G : OrdinalHK.OpinionGraph L) (δ : Nat → Bool)
+  (cfg : OrdinalHK.Config L) (v w : Fin L) (hv : 0 < cfg v) (hlt : ↑v < ↑w)
+  (htgt : OrdinalHK.IsAggTarget G (OrdinalHK.maskSelector δ) cfg v w) : cfg v = 1
+OrdinalHK.potential_strict_decrease {L : Nat} (G : OrdinalHK.OpinionGraph L) (δ : Nat → Bool)
+  {cfg cfg' : OrdinalHK.Config L} (hstep : OrdinalHK.AsyncStep G (OrdinalHK.maskSelector δ) cfg cfg') :
+  OrdinalHK.potential cfg' + 1 ≤ OrdinalHK.potential cfg
+OrdinalHK.no_async_cycle {L : Nat} (G : OrdinalHK.OpinionGraph L) (δ : Nat → Bool) (cfg : OrdinalHK.Config L) (t : Nat)
+  (ht : 0 < t) : ¬OrdinalHK.AsyncSteps G (OrdinalHK.maskSelector δ) t cfg cfg
+OrdinalHK.async_convergence_bound {L : Nat} (G : OrdinalHK.OpinionGraph L) (δ : Nat → Bool) {t : Nat}
+  {c₀ cₜ : OrdinalHK.Config L} (hpos : 0 < OrdinalHK.totalAgents c₀)
+  (hsteps : OrdinalHK.AsyncSteps G (OrdinalHK.maskSelector δ) t c₀ cₜ) : t ≤ (OrdinalHK.totalAgents c₀ + L) * (L - 1)
+OrdinalHK.sync_two_cycle_separation (δ : Nat → Bool) (h2 : δ 2 = true) (h3 : δ 3 = false) :
+  OrdinalHK.stateA ≠ OrdinalHK.stateB ∧
+    OrdinalHK.IsSyncStep3 (OrdinalHK.maskSelector δ) OrdinalHK.stateA OrdinalHK.stateB ∧
+      OrdinalHK.IsSyncStep3 (OrdinalHK.maskSelector δ) OrdinalHK.stateB OrdinalHK.stateA

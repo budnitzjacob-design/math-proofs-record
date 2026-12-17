@@ -1,0 +1,13 @@
+import StableSeating
+
+#check StableSeating.pi_inv_in_BPlus_of_BMinus
+#check StableSeating.pi_inv_in_BPlus_of_C0Ge3
+#check StableSeating.b_in_BMinus_or_C0Ge3
+#check StableSeating.upper_bound_BPlus
+#check StableSeating.cycle_balance
+#check StableSeating.odd_ge3_cycle_surplus
+#check StableSeating.flatten_cycle_lower_bound
+#check StableSeating.master_asymmetric_lower_bound
+#check StableSeating.bundle_asym_count_eq_r3
+#check StableSeating.glitzner_conjecture_exact_min_P3
+#check StableSeating.cycle3_requires_P3

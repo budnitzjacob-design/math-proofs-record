@@ -1,0 +1,34 @@
+TopKDistortion.diff_le_two_dvc {R : Type} [OCR : TopKDistortion.OrderedCommRing R] {m n k : Nat}
+  {σ : TopKDistortion.TopKProfile m n k} (M : TopKDistortion.ConsistentMetric R σ) (v : Fin m) (a b cstar : Fin n)
+  (hp : TopKDistortion.prefers σ v a b) :
+  TopKDistortion.OrderedCommRing.le (TopKDistortion.subR (M.dcc a cstar) (M.dcc b cstar))
+    (TopKDistortion.OrderedCommRing.add (M.dvc v cstar) (M.dvc v cstar))
+TopKDistortion.plurality_distortion_bound {R : Type} [OCR : TopKDistortion.OrderedCommRing R] {m n k : Nat} (hk : 0 < k)
+  (hkn : k ≤ n) (hm : 0 < m) (σ : TopKDistortion.TopKProfile m n k) (w cstar : Fin n)
+  (hplur : k * m ≤ n * TopKDistortion.plurCount hk σ w) (M : TopKDistortion.ConsistentMetric R σ) :
+  TopKDistortion.OrderedCommRing.le (TopKDistortion.natMul k (TopKDistortion.socialCost M w))
+    (TopKDistortion.natMul (2 * n - k) (TopKDistortion.socialCost M cstar))
+TopKDistortion.approval_distortion_bound {R : Type} [OCR : TopKDistortion.OrderedCommRing R] {m n k : Nat} (hk : 0 < k)
+  (hm : 0 < m) (hn : k * (k + 3) ≤ n) (σ : TopKDistortion.TopKProfile m n k) (w cstar : Fin n)
+  (hno_plur : ∀ (a : Fin n), n * TopKDistortion.plurCount hk σ a ≤ k * m)
+  (happr : k * m ≤ n * TopKDistortion.apprCount σ w) (M : TopKDistortion.ConsistentMetric R σ) :
+  TopKDistortion.OrderedCommRing.le (TopKDistortion.natMul k (TopKDistortion.socialCost M w))
+    (TopKDistortion.natMul (2 * n - k) (TopKDistortion.socialCost M cstar))
+TopKDistortion.sum_apprCount_eq {m n k : Nat} (σ : TopKDistortion.TopKProfile m n k) :
+  (List.map (TopKDistortion.apprCount σ) (TopKDistortion.allFin n)).sum = k * m
+TopKDistortion.exists_high_approval {m n k : Nat} (hn : 0 < n) (σ : TopKDistortion.TopKProfile m n k) :
+  ∃ w, k * m ≤ n * TopKDistortion.apprCount σ w
+TopKDistortion.plurality_or_approval_exact_bound {R : Type} [OCR : TopKDistortion.OrderedCommRing R] {m n k : Nat}
+  (hk : 0 < k) (hm : 0 < m) (hn : k * (k + 3) ≤ n) (σ : TopKDistortion.TopKProfile m n k) :
+  ∃ w,
+    ∀ (M : TopKDistortion.ConsistentMetric R σ) (cstar : Fin n),
+      TopKDistortion.OrderedCommRing.le (TopKDistortion.natMul k (TopKDistortion.socialCost M w))
+        (TopKDistortion.natMul (2 * n - k) (TopKDistortion.socialCost M cstar))
+TopKDistortion.cyclic_apprCount (n k : Nat) (hkn : k ≤ n) (w : Fin n) :
+  TopKDistortion.apprCount (TopKDistortion.cyclicProfile n k hkn) w = k
+TopKDistortion.cyclic_profile_lower_bound {n k : Nat} (hk : 0 < k) (hkn : k < n) (w : Fin n) :
+  ∃ M cstar,
+    0 < TopKDistortion.socialCost M cstar ∧
+      TopKDistortion.natMul k (TopKDistortion.socialCost M w) =
+        TopKDistortion.natMul (2 * n - k) (TopKDistortion.socialCost M cstar)
+TopKDistortion.threshold_lower_bound_arithmetic {n k : Nat} (h : n < 2 * k) : 2 * n - k < 3 * k

@@ -1,0 +1,15 @@
+import HeterogeneousMatroidEF1
+
+open HeterogeneousMatroidEF1
+
+#print axioms unitPartMatroid
+#print axioms unshifted_chromaticLe
+#print axioms shifted_chromaticLe
+#print axioms hetMatroids_chromaticLe
+#print axioms cycle_rigidity_dichotomy
+#print axioms conjecture4_refuted_EFr_goods_all_n
+#print axioms conjecture4_refuted_EFr_chores_all_n
+#print axioms conjecture4_refuted_epistemic_EFr_goods
+#print axioms conjecture4_refuted_epistemic_EFr_chores
+#print axioms conjecture4_refuted_minimal_4
+#print axioms homogeneous_partMatroid_EF1

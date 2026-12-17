@@ -1,0 +1,20 @@
+import PartitionMatroidCompat
+
+#print axioms PartitionMatroidCompat.incompat_implies_surplus_ge_two
+#print axioms PartitionMatroidCompat.blockSurplus_le_one
+#print axioms PartitionMatroidCompat.singleton_surplus_zero
+#print axioms PartitionMatroidCompat.pair_surplus_le_one
+#print axioms PartitionMatroidCompat.pair_surplus_zero_of_missing
+#print axioms PartitionMatroidCompat.incompat_requires_two_nonsingletons
+#print axioms PartitionMatroidCompat.witness12_ranks
+#print axioms PartitionMatroidCompat.witness12_incompatible
+#print axioms PartitionMatroidCompat.witness12_not_compatible
+#print axioms PartitionMatroidCompat.witness12_must_use_all_goods
+#print axioms PartitionMatroidCompat.witness12_proper_subset_compatible
+#print axioms PartitionMatroidCompat.witness12_compatible_on_le_10
+#print axioms PartitionMatroidCompat.refutation_ten_good_conjecture
+#print axioms PartitionMatroidCompat.refutation_eleven_good_bound
+#print axioms PartitionMatroidCompat.witness4_incompatible
+#print axioms PartitionMatroidCompat.witness6_incompatible
+#print axioms PartitionMatroidCompat.witness8_incompatible
+#print axioms PartitionMatroidCompat.witness12b_incompatible

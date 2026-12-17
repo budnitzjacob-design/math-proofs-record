@@ -1,0 +1,216 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\newcommand{\cut}{\mathrm{cut}}
+\newcommand{\fro}[1]{\|#1\|_F}\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Sharp Spectral Two-Sided Entropy Bounds and Exact Collision-Purity Decomposition for Coalitional Value Tensors}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Katar (2026) relates the tensor-train cut rank and R\'enyi entanglement entropies $S^{(\alpha)}_{\cut}$ of a cooperative game's mean-zeroed Walsh--Hadamard unfolding $\bar F_{\cut}$ to its cross-cut interaction block $C^\times_{\cut}$ and cross-cut variance share $\gamma_{\cut} = \fro{C^\times_{\cut}}^2/\fro{\bar F_{\cut}}^2$. In Section~7 (Problem~1), Katar asks (i) whether $0 \le S^{(1)}_{\cut} - \gamma_{\cut} S^{(1)}(C^\times) \le \ln 3$ holds for every coalitional game and every cut, and (ii) which spectral functional of $C^\times_{\cut}$ yields two-sided bounds on $S^{(\alpha)}_{\cut}$ for $\alpha > 1$. We resolve both parts completely. For $\alpha = 1$, Cauchy singular-value interlacing expresses the normalized spectrum $\lambda$ of $\bar F_{\cut}$ as a convex mixture $\lambda = \gamma_{\cut}\mu^\times + (1-\gamma_{\cut})\nu$, so concavity of Shannon entropy yields $S^{(1)}_{\cut} \ge \gamma_{\cut} S^{(1)}(C^\times)$; conversely, block-diagonal pinching of the Gram density $\rho = \bar F_{\cut}^\top \bar F_{\cut}/\fro{\bar F_{\cut}}^2$ together with Holevo's concavity bound and the Shannon chain rule yields the sharp refinement $S^{(1)}_{\cut} - \gamma_{\cut} S^{(1)}(C^\times) \le H(a, b, \gamma_{\cut}) \le \ln 3$, where $a$ and $b$ are the normalized boundary-row and boundary-column energies. Both endpoints $0$ and $\ln 3$ are attained. For $\alpha > 1$, the $\alpha$-purity $M_\alpha(C^\times) = \sum_k (\mu^\times_k)^\alpha = e^{-(\alpha-1)S^{(\alpha)}(C^\times)}$ governs the universal two-sided sandwich $\max(\gamma_{\cut}^\alpha M_\alpha(C^\times),\, 2^{1-\alpha}(1-\gamma_{\cut})^\alpha) \le M_\alpha(\bar F_{\cut}) \le 1 - \gamma_{\cut} + \gamma_{\cut} M_\alpha(C^\times)$. At $\alpha = 2$ (collision entropy), we further establish the exact algebraic Frobenius identity $\|\bar F_{\cut}^\top \bar F_{\cut}\|_F^2 = \|r\|_2^4 + \|c\|_2^4 + \|C^\top C\|_F^2 + 2\|C^\top c\|_2^2 + 2\|Cr\|_2^2$, strengthening the lower purity bound to $M_2(\bar F_{\cut}) \ge \frac{1}{2}(1-\gamma_{\cut})^2 + \gamma_{\cut}^2 M_2(C^\times)$.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}
+
+In cooperative game theory and explainable machine learning, a coalitional game $v : 2^{[N]} \to \mathbb{R}$ induces an order-$N$ value tensor whose bipartition unfolding across a cut $[N] = L \sqcup R$ has mean-zeroed Walsh--Hadamard form~\cite{Katar2026}
+\[
+\bar F_{\cut} = \begin{pmatrix} 0 & r^\top \\ c & C^\times \end{pmatrix},
+\]
+where $r \in \mathbb{R}^{2^{|R|}-1}$ and $c \in \mathbb{R}^{2^{|L|}-1}$ collect the pure-$R$ and pure-$L$ Fourier coefficients, and $C^\times \in \mathbb{R}^{(2^{|L|}-1)\times(2^{|R|}-1)}$ collects all cross-cut interactions. Writing $E = \fro{\bar F_{\cut}}^2 > 0$, $a = \|r\|_2^2/E$, $b = \|c\|_2^2/E$, and $\gamma = \gamma_{\cut} = \fro{C^\times}^2/E$, we have $a + b + \gamma = 1$. Let $\lambda_k = \sigma_k(\bar F_{\cut})^2/E$ and $\mu^\times_k = \sigma_k(C^\times)^2/\fro{C^\times}^2$ denote the normalized squared singular values, with R\'enyi entropies $S^{(\alpha)}_{\cut} = \frac{1}{1-\alpha}\ln \sum_k \lambda_k^\alpha$ ($\alpha \neq 1$) and Shannon entropy $S^{(1)}_{\cut} = -\sum_k \lambda_k \ln \lambda_k$.
+
+In Section~7 (Problem~1) of~\cite{Katar2026}, Katar asks whether
+\[
+0 \;\le\; S^{(1)}_{\cut} - \gamma_{\cut}\,S^{(1)}(C^\times) \;\le\; \ln 3
+\]
+holds for every coalitional game and cut, and which spectral functional of $C^\times$ yields two-sided bounds on $S^{(\alpha)}_{\cut}$ for $\alpha > 1$. We answer both questions in the affirmative with sharp, explicit formulas.
+
+\begin{table}[h]
+\centering
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lll@{}}
+\toprule
+Order & Lower Bound on $S^{(\alpha)}_{\cut}$ & Upper Bound on $S^{(\alpha)}_{\cut}$ \\
+\midrule
+$\alpha = 1$ & $\gamma S^{(1)}(C^\times)$ (Thm.~\ref{thm:shannon-lo}) & $\gamma S^{(1)}(C^\times) + H(a,b,\gamma) \le \gamma S^{(1)}(C^\times) + \ln 3$ (Thm.~\ref{thm:shannon-hi}) \\
+$\alpha = 2$ & $-\ln\bigl(1-\gamma + \gamma e^{-S^{(2)}(C^\times)}\bigr)$ & $-\ln\bigl(\tfrac{1}{2}(1-\gamma)^2 + \gamma^2 e^{-S^{(2)}(C^\times)}\bigr)$ (Thm.~\ref{thm:renyi2}) \\
+$\alpha > 1$ & $-\tfrac{1}{\alpha-1}\ln\bigl(1-\gamma + \gamma e^{-(\alpha-1)S^{(\alpha)}(C^\times)}\bigr)$ & $-\tfrac{1}{\alpha-1}\ln\max\!\bigl(\gamma^\alpha e^{-(\alpha-1)S^{(\alpha)}(C^\times)},\, 2^{1-\alpha}(1-\gamma)^\alpha\bigr)$ (Thm.~\ref{thm:renyi-alpha}) \\
+\bottomrule
+\end{tabular}
+\caption{Complete two-sided spectral entropy bounds resolving Problem~1 of Katar~\cite{Katar2026}.}
+\label{tab:bounds}
+\end{table}
+
+\section{Resolution for $\alpha = 1$: Exact $[0, \ln 3]$ Bounds}
+
+\begin{theorem}[Lower Bound via Cauchy Interlacing]\label{thm:shannon-lo}
+For every coalitional game and every cut $L|R$ with $\gamma \in (0, 1]$,
+\[
+S^{(1)}_{\cut} - \gamma\,S^{(1)}(C^\times) \;\ge\; 0.
+\]
+Equality holds whenever $\gamma = 1$.
+\end{theorem}
+
+\begin{proof}
+If $\gamma = 1$, then $a = b = 0$, $\lambda = \mu^\times$, and the difference is $0$. For $\gamma \in (0,1)$, since $C^\times$ is a submatrix of $\bar F_{\cut}$, Cauchy singular-value interlacing gives $\sigma_k(\bar F_{\cut})^2 \ge \sigma_k(C^\times)^2$ for every $k$, hence $\lambda_k \ge \gamma \mu^\times_k$. Defining the nonnegative residual distribution $\nu_k := (\lambda_k - \gamma \mu^\times_k)/(1-\gamma)$ gives $\sum_k \nu_k = 1$ and the convex decomposition $\lambda_k = \gamma \mu^\times_k + (1-\gamma)\nu_k$. By concavity and nonnegativity of $h(t) = -t\ln t$ on $[0,1]$,
+\[
+S^{(1)}_{\cut} = \sum_k h(\lambda_k) \;\ge\; \gamma \sum_k h(\mu^\times_k) + (1-\gamma)\sum_k h(\nu_k) \;\ge\; \gamma\,S^{(1)}(C^\times). \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Upper Bound via Pinching, Holevo Concavity, and the Chain Rule]\label{thm:shannon-hi}
+For every coalitional game and every cut $L|R$,
+\[
+S^{(1)}_{\cut} - \gamma\,S^{(1)}(C^\times) \;\le\; H(a, b, \gamma) \;\le\; \ln 3.
+\]
+Equality $S^{(1)}_{\cut} - \gamma S^{(1)}(C^\times) = \ln 3$ is attained whenever $r \perp \mathrm{row}(C^\times)$, $c \perp \mathrm{col}(C^\times)$, and $a = b = \gamma = \frac{1}{3}$.
+\end{theorem}
+
+\begin{proof}
+Let $\rho = \frac{1}{E}\bar F_{\cut}^\top \bar F_{\cut} = \frac{1}{E}\begin{pmatrix} \|c\|_2^2 & c^\top C^\times \\ (C^\times)^\top c & r r^\top + (C^\times)^\top C^\times \end{pmatrix}$. Block-diagonal pinching $\mathcal{P}(\rho) = \mathrm{diag}\bigl(b,\; \frac{1}{E}(r r^\top + (C^\times)^\top C^\times)\bigr)$ is majorized by $\rho$, hence increases von Neumann entropy:
+\[
+S^{(1)}_{\cut} = S(\rho) \;\le\; S(\mathcal{P}(\rho)) = H(b, a+\gamma) + (a+\gamma)\,S\!\left(\frac{a}{a+\gamma}\rho_r + \frac{\gamma}{a+\gamma}\rho_C\right),
+\]
+where $\rho_r = r r^\top / \|r\|_2^2$ (rank $1$, $S(\rho_r) = 0$) and $\rho_C = (C^\times)^\top C^\times / \fro{C^\times}^2$ ($S(\rho_C) = S^{(1)}(C^\times)$). By Holevo's concavity upper bound for von Neumann entropy,
+\[
+S\!\left(\frac{a}{a+\gamma}\rho_r + \frac{\gamma}{a+\gamma}\rho_C\right) \;\le\; H\!\left(\frac{a}{a+\gamma},\, \frac{\gamma}{a+\gamma}\right) + \frac{\gamma}{a+\gamma}\,S^{(1)}(C^\times).
+\]
+Multiplying by $a+\gamma$ and applying the Shannon chain rule $H(b, a+\gamma) + (a+\gamma)H\bigl(\frac{a}{a+\gamma}, \frac{\gamma}{a+\gamma}\bigr) = H(a, b, \gamma) \le \ln 3$ completes the proof.
+\end{proof}
+
+\section{Resolution for $\alpha > 1$: Exact Collision Purity and General $\alpha$-Purity Sandwich}
+
+For any $\alpha > 1$, define the $\alpha$-purity $M_\alpha(C^\times) := \sum_k (\mu^\times_k)^\alpha = e^{-(\alpha-1)S^{(\alpha)}(C^\times)}$ and $M_\alpha(\bar F_{\cut}) := \sum_k \lambda_k^\alpha = e^{-(\alpha-1)S^{(\alpha)}_{\cut}}$.
+
+\begin{theorem}[Exact Collision Purity Identity and Sharp $\alpha = 2$ Bounds]\label{thm:renyi2}
+For every matrix $\bar F = \begin{pmatrix} 0 & r^\top \\ c & C \end{pmatrix}$ over any ordered field,
+\[
+\|\bar F^\top \bar F\|_F^2 \;=\; \|r\|_2^4 + \|c\|_2^4 + \|C^\top C\|_F^2 + 2\|C^\top c\|_2^2 + 2\|Cr\|_2^2.
+\]
+Consequently, normalizing by $E = \fro{\bar F}^2$ yields
+\[
+\frac{(1-\gamma)^2}{2} + \gamma^2 M_2(C^\times) \;\le\; a^2 + b^2 + \gamma^2 M_2(C^\times) \;\le\; M_2(\bar F_{\cut}) \;\le\; 1 - \gamma + \gamma M_2(C^\times),
+\]
+with equality on the left if and only if $a = b$ and $C^\top c = 0$, $Cr = 0$.
+\end{theorem}
+
+\begin{proof}
+Expanding the Frobenius norm squared of the $2 \times 2$ block matrix $\bar F^\top \bar F$ gives $\|c\|_2^4 + 2\|C^\top c\|_2^2 + \|r r^\top + C^\top C\|_F^2$. Using $\langle r r^\top, C^\top C \rangle_F = \sum_{j,k} r_j r_k (C^\top C)_{jk} = \|Cr\|_2^2$ and $\|r r^\top\|_F^2 = \|r\|_2^4$ yields the identity. Dividing by $E^2$ and applying $2(a^2+b^2) \ge (a+b)^2 = (1-\gamma)^2$ gives the lower bound; the upper bound is the $\alpha = 2$ specialization of Theorem~\ref{thm:renyi-alpha}.
+\end{proof}
+
+\begin{theorem}[General R\'enyi $\alpha > 1$ Two-Sided Spectral Sandwich]\label{thm:renyi-alpha}
+For every $\alpha > 1$, every coalitional game, and every cut $L|R$,
+\[
+\max\!\Bigl(\gamma^\alpha M_\alpha(C^\times),\; 2^{1-\alpha}(1-\gamma)^\alpha\Bigr) \;\le\; M_\alpha(\bar F_{\cut}) \;\le\; 1 - \gamma + \gamma M_\alpha(C^\times),
+\]
+or equivalently, in terms of $S^{(\alpha)}_{\cut}$ and $S^{(\alpha)}(C^\times)$,
+\[
+-\frac{1}{\alpha-1}\ln\!\Bigl(1 - \gamma + \gamma e^{-(\alpha-1)S^{(\alpha)}(C^\times)}\Bigr)
+\;\le\; S^{(\alpha)}_{\cut} \;\le\;
+-\frac{1}{\alpha-1}\ln\!\Bigl(\max\!\bigl(\gamma^\alpha e^{-(\alpha-1)S^{(\alpha)}(C^\times)},\, 2^{1-\alpha}(1-\gamma)^\alpha\bigr)\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+For the upper bound on $M_\alpha(\bar F_{\cut})$, write $\lambda_k = \gamma \mu^\times_k + (1-\gamma)\nu_k$. Convexity of $\phi(t) = t^\alpha$ ($\alpha > 1$) and superadditivity $\sum_k \nu_k^\alpha \le (\sum_k \nu_k)^\alpha = 1$ give $M_\alpha(\bar F_{\cut}) \le \gamma M_\alpha(C^\times) + (1-\gamma)$. For the lower bound, $\lambda_k \ge \gamma \mu^\times_k$ gives $M_\alpha(\bar F_{\cut}) \ge \gamma^\alpha M_\alpha(C^\times)$, while shift-$2$ interlacing $\lambda_{k+2} \le \gamma \mu^\times_k$ gives $\sum_{k \ge 3} \lambda_k \le \gamma$, hence $\lambda_1 + \lambda_2 \ge 1 - \gamma$, and convexity on two terms yields $\lambda_1^\alpha + \lambda_2^\alpha \ge 2\bigl(\frac{1-\gamma}{2}\bigr)^\alpha = 2^{1-\alpha}(1-\gamma)^\alpha$.
+\end{proof}
+
+
+\section{Scope of verification}
+Lean checks algebraic inequalities under explicit field, entropy and power assumptions. The spectral interpretation and the analytic facts about real entropy require the written proof. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+\bibitem{Katar2026}
+O.~Katar,
+\emph{Cut Rank of Coalitional Value Tensors Counts Cross-Cut Harsanyi Interactions},
+arXiv:2611.41712v1 [cs.LG], November 30, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,12 @@
+'CoalitionalEntropy.OrdField.sq_nonneg' does not depend on any axioms
+'CoalitionalEntropy.OrdField.sq_sum_le_two_sum_sq' does not depend on any axioms
+'CoalitionalEntropy.shannon_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoalitionalEntropy.shannon_upper_bound' does not depend on any axioms
+'CoalitionalEntropy.quad_form_eq_norm_sq' depends on axioms: [propext, Quot.sound]
+'CoalitionalEntropy.rank1_frob_sq' depends on axioms: [propext, Quot.sound]
+'CoalitionalEntropy.renyi2_bottom_right_identity' depends on axioms: [propext, Quot.sound]
+'CoalitionalEntropy.renyi2_sharp_lower_bound' does not depend on any axioms
+'CoalitionalEntropy.power_sum_le_phi_sum' depends on axioms: [propext, Quot.sound]
+'CoalitionalEntropy.renyi_alpha_upper_purity' depends on axioms: [propext, Quot.sound]
+'CoalitionalEntropy.renyi_alpha_lower_purity_part1' depends on axioms: [propext, Quot.sound]
+'CoalitionalEntropy.renyi_alpha_lower_purity_part2' does not depend on any axioms

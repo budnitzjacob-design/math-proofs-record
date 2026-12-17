@@ -4,6 +4,8 @@ The [public manuscript archive](public-archive/README.md) mirrors 105 published 
 
 ## Standalone packages
 
+- [Social choice, networks and games — fifteen preprints, Lean audits and prior editions](social-choice-games-2026-12-16/README.md)
+
 - [Exponential constant windows in minimum-time firing squads](firing-squad-windows/README.md)
 
 - [Precinct size](precinct/precinct-verification.zip)

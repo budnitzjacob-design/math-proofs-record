@@ -1,0 +1,16 @@
+import OrdinalHK
+
+#check OrdinalHK.maskSelector_valid
+#check OrdinalHK.maskSelector_two_lipschitz
+#check OrdinalHK.maskSelector_strictly_two_lipschitz
+#check OrdinalHK.singleJump_valid
+#check OrdinalHK.singleJump_strictly_two_lipschitz
+#check OrdinalHK.evenJump_valid
+#check OrdinalHK.evenJump_strictly_two_lipschitz
+#check OrdinalHK.evenJump_infinitely_many_jumps
+#check OrdinalHK.maskSelector_injective
+#check OrdinalHK.rightward_forces_singleton
+#check OrdinalHK.potential_strict_decrease
+#check OrdinalHK.no_async_cycle
+#check OrdinalHK.async_convergence_bound
+#check OrdinalHK.sync_two_cycle_separation

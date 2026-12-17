@@ -1,0 +1,8 @@
+'CondorcetHalfNOMG.majority_no_typeB_ogm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondorcetHalfNOMG.nomg_of_full_option_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondorcetHalfNOMG.fStar_anonymous' depends on axioms: [propext, Quot.sound]
+'CondorcetHalfNOMG.fStar_condorcet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondorcetHalfNOMG.fStar_majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondorcetHalfNOMG.fStar_full_option_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondorcetHalfNOMG.fStar_half_nomg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondorcetHalfNOMG.exists_anon_condorcet_half_nomg_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]

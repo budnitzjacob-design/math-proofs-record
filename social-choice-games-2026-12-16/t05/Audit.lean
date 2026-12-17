@@ -1,0 +1,17 @@
+import BCClusterPatterns
+
+#print axioms BCClusterPatterns.qReduce_eq
+#print axioms BCClusterPatterns.qDistLeOne_iff_lt_of_noTie
+#print axioms BCClusterPatterns.expandGroups_length
+#print axioms BCClusterPatterns.expandGroups_neighborSum_eq
+#print axioms BCClusterPatterns.witnessA_total_agents
+#print axioms BCClusterPatterns.witnessA_strictly_connected
+#print axioms BCClusterPatterns.witnessA_no_boundary_ties_all_steps
+#print axioms BCClusterPatterns.witnessA_frozen_at_4
+#print axioms BCClusterPatterns.witnessA_clusters_refute_1111
+#print axioms BCClusterPatterns.witnessB_total_agents
+#print axioms BCClusterPatterns.witnessB_strictly_connected
+#print axioms BCClusterPatterns.witnessB_no_boundary_ties_all_steps
+#print axioms BCClusterPatterns.witnessB_frozen_at_4
+#print axioms BCClusterPatterns.witnessB_clusters_refute_2211122
+#print axioms BCClusterPatterns.kurz_conjecture1_both_parts_refuted

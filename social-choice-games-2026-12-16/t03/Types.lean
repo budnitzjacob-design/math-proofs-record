@@ -1,0 +1,15 @@
+import RandomizedEJRPlus
+
+#check RandomizedEJRPlus.counting_lemma
+#check RandomizedEJRPlus.blockSeq_admissible
+#check RandomizedEJRPlus.blockSeqAux_length_formula
+#check RandomizedEJRPlus.blockSeq_quantitative_lower_bound
+#check RandomizedEJRPlus.blockSeq_superlinear
+#check RandomizedEJRPlus.finSum_revealedDeg
+#check RandomizedEJRPlus.sublist_sum_le_tail
+#check RandomizedEJRPlus.idealized_step_is_ejr_plus_violation
+#check RandomizedEJRPlus.fallingFact_shift
+#check RandomizedEJRPlus.union_bad_bound
+#check RandomizedEJRPlus.det_avg_rejections
+#check RandomizedEJRPlus.yao_minimax_avg
+#check RandomizedEJRPlus.randomized_ejr_plus_lifting

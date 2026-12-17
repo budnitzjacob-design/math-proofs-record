@@ -1,0 +1,297 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Exact Deterministic Metric Distortion for Large Candidate Sets in Top-$k$ Voting}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+In deterministic metric voting with $n$ candidates where each voter submits only a top-$k$ ranking, let $W_k(n)$ denote the optimal worst-case metric distortion. Sun and Zhu (\texttt{arXiv:2607.03564v2}, Section~6) determined $W_2(n)$ exactly for all $n$, observed that $W_2(n) = \frac{2n}{2} - 1 = n - 1$ for all $n > 5$, and asked whether for every $k \ge 1$ there exists a threshold $n_k$ such that $W_k(n) = \frac{2n}{k} - 1$ for all $n > n_k$. We resolve this open problem in the affirmative for all $k \ge 1$ with an explicit quadratic bound $n_k \le k(k+3) - 1$. Specifically, for every $k \ge 1$ and $n \ge k(k+3)$, the deterministic $O(mk)$-time \emph{Plurality-or-Approval($k/n$)} mechanism achieves exact worst-case metric distortion $\frac{2n}{k} - 1$. Our proof works directly in any finite pseudometric space over any linearly ordered commutative ring---without passing through biased-metric reductions---via a two-parameter triangle-inequality charging argument. Together with the cyclic polar-metric lower bound $W_k(n) \ge \frac{2n}{k} - 1$ for all $1 \le k < n$ and the two-voter tie lower bound $n_k \ge 2k - 1$, this yields $2k - 1 \le n_k \le k(k+3) - 1$ for every $k \ge 1$.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}
+
+In the metric distortion framework of Anshelevich et al.~\cite{anshelevich2018approximating}, $m \ge 1$ voters and $n \ge 2$ candidates lie in an unknown pseudometric space $(V \cup C, d)$. Each voter $v \in V$ submits a \emph{top-$k$ ballot} $\sigma(v) = (c_{v,1}, \dots, c_{v,k})$ listing $k$ distinct candidates ($1 \le k \le n$) in non-decreasing order of distance from $v$: we say $v$ \emph{prefers} $a$ to $b$ (written $a \succ_v b$) if either $a \in \sigma(v)$ and $b \notin \sigma(v)$, or both appear in $\sigma(v)$ with $a$ strictly before $b$. A pseudometric $d$ is \emph{consistent} with the profile $\sigma$ if $d(v,a) \le d(v,b)$ whenever $a \succ_v b$. The social cost of a candidate $c \in C$ is $C_d(c) = \sum_{v \in V} d(v,c)$, and the \emph{metric distortion} of a deterministic voting rule $f$ on $\sigma$ is
+\[
+  \operatorname{dist}(f, \sigma) \;=\; \sup_{d \text{ consistent with } \sigma} \frac{C_d(f(\sigma))}{\min_{c^* \in C} C_d(c^*)}.
+\]
+Let $W_k(n) = \inf_f \sup_{\sigma} \operatorname{dist}(f, \sigma)$ denote the optimal worst-case deterministic metric distortion for top-$k$ voting with $n$ candidates.
+
+For $k = 1$ (plurality voting), $W_1(n) = 2n - 1$ for all $n \ge 2$~\cite{anshelevich2018approximating,caragiannis2011voting}. For general $k$, a simple cyclic profile with an $(n-1)$-core polar metric shows $W_k(n) \ge \frac{2n}{k} - 1$ for all $1 \le k < n$. Recently, Sun and Zhu~\cite{sun2026top2} computed $W_2(n)$ exactly for every $n \ge 2$, proving that $W_2(n) = n - 1 = \frac{2n}{2} - 1$ for all $n \ge 6$ (while $W_2(3) = W_2(4) = 3$ and $W_2(5) = \frac{13}{3} > 4$). In Section~6 of~\cite{sun2026top2}, they posed the following open problem:
+\begin{quote}
+\emph{When $k = 2$, once $n > 5$, $W_2(n)$ matches the approval lower bound $\frac{2n}{k} - 1$. Does a threshold $n_k$ exist for all $k$ such that for all $n > n_k$, $W_k(n) = \frac{2n}{k} - 1$?}
+\end{quote}
+
+We answer this question affirmatively for all $k \ge 1$.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+For every integer $k \ge 1$ and every $n \ge k(k+3)$,
+\[
+  W_k(n) \;=\; \frac{2n}{k} - 1.
+\]
+Specifically, for every top-$k$ profile $\sigma$ on $m \ge 1$ voters and $n \ge k(k+3)$ candidates, the deterministic $O(mk)$-time \emph{Plurality-or-Approval($k/n$)} mechanism elects a candidate $w \in C$ such that for every consistent pseudometric $d$ (over any linearly ordered commutative ring $R$) and every candidate $c^* \in C$,
+\[
+  k \cdot C_d(w) \;\le\; (2n - k) \cdot C_d(c^*).
+\]
+Moreover, $W_k(n) \ge \frac{2n}{k} - 1$ for all $1 \le k < n$, and $W_k(n) \ge 3 > \frac{2n}{k} - 1$ for all $\max(2,k) \le n < 2k$. Consequently, the least integer threshold $n_k\ge k$ exists for every $k \ge 1$ and satisfies
+\[
+  2k - 1 \;\le\; n_k \;\le\; k(k+3) - 1.
+\]
+\end{theorem}
+
+\begin{remark}
+For $k = 1$, Theorem~\ref{thm:main} recovers $W_1(n) = 2n - 1$ for all $n \ge 4$. For $k = 2$, it gives $W_2(n) = n - 1$ for all $n \ge 10$ via a two-line rule that requires no matching or LP computations, compared to the exact threshold $n_2 = 5$ of~\cite{sun2026top2}. For all $k \ge 3$, it establishes the existence of $n_k$ and gives the first finite upper bound $n_k \le k(k+3) - 1$.
+\end{remark}
+
+\section{The Plurality-or-Approval($k/n$) Mechanism and Upper Bound}
+
+Given a top-$k$ profile $\sigma$ on $m \ge 1$ voters and $n$ candidates, let
+\[
+  N_a \;=\; \bigl|\{v \in V : c_{v,1} = a\}\bigr|, \qquad
+  T_a \;=\; \bigl|\{v \in V : a \in \sigma(v)\}\bigr|
+\]
+denote the plurality (first-place) count and top-$k$ approval count of candidate $a \in C$.
+
+\begin{definition}[Plurality-or-Approval($k/n$)]
+Given $\sigma$:
+\begin{enumerate}
+  \item If there exists a candidate $w \in C$ with $n N_w \ge k m$, elect $w$ (breaking ties arbitrarily).
+  \item Otherwise, elect any candidate $w \in C$ with $n T_w \ge k m$ (for instance, $w \in \arg\max_a T_a$).
+\end{enumerate}
+\end{definition}
+
+Because each voter approves exactly $k$ distinct candidates, $\sum_{a \in C} T_a = k m$, so by the pigeonhole principle there always exists at least one candidate $w$ with $n T_w \ge k m$. Computing all $N_a$ and $T_a$ takes $O(mk)$ time.
+
+We work directly in an arbitrary consistent pseudometric $d$ taking values in any linearly ordered commutative ring $R$ (in particular $\mathbb{R}$, $\mathbb{Q}$, or $\mathbb{Z}$), with no division and no reduction to biased metrics. The engine of the proof is the following elementary triangle-inequality estimate.
+
+\begin{lemma}\label{lem:diff}
+For any consistent pseudometric $d$, any voter $v \in V$, and any candidates $a, b, c^* \in C$, if $a \succ_v b$ then
+\[
+  d(a, c^*) - d(b, c^*) \;\le\; 2\, d(v, c^*).
+\]
+\end{lemma}
+\begin{proof}
+By triangle inequality and consistency ($d(v,a) \le d(v,b)$),
+\[
+  d(a, c^*) \;\le\; d(v, a) + d(v, c^*) \;\le\; d(v, b) + d(v, c^*) \;\le\; \bigl(d(v, c^*) + d(b, c^*)\bigr) + d(v, c^*). \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Case 1: High Plurality]\label{prop:plur}
+Suppose $1 \le k \le n$, $m \ge 1$, and $n N_w \ge k m$. Then for every consistent pseudometric $d$ and every $c^* \in C$, $k \cdot C_d(w) \le (2n - k) \cdot C_d(c^*)$.
+\end{proposition}
+\begin{proof}
+Let $X = d(w, c^*) \ge 0$, $S_w = C_d(w)$, and $S_* = C_d(c^*) \ge 0$. Note $N_w \ge 1$ since $n N_w \ge km > 0$. For each voter $v$ with $c_{v,1} = w$, either $c^* = w$ (so $X = 0 \le 2 d(v, c^*)$) or $w \succ_v c^*$, in which case Lemma~\ref{lem:diff} with $b = c^*$ gives $X \le 2 d(v, c^*)$. Summing over these $N_w$ voters yields
+\begin{equation}\label{eq:plur1}
+  N_w X \;\le\; 2 S_*.
+\end{equation}
+On the other hand, voters with $c_{v,1} = w$ satisfy $d(v,w) \le d(v,c^*)$, while the remaining $m - N_w$ voters satisfy $d(v,w) \le d(v,c^*) + X$. Summing over all $v \in V$ gives
+\begin{equation}\label{eq:plur2}
+  S_w \;\le\; S_* + (m - N_w) X.
+\end{equation}
+From $n N_w \ge km$ we have $k(m - N_w) \le (n - k) N_w$. Multiplying~\eqref{eq:plur2} by $k N_w > 0$ and applying~\eqref{eq:plur1},
+\[
+  N_w (k S_w) \;\le\; N_w k S_* + k(m - N_w) (N_w X) \;\le\; N_w k S_* + (n - k) N_w (2 S_*) \;=\; N_w (2n - k) S_*.
+\]
+Canceling $N_w > 0$ completes the proof.
+\end{proof}
+
+\begin{proposition}[Case 2: High Approval under Low Plurality]\label{prop:appr}
+Suppose $k \ge 1$, $m \ge 1$, $n \ge k(k+3)$, $n N_a \le k m$ for every $a \in C$, and $n T_w \ge k m$. Then for every consistent pseudometric $d$ and every $c^* \in C$, $k \cdot C_d(w) \le (2n - k) \cdot C_d(c^*)$.
+\end{proposition}
+\begin{proof}
+Order the $n$ candidates as $c_0, c_1, \dots, c_{n-1}$ by non-decreasing distance from $c^*$:
+\[
+  0 = d(c_0, c^*) \le d(c_1, c^*) \le \dots \le d(c_{n-1}, c^*).
+\]
+Set $L_k = \{c_0, \dots, c_{k-1}\}$, $L_{k+1} = \{c_0, \dots, c_k\}$, $X = d(w, c^*)$, and
+\[
+  r \;=\; \min\bigl(d(c_k, c^*),\, X\bigr) \;\in\; [0, X].
+\]
+Let $T = \{v \in V : w \in \sigma(v)\}$ (so $|T| = T_w \ge 1$) and $F = \{v \in V : c_{v,1} \notin L_k\}$. Since $|L_k| = k$ and $n N_a \le km$ for every $a \in L_k$, the number of voters whose top choice lies in $L_k$ satisfies $n(m - |F|) \le \sum_{a \in L_k} n N_a \le k^2 m$, hence
+\begin{equation}\label{eq:Fbound}
+  n |F| \;\ge\; (n - k^2) m \;\ge\; 3k m.
+\end{equation}
+
+We establish three per-voter inequalities:
+\begin{enumerate}
+  \item \emph{Voters in $T$.} For any $v \in T$, since $|\sigma(v)| = k < k+1 = |L_{k+1}|$, there exists $u \in L_{k+1} \setminus \sigma(v)$. Thus $w \succ_v u$ and $d(u, c^*) \le d(c_k, c^*)$. Consistency and triangle inequality give $d(v,w) \le d(v,u) \le d(v,c^*) + d(u,c^*) \le d(v,c^*) + d(c_k, c^*)$, while trivially $d(v,w) \le d(v,c^*) + X$; hence
+  \[
+    d(v,w) \;\le\; d(v, c^*) + r.
+  \]
+  Furthermore, Lemma~\ref{lem:diff} gives $X - d(u, c^*) \le 2 d(v, c^*)$, and $X - r = \max(0, X - d(c_k, c^*)) \le \max(0, X - d(u, c^*)) \le 2 d(v, c^*)$.
+  \item \emph{Voters in $F$.} For any $v \in F$, $a_1 = c_{v,1}$ lies at index $\ge k$, so $r \le d(c_k, c^*) \le d(a_1, c^*)$. If $a_1 = c^*$ then $r = 0 \le 2 d(v,c^*)$; otherwise $a_1 \succ_v c^*$ and Lemma~\ref{lem:diff} yields $r \le d(a_1, c^*) \le 2 d(v, c^*)$.
+  \item \emph{Voters outside $T$.} For any $v \notin T$, $d(v,w) \le d(v,c^*) + X = d(v,c^*) + (X - r) + r$.
+\end{enumerate}
+
+Let $S_w = C_d(w)$, $S_* = C_d(c^*)$, and $Y = 2 S_* \ge 0$. Summing the distance bounds over $T$ and $V \setminus T$ gives
+\begin{equation}\label{eq:aggA}
+  S_w - S_* \;\le\; (m - T_w)(X - r) + m r.
+\end{equation}
+Summing the $2 d(v, c^*)$ lower bounds over $T$ and over $F$ separately gives
+\begin{equation}\label{eq:aggY}
+  T_w (X - r) \;\le\; Y \qquad \text{and} \qquad |F| r \;\le\; Y.
+\end{equation}
+To prove $k S_w \le (2n - k) S_*$, it suffices to show $k(S_w - S_*) \le (n - k) Y$. We split into two cases.
+
+\medskip
+\noindent\textbf{Subcase 2a: $2 T_w \le |F|$.}
+Because $T$ and $F \setminus T$ are disjoint subsets of $V$ with $|F \setminus T| \ge |F| - T_w \ge \frac{1}{2} |F|$, summing $X - r \le 2 d(v,c^*)$ over $T$ and $r \le 2 d(v,c^*)$ over $F \setminus T$ gives the disjoint bound
+\[
+  T_w (X - r) + (|F| - T_w) r \;\le\; Y.
+\]
+From $n T_w \ge km$ we have $k(m - T_w) \le (n - k) T_w$. For the $r$-coefficient, write $n = k^2 + 3k + d$ with $d \ge 0$; then
+\[
+  (n - k)(n - k^2) - 2nk \;=\; (k^2 + 2k + d)(3k + d) - 2k(k^2 + 3k + d) \;=\; k^3 + k^2 d + 3kd + d^2 \;\ge\; 0.
+\]
+Using~\eqref{eq:Fbound} and $2(|F| - T_w) \ge |F|$,
+\[
+  2n \cdot km \;\le\; (n - k)(n - k^2)m \;\le\; (n - k) n |F| \;\le\; 2n \cdot (n - k)(|F| - T_w),
+\]
+so $km \le (n - k)(|F| - T_w)$. Since $X - r \ge 0$ and $r \ge 0$, combining with~\eqref{eq:aggA} yields
+\[
+  k(S_w - S_*) \;\le\; k(m - T_w)(X - r) + km r \;\le\; (n - k)\bigl(T_w (X - r) + (|F| - T_w) r\bigr) \;\le\; (n - k) Y.
+\]
+
+\medskip
+\noindent\textbf{Subcase 2b: $|F| \le 2 T_w$.}
+Here we combine the two inequalities in~\eqref{eq:aggY} with non-negative weights $k(m - T_w)$ and $n T_w - k m \ge 0$. Notice first that their sum is $k(m - T_w) + (n T_w - km) = (n - k) T_w$, and by~\eqref{eq:Fbound} and $|F| + T_w \le 3 T_w$,
+\[
+  k m (|F| + T_w) \;\le\; (3km) T_w \;\le\; n |F| T_w \quad\Longrightarrow\quad km T_w \;\le\; (n T_w - km)|F|.
+\]
+Multiplying~\eqref{eq:aggA} by $k T_w > 0$ and applying~\eqref{eq:aggY},
+\begin{align*}
+  T_w \cdot k(S_w - S_*)
+  &\;\le\; k(m - T_w)\bigl(T_w (X - r)\bigr) + (km T_w) r \\
+  &\;\le\; k(m - T_w) Y + (n T_w - km)(|F| r) \\
+  &\;\le\; \bigl(k(m - T_w) + (n T_w - km)\bigr) Y \;=\; T_w \cdot (n - k) Y.
+\end{align*}
+Canceling $T_w > 0$ gives $k(S_w - S_*) \le (n - k) Y$ in this case as well.
+\end{proof}
+
+\section{Matching Lower Bound and Threshold Lower Bound}
+
+For completeness and formal verification, we record both the matching distortion lower bound and the linear threshold lower bound.
+
+\begin{proposition}[Matching Cyclic Lower Bound]\label{prop:lower}
+For all $1 \le k < n$, let $\sigma_{\mathrm{cyc}}$ be the $n$-voter cyclic top-$k$ profile where voter $v \in \mathbb{Z}/n\mathbb{Z}$ ranks $(v, v+1, \dots, v+k-1) \pmod{n}$. For every candidate $w \in \mathbb{Z}/n\mathbb{Z}$, there exists a consistent integer pseudometric $d$ and a candidate $c^* \neq w$ such that $C_d(c^*) = k > 0$ and $k \cdot C_d(w) = (2n - k) \cdot C_d(c^*)$.
+\end{proposition}
+\begin{proof}
+Define $d(a,b) = 0$ if $a = b$, $d(a,b) = 2$ if $w \in \{a,b\}$ and $a \neq b$, and $d(a,b) = 0$ otherwise; for each voter $v$, set $d(v,c) = 1$ for all $c$ if $w \in \sigma_{\mathrm{cyc}}(v)$, and otherwise set $d(v,w) = 2$ and $d(v,c) = 0$ for $c \neq w$. Equivalently, place $w$ at 2, every other candidate at 0 and each voter at 1 or 0 according to whether the ballot includes $w$. All triangle inequalities and consistency constraints hold by direct inspection. Exactly $k$ voters include $w$ in their top-$k$ ballot, so for $c^* = (w+1) \bmod n \neq w$ we have $C_d(c^*) = k$ and $C_d(w) = k \cdot 1 + (n - k) \cdot 2 = 2n - k$.
+\end{proof}
+
+Finally, for every $\max(2,k) \le n < 2k$, we have $2n - k < 3k$, i.e., $\frac{2n}{k} - 1 < 3$, and a two-voter profile forces distortion at least three. Give the voters opposite favorites $a,b$ and put the other candidates last in the same order. If the winner is $a$ or $b$, place it at 2, the other favorite at 0, the winning voter at 1 and the other voter at 0. Place all remaining candidates at 2. If a remaining candidate wins, place both favorites at 0, both voters at 1 and the remaining candidates at 4. Ties permit the stated profile in each case. Thus $W_k(n) \ge 3 > \frac{2n}{k} - 1$ for $n < 2k$, which forces $n_k \ge 2k - 1$. Combining Propositions~\ref{prop:plur}, \ref{prop:appr}, and~\ref{prop:lower} proves Theorem~\ref{thm:main}.
+
+
+\section{Scope of verification}
+Lean checks the cyclic lower example and the sufficient bound studied here. The author's subsequent first-depth rule gives a stronger linear sufficient threshold. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+
+\bibitem{anshelevich2018approximating}
+E.~Anshelevich, O.~Bhardwaj, E.~Elkind, J.~Postl, and P.~Skowron,
+\emph{Approximating optimal social choice under metric preferences},
+Artificial Intelligence \textbf{264} (2018), 27--51.
+
+\bibitem{caragiannis2011voting}
+I.~Caragiannis and A.~D. Procaccia,
+\emph{Voting almost maximizes social welfare despite limited communication},
+Artificial Intelligence \textbf{175} (2011), no.~9--10, 1655--1671.
+
+\bibitem{sun2026top2}
+A.~Sun and D.~Zhu,
+\emph{Deterministic metric distortion of top-2 voting},
+preprint, \texttt{arXiv:2607.03564v2} (2026).
+
+\end{thebibliography}
+
+\end{document}

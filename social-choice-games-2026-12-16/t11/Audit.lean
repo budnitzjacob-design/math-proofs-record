@@ -1,0 +1,10 @@
+import CPMajorityImpossibility
+
+#print axioms CPMajorityImpossibility.WeakOrder.triple_net_margin_le_one
+#print axioms CPMajorityImpossibility.cp_acyclic_weak_n3
+#print axioms CPMajorityImpossibility.cp_acyclic_strict_n4
+#print axioms CPMajorityImpossibility.cp_cycle_weak_n4
+#print axioms CPMajorityImpossibility.strictRank5_injective
+#print axioms CPMajorityImpossibility.cp_cycle_strict_n5
+#print axioms CPMajorityImpossibility.no_srs_cpe_ta_weak
+#print axioms CPMajorityImpossibility.no_srs_cpe_ta_strict

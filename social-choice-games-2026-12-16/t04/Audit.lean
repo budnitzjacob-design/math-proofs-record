@@ -1,0 +1,13 @@
+import StableSeating
+
+#print axioms StableSeating.pi_inv_in_BPlus_of_BMinus
+#print axioms StableSeating.pi_inv_in_BPlus_of_C0Ge3
+#print axioms StableSeating.b_in_BMinus_or_C0Ge3
+#print axioms StableSeating.upper_bound_BPlus
+#print axioms StableSeating.cycle_balance
+#print axioms StableSeating.odd_ge3_cycle_surplus
+#print axioms StableSeating.flatten_cycle_lower_bound
+#print axioms StableSeating.master_asymmetric_lower_bound
+#print axioms StableSeating.bundle_asym_count_eq_r3
+#print axioms StableSeating.glitzner_conjecture_exact_min_P3
+#print axioms StableSeating.cycle3_requires_P3

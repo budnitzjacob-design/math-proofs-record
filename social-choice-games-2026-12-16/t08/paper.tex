@@ -1,0 +1,197 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\I}{\mathcal{I}}\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Refutation of Heterogeneous Matroid EF1 and Arbitrary Envy-Gap Separation from Homogeneous Matroids}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We resolve Conjecture~4 of Anholcer, Bartkowiak, Bosek, and Grytczuk (\texttt{arXiv:2606.11494v1}, Section~5) in the negative. We show that Conjecture~4 fails unconditionally for every number of agents $n \ge 2$ and every envy tolerance $r \ge 1$---not only for $\mathrm{EF1}$, but for $\mathrm{EF}r$ for both goods and chores---even when all agents share an identical binary additive valuation $v \in \{0,1\}^E$, every $M_i$ is a unit-capacity partition matroid with $\chi(M_i) = n$, and $n - 1$ of the $n$ matroids are identical ($M_2 = \dots = M_n$). For $n = 2$ and every $r \ge 1$, the construction even refutes \emph{epistemic} $\mathrm{EF}r$ for both goods and chores, with a $4$-good counterexample for $r = 1$. Conversely, we prove that on the exact same ground set, valuation, and single partition matroid $M = M_2$, a feasible partition simultaneously satisfying $\mathrm{EF1}$ for goods and chores always exists in this construction.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}
+
+Constrained fair division of indivisible items asks when a ground set $E$ of goods (or chores) can be partitioned into bundles $X_1, \dots, X_n$ for $n$ agents such that each bundle $X_i$ is feasible under a combinatorial constraint and the allocation satisfies a fairness notion such as envy-freeness up to one item ($\mathrm{EF1}$) or its relaxation $\mathrm{EF}r$ (up to $r$ items). In~\cite{Anholcer2026Epistemic}, Anholcer, Bartkowiak, Bosek, and Grytczuk study fair division under independence structures and prove that every hereditary class having the $\mathrm{EF1}$ property admits \emph{epistemic} $\mathrm{EF1}$ partitions for arbitrary additive valuations (Theorem~1).
+
+In Section~5 of~\cite{Anholcer2026Epistemic}, the authors consider heterogeneous matroid constraints, where each agent $i \in \{1, \dots, n\}$ has an individual matroid $M_i = (E, \I(M_i))$ on the same ground set $E$ with covering (chromatic) number $\chi(M_i) \le n$ (meaning $E$ can be partitioned into $n$ independent sets of $M_i$). They formulate the following conjecture and problem:
+\begin{itemize}
+  \item \textbf{Conjecture~4 (\cite[p.~21]{Anholcer2026Epistemic}).} Let $M_1, \dots, M_n$ be matroids on $E$ with $\chi(M_i) \le n$ for all $i = 1, \dots, n$, and let $n$ agents have additive valuations $v_1, \dots, v_n$ for goods (or chores). Then there exists an $\mathrm{EF1}$ partition $E = X_1 \sqcup \dots \sqcup X_n$ with $X_i \in \I(M_i)$ for all $i$.
+  \item \textbf{Problem~3 (\cite[p.~21]{Anholcer2026Epistemic}).} Does Conjecture~4 follow from Conjecture~2 (the homogeneous-matroid case $M_1 = \dots = M_n = M$)?
+\end{itemize}
+
+\subsection{Main Results}
+
+We refute Conjecture~4 by a cyclic construction.
+
+\begin{theorem}[Arbitrary Envy-Gap Refutation for All $n \ge 2$ and $r \ge 1$]\label{thm:main-refute}
+For every $n \ge 2$ and every $r \ge 1$, let $m = (r+1)(n-1)$ and $E = \{0, 1, \dots, nm - 1\}$. There exist unit-capacity partition matroids $M_1, \dots, M_n$ on $E$ with $M_2 = \dots = M_n$ and $\chi(M_i) \le n$ for all $i$, together with an identical binary additive valuation $v : E \to \{0,1\}$, such that no feasible partition $E = X_1 \sqcup \dots \sqcup X_n$ ($X_i \in \I(M_i)$) is $\mathrm{EF}r$ for goods or $\mathrm{EF}r$ for chores.
+\end{theorem}
+
+\begin{theorem}[Refutation of Epistemic $\mathrm{EF}r$ and Minimal $4$-Good Instance]\label{thm:epistemic}
+For $n = 2$ and every $r \ge 1$ (with $m = r+1$, $|E| = 2r+2$), the instance of Theorem~\ref{thm:main-refute} admits no \emph{epistemic} $\mathrm{EF}r$ partition for either goods or chores. In particular, for $r = 1$ ($|E| = 4$), no feasible partition is $\mathrm{EF1}$ or epistemic $\mathrm{EF1}$ for goods or chores.
+\end{theorem}
+
+\begin{theorem}[Homogeneous Partition Matroid Contrast]\label{thm:problem3}
+For every $n \ge 1$ and $m \ge 1$, on the exact same ground set $E = \{0, \dots, nm - 1\}$ and identical binary additive valuation $v$, the single homogeneous partition matroid $M_2$ (with $\chi(M_2) \le n$) admits an explicit feasible partition that is simultaneously $\mathrm{EF1}$ for goods and $\mathrm{EF1}$ for chores. This is a contrast on one family of instances. It does not decide the truth of Conjecture~2.
+\end{theorem}
+
+\section{The Cyclic-Shift Partition Matroid Construction}
+
+Fix $n \ge 2$ and $m \ge 1$, and identify $E = \{0, 1, \dots, nm - 1\}$. Define two block decompositions of $E$ into $m$ blocks of size $n$:
+\begin{align*}
+B_j^{(2)} &= \{nj, nj+1, \dots, nj + n - 1\} & (0 \le j < m), \\
+B_j^{(1)} &= \{nj+1, nj+2, \dots, nj + n - 1, n((j+1) \bmod m)\} & (0 \le j < m).
+\end{align*}
+Equivalently, $\mathrm{unshiftedBlk}(i) = \lfloor i / n \rfloor$ and $\mathrm{shiftedBlk}(i) = \lfloor ((i + nm - 1) \bmod nm) / n \rfloor$. Define $M_1$ and $M_2$ to be the unit-capacity partition matroids on $E$ induced by $\{B_j^{(1)}\}$ and $\{B_j^{(2)}\}$, respectively: a subset $S \subseteq E$ is independent iff it contains at most one element from each block. Set $M_i = M_2$ for all $i \in \{2, \dots, n\}$.
+
+\begin{lemma}[Matroid Axioms and Chromatic Number]\label{lem:matroid}
+Both $M_1$ and $M_2$ satisfy all three matroid axioms (empty independence, heredity, and the augmentation axiom) and satisfy $\chi(M_1) \le n$ and $\chi(M_2) \le n$.
+\end{lemma}
+
+\begin{proof}
+For any block map $\mathrm{blk} : E \to \{0, \dots, m-1\}$, the cardinality of an independent set $S$ equals the number of blocks hit by $S$. If $|A| < |B|$ with $A, B \in \I$, then $B$ hits strictly more blocks than $A$, so some $x \in B$ lies in a block missed by $A$; hence $A \cup \{x\} \in \I$. For $\chi(M_2) \le n$, assign $i \mapsto i \bmod n$; for $\chi(M_1) \le n$, assign $i \mapsto ((i + nm - 1) \bmod nm) \bmod n$.
+\end{proof}
+
+Now define the identical binary additive valuation $v : E \to \{0,1\}$ by
+\[
+v(i) = \begin{cases} 1 & \text{if } i \equiv 0 \pmod n, \\ 0 & \text{otherwise.} \end{cases}
+\]
+Thus $E$ contains exactly $m$ valuable items, namely $0, n, 2n, \dots, (m-1)n$.
+
+\section{Feasibility Rigidity and Proofs of Main Theorems}
+
+\begin{lemma}[Feasibility Rigidity Dichotomy]\label{lem:rigidity}
+Let $f : E \to \{0, 1, \dots, n-1\}$ be any feasible partition for $(M_1, M_2, \dots, M_2)$, where agent~$0$ has matroid $M_1$ and agents $1, \dots, n-1$ have matroid $M_2$. Then either
+\begin{enumerate}
+  \item $f(nj) = 0$ for all $0 \le j < m$, or
+  \item $f(nj) \ne 0$ for all $0 \le j < m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First, in every unshifted block $B_j^{(2)}$ of size $n$, each of the $n-1$ agents $a \in \{1, \dots, n-1\}$ can receive at most one element of $B_j^{(2)}$ because $M_a = M_2$. By the pigeonhole principle, agent~$0$ must receive at least one element of $B_j^{(2)}$ (formalized as \texttt{agent0\_hits\_every\_unshifted\_block}).
+
+Next, suppose $f(nj) \ne 0$ for some $j \in \{0, \dots, m-1\}$. Since agent~$0$ hits $B_j^{(2)}$ and $f(nj) \ne 0$, there exists $r \in \{1, \dots, n-1\}$ with $f(nj + r) = 0$. The element $e_1 = nj + r$ belongs to the shifted block $B_j^{(1)}$, which also contains $e_2 = n((j+1) \bmod m) \ne e_1$. Because agent~$0$'s bundle is independent in $M_1$, agent~$0$ cannot also receive $e_2$; hence $f(n((j+1) \bmod m)) \ne 0$. Iterating around the cycle $\mathbb{Z}/m\mathbb{Z}$ forces $f(nj') \ne 0$ for all $0 \le j' < m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-refute}]
+Set $m = (r+1)(n-1) \ge r+1$, and let $f$ be any feasible partition. By Lemma~\ref{lem:rigidity}:
+\begin{itemize}
+  \item If $f(nj) = 0$ for all $j$, then $v(X_0) = m \ge r+1$ while $v(X_1) = 0$. Since every item has value at most $1$, deleting any subset $R \subseteq X_0$ of size $|R| \le r$ leaves $v(X_0 \setminus R) \ge m - r \ge 1 > 0 = v(X_1)$, violating $\mathrm{EF}r$ for goods (agent~$1$ envies agent~$0$) and $\mathrm{EF}r$ for chores (agent~$0$ envies agent~$1$).
+  \item If $f(nj) \ne 0$ for all $j$, then $v(X_0) = 0$ while $\sum_{a=1}^{n-1} v(X_a) = m = (r+1)(n-1)$. By pigeonhole, some agent $a \in \{1, \dots, n-1\}$ satisfies $v(X_a) \ge r+1$, so deleting any $R \subseteq X_a$ of size $|R| \le r$ leaves $v(X_a \setminus R) \ge 1 > 0 = v(X_0)$, again violating $\mathrm{EF}r$ for both goods and chores.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:epistemic}]
+When $n = 2$, specifying agent~$i$'s bundle $X_i$ uniquely determines the complementary bundle $X_{1-i} = E \setminus X_i$. Hence any imaginary feasible partition $g$ with $Y_i = X_i$ satisfies $g = f$ identically, so epistemic $\mathrm{EF}r$ coincides with ordinary $\mathrm{EF}r$ and fails by Theorem~\ref{thm:main-refute}. Taking $r = 1$ gives $|E| = 4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:problem3}]
+Assign $i \in E$ to agent $f(i) = (\lfloor i/n \rfloor + (i \bmod n)) \bmod n$. Within each unshifted block $B_j^{(2)}$, the map $r \mapsto (j + r) \bmod n$ is a bijection, so every bundle is independent in $M_2$. The $m$ valuable items $nj$ go to agents $j \bmod n$, so every agent receives $\lfloor m/n \rfloor$ or $\lfloor m/n \rfloor + 1$ valuable items. Deleting a single valuable item from any strictly richer bundle equalizes values, giving simultaneous $\mathrm{EF1}$ for goods and chores.
+\end{proof}
+
+
+\clearpage\section{Scope of verification}
+Lean checks the cyclic constraints and specific envy obstructions. These examples concern heterogeneous feasibility. They leave the common-matroid conjecture open. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+
+\bibitem{Anholcer2026Epistemic}
+M.~Anholcer, M.~Bartkowiak, B.~Bosek, and J.~Grytczuk,
+\emph{Epistemic fair division of independence structures},
+arXiv:2606.11494v1, June~2026.
+\url{https://arxiv.org/abs/2606.11494}
+
+\end{thebibliography}
+
+\end{document}

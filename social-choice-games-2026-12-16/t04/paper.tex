@@ -1,0 +1,268 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Minimizing Three-Vertex Paths in Stable Seating}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+In the pairwise-stable agent seating arrangement framework of Glitzner (\emph{Designing Pairwise-Stable Agent Seating Arrangements}, \texttt{arXiv:2607.27102v1}, July 2026), agents with ordinal preferences over one another are seated on an undirected simple graph $G$, and an arrangement is stable if no two agents strictly prefer each other to their respective best neighbours in $G$. For strict preference systems $I = (A, \succ)$, Glitzner's Algorithm~1 computes in $O(n^2)$ time a $(r_1, r_2, r_3)$-bundle---a disjoint union of $r_1$ isolated vertices ($P_1$), $r_2$ edges ($P_2$), and $r_3$ three-vertex paths ($P_3$)---with $r_3 = |\mathcal{O}_I^{\ge 3}|$, the invariant number of odd cycles of length at least~$3$ in any stable partition of~$I$. Glitzner proved that every $(r_1, r_2, r_3)$-bundle satisfies $r_3 \ge |\mathcal{O}_I^{\ge 3}| - 1$ (an additive $1$-approximation) and conjectured in the conclusion that Algorithm~1 in fact minimizes $r_3$ exactly.
+
+We resolve Glitzner's conjecture in the affirmative and establish a stronger graph-theoretic invariant: for \emph{any} undirected simple graph $G$ and \emph{any} complete pairwise-stable arrangement $M$ of a strict preference system $I$ on $G$, the set $R(M) = \{w \in A : b(w) \neq \mathrm{null} \text{ and } b(b(w)) \neq w\}$ of agents whose best neighbour does not reciprocate satisfies $|R(M)| \ge |\mathcal{O}_I^{\ge 3}|$. Because every $P_1$ and $P_2$ component contributes $0$ to $R(M)$ and every $P_3$ component contributes exactly $1$, any $(r_1, r_2, r_3)$-bundle satisfies $r_3 = |R(M)| \ge |\mathcal{O}_I^{\ge 3}|$, proving exact optimality of Algorithm~1.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}
+
+Seating arrangement and hedonic network-design problems model how social, organizational, and civic institutions assign agents to physical or relational structures so that no pair of participants has a mutual incentive to deviate. In \emph{Designing Pairwise-Stable Agent Seating Arrangements} \cite{Glitzner2026}, Glitzner introduced a pairwise-stability notion for seating arrangements on general undirected simple graphs: given a preference system $I = (A, \succsim)$ on $n$ agents and a simple graph $G = (V, E)$, a complete arrangement $M : A \hookrightarrow V$ assigns each agent $a \in A$ a best neighbour $b(a) \in N_M(a)$ (or $b(a) = \mathrm{null}$ if $a$ is isolated in $G$), and $M$ is \emph{stable} if no two distinct agents $a_i, a_j \in A$ strictly prefer each other to $b(a_i)$ and $b(a_j)$, respectively.
+
+A central structural primitive in \cite{Glitzner2026} is an $(r_1, r_2, r_3)$-\emph{bundle}: a graph $G_B$ consisting of $r_1$ copies of $P_1$, $r_2$ copies of $P_2$, and $r_3$ copies of $P_3$ admitting a complete stable arrangement of $I$. Smaller components are strictly more versatile when packing bundles into target seating graphs (such as tables or cycles). Leveraging Tan's stable partition theory \cite{Tan1991a,Tan1991b}, Glitzner gave an $O(n^2)$-time procedure (Algorithm~1, \texttt{alg:klmbundle}) that decomposes any reduced stable partition $\Pi$ of a strict preference system $I$ into a bundle with
+\[
+  r_1 = |\mathcal{O}_I^{=1}|, \qquad
+  r_2 = \frac{n - |\mathcal{O}_I|}{2} - |\mathcal{O}_I^{\ge 3}|, \qquad
+  r_3 = |\mathcal{O}_I^{\ge 3}|,
+\]
+where $\mathcal{O}_I$ is the set of odd-length cycles of $\Pi$ (an invariant of $I$ by Tan's theorem \cite{Tan1991a}) and $\mathcal{O}_I^{\ge 3}$ denotes those of length at least~$3$.
+
+In Theorem~\texttt{thm:strict} of \cite{Glitzner2026}, Glitzner derived a lower bound on $r_3$ by extracting from any bundle $B'$ an internally stable matching $S$ of size $\frac{n - (r_1 + r_3)}{2}$ and comparing it against Tan's maximum internally stable matching size $\frac{n - |\mathcal{O}_I|}{2}$. This yields $r_1 + r_3 \ge |\mathcal{O}_I| = |\mathcal{O}_I^{=1}| + |\mathcal{O}_I^{\ge 3}|$. Since $r_1 \le 1$ and $|\mathcal{O}_I^{=1}| \ge 0$ under complete preferences, that argument left an additive slack of~$1$:
+\[
+  r_3 \ge |\mathcal{O}_I^{\ge 3}| - 1.
+\]
+In the conclusion of \cite{Glitzner2026}, Glitzner conjectured that this slack never occurs:
+\begin{quote}
+\emph{``Furthermore, on the technical side, we conjecture that, when preferences are strict, Algorithm~1 actually computes a bundle with the minimum number of $P_3$ components, not merely an approximation.''}
+\end{quote}
+
+\subsection{Main results}
+We prove Glitzner's conjecture in full generality by bypassing the internally stable matching relaxation and instead directly comparing the best-neighbour map $b$ of \emph{any} complete stable arrangement against the predecessor map $\Pi^{-1}$ of \emph{any} stable partition $\Pi$.
+
+\begin{theorem}[Asymmetric Best-Neighbour Lower Bound]\label{thm:master}
+Let $I = (A, \succ)$ be a complete strict preference system on $n$ agents, let $\Pi$ be any stable partition of $I$, and let $\mathcal{O}_I^{\ge 3}$ be the set of odd cycles of $\Pi$ of length at least~$3$. For \emph{any} undirected simple graph $G = (V, E)$ and \emph{any} complete pairwise-stable arrangement $M : A \hookrightarrow V$ on $G$ with best-neighbour map $b : A \to A \cup \{\mathrm{null}\}$, define the set of \emph{asymmetric best-neighbour agents}
+\[
+  R(M) \;=\; \{w \in A : b(w) \neq \mathrm{null} \text{ and } b(b(w)) \neq w\}.
+\]
+Then
+\[
+  |R(M)| \;\ge\; |\mathcal{O}_I^{\ge 3}|.
+\]
+\end{theorem}
+
+\begin{corollary}[Affirmative Resolution of Glitzner's Conjecture]\label{cor:glitzner}
+Let $I = (A, \succ)$ be a complete strict preference system. For every $(r_1, r_2, r_3)$-bundle $B'$ of $I$ with complete stable arrangement $M$, one has $|R(M)| = r_3$ and hence
+\[
+  r_3 \;\ge\; |\mathcal{O}_I^{\ge 3}|.
+\]
+Consequently, Algorithm~1 of \cite{Glitzner2026} always computes a bundle with the exact minimum number of $P_3$ components.
+\end{corollary}
+
+Notice why the additive-$1$ gap disappears completely: whereas Tan's maximum internally stable matching bound discards all stability constraints involving isolated ($P_1$) agents, full pairwise stability of $M$ forces every $P_1$ agent to be strictly less preferred than $b(v)$ by every neighbour $v$ in its cycle of $\Pi$, so $P_1$ agents can never subsidize an odd cycle of length $\ge 3$. Moreover, Theorem~\ref{thm:master} requires neither that $\Pi$ be reduced nor that $G$ be a bundle.
+
+\section{Preliminaries}
+
+Let $A$ be a finite set of $n$ agents. A \emph{complete strict preference system} $I = (A, \succ)$ equips each agent $v \in A$ with a strict linear order $\succ_v$ over $A$ in which $v$ itself is the unique minimum element (representing remaining unmatched / $\mathrm{null}$): thus $u \succ_v v$ for all $u \neq v$, and we write $b(v) = v$ whenever $v$ is isolated in $G$.
+
+\begin{definition}[Stable Partition \cite{Tan1991a}]
+A bijection $\Pi : A \to A$ is a \emph{stable partition} of $I = (A, \succ)$ if:
+\begin{enumerate}
+  \item[(T1)] For every $v \in A$, $\Pi(v) \succsim_v \Pi^{-1}(v)$.
+  \item[(T2)] There do not exist distinct $u, w \in A$ such that $w \succ_u \Pi^{-1}(u)$ and $u \succ_w \Pi^{-1}(w)$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Complete Pairwise-Stable Arrangement \cite{Glitzner2026}]
+Given an undirected simple graph $G = (V, E)$ and an injection $M : A \hookrightarrow V$, let $N_M(v) = \{u \in A : \{M(v), M(u)\} \in E\}$. The \emph{best neighbour} $b(v) \in A$ is the $\succ_v$-maximum element of $N_M(v)$ if $N_M(v) \neq \varnothing$, and $b(v) = v$ otherwise. The arrangement $M$ is \emph{stable} if there do not exist distinct $u, w \in A$ such that $w \succ_u b(u)$ and $u \succ_w b(w)$.
+\end{definition}
+
+\section{Proof of Theorem~\ref{thm:master} and Corollary~\ref{cor:glitzner}}
+
+Fix a complete strict preference system $I = (A, \succ)$, an arbitrary stable partition $\Pi$ of $I$, and a complete stable arrangement $M$ on an undirected simple graph $G$ with best-neighbour map $b : A \to A$. Define three pairwise disjoint subsets of $A$:
+\begin{align*}
+  B_+ &\;=\; \{v \in A : b(v) \succ_v \Pi^{-1}(v)\}, \\
+  B_- &\;=\; \{v \in A : \Pi^{-1}(v) \succ_v b(v)\}, \\
+  C_0^{\ge 3} &\;=\; \{v \in A : \Pi(v) \neq \Pi^{-1}(v) \text{ and } b(v) = \Pi^{-1}(v)\}.
+\end{align*}
+Observe that $\Pi(v) \neq \Pi^{-1}(v)$ holds if and only if $v$ lies in a cycle of $\Pi$ of length at least~$3$ (whether odd or even).
+
+\begin{lemma}[Predecessor Injection into $B_+$]\label{lem:predecessor}
+For every $v \in B_- \cup C_0^{\ge 3}$, we have $\Pi^{-1}(v) \in B_+$.
+\end{lemma}
+
+\begin{proof}
+Set $w = \Pi^{-1}(v)$, so $\Pi(w) = v$. We distinguish the two cases.
+
+\emph{Case 1: $v \in B_-$.} Then $\Pi^{-1}(v) = w \succ_v b(v)$. Since $v$ is $\succ_v$-minimal, we cannot have $w = v$, so $v \neq w$. By stability of $M$, $(v, w)$ is not a blocking pair; since $w \succ_v b(v)$, we must have $b(w) \succsim_w v = \Pi(w)$. By (T1) at $w$, $\Pi(w) \succsim_w \Pi^{-1}(w)$.
+\begin{itemize}
+  \item If $v \neq \Pi^{-1}(w)$, then by strictness $\Pi(w) \succ_w \Pi^{-1}(w)$, so $b(w) \succsim_w \Pi(w) \succ_w \Pi^{-1}(w)$, i.e., $w \in B_+$.
+  \item If $v = \Pi^{-1}(w)$ (so $\{v, w\}$ is a $2$-cycle of $\Pi$), we cannot have $b(w) = v$: otherwise $w$ and $v$ would be adjacent in $G$, implying $b(v) \succsim_v w = \Pi^{-1}(v)$ and contradicting $v \in B_-$. By strictness, $b(w) \succ_w v = \Pi^{-1}(w)$, so again $w \in B_+$.
+\end{itemize}
+
+\emph{Case 2: $v \in C_0^{\ge 3}$.} Then $\Pi(v) \neq \Pi^{-1}(v)$ and $b(v) = w$. Since $\Pi(v) \neq \Pi^{-1}(v)$, $v$ is not a fixed point of $\Pi$, so $w \neq v$ and hence $b(v) = w$ is a genuine neighbour of $v$ in $G$. By symmetry of adjacency, $v \in N_M(w)$, so $b(w) \succsim_w v = \Pi(w)$. Moreover, $v \neq \Pi^{-1}(w)$: otherwise applying $\Pi$ would give $\Pi(v) = w = \Pi^{-1}(v)$, contradicting $v \in C_0^{\ge 3}$. By (T1) and strictness, $\Pi(w) \succ_w \Pi^{-1}(w)$, whence $b(w) \succsim_w \Pi(w) \succ_w \Pi^{-1}(w)$ and $w \in B_+$.
+\end{proof}
+
+\begin{lemma}[Cycle-by-Cycle Surplus]\label{lem:cycle-surplus}
+For every cycle $C$ of $\Pi$:
+\begin{enumerate}
+  \item $|C \cap B_-| + |C \cap C_0^{\ge 3}| \le |C \cap B_+|$.
+  \item If $|C| \ge 3$ is odd, then $|C \cap B_-| + |C \cap C_0^{\ge 3}| + 1 \le |C \cap B_+|$.
+\end{enumerate}
+Summing over all cycles of $\Pi$ yields
+\begin{equation}\label{eq:lower}
+  |\mathcal{O}_I^{\ge 3}| + |B_-| + |C_0^{\ge 3}| \;\le\; |B_+|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $C$ is closed under the bijection $\Pi^{-1}$, Lemma~\ref{lem:predecessor} shows that $\Pi^{-1}$ injects $C \cap (B_- \cup C_0^{\ge 3})$ into $C \cap B_+$. Because $B_-$ and $C_0^{\ge 3}$ are disjoint, part~(1) follows immediately.
+
+Now suppose $|C| \ge 3$ is odd. Every $v \in C$ satisfies $\Pi(v) \neq \Pi^{-1}(v)$, so by trichotomy of $\succ_v$ the three disjoint sets $C \cap B_+$, $C \cap B_-$, and $C \cap C_0^{\ge 3}$ partition $C$:
+\[
+  |C \cap B_+| + |C \cap B_-| + |C \cap C_0^{\ge 3}| \;=\; |C|.
+\]
+If $|C \cap B_-| + |C \cap C_0^{\ge 3}| = |C \cap B_+|$, then $|C| = 2|C \cap B_+|$ would be even, a contradiction. Hence strict inequality holds, giving part~(2). Summing over the disjoint cycle decomposition of $\Pi$ gives~\eqref{eq:lower}.
+\end{proof}
+
+\begin{lemma}[Symmetric Best-Neighbour Injection]\label{lem:upper}
+For every $w \in B_+ \setminus R(M)$, we have $b(b(w)) = w$ and $b(w) \in B_- \cup C_0^{\ge 3}$. Consequently,
+\begin{equation}\label{eq:upper}
+  |B_+| \;\le\; |B_-| + |C_0^{\ge 3}| + |R(M)|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $w \in B_+ \setminus R(M)$. Because $w \in B_+$, we have $b(w) \succ_w \Pi^{-1}(w) \succsim_w w$, so $b(w) \neq w$. Since $w \notin R(M)$, this forces $b(b(w)) = w$. Put $u = b(w) \neq w$. Because $u = b(w) \succ_w \Pi^{-1}(w)$, property~(T2) of $\Pi$ implies $\Pi^{-1}(u) \succsim_u w = b(u)$.
+\begin{itemize}
+  \item If $b(u) \neq \Pi^{-1}(u)$, then by strictness $\Pi^{-1}(u) \succ_u b(u)$, so $u \in B_-$.
+  \item If $b(u) = \Pi^{-1}(u)$, then $w = \Pi^{-1}(u)$. We cannot have $\Pi(u) = \Pi^{-1}(u)$: otherwise $\Pi(u) = w$, hence $\Pi^{-1}(w) = u = b(w)$, contradicting $b(w) \succ_w \Pi^{-1}(w)$. Thus $\Pi(u) \neq \Pi^{-1}(u)$ and $b(u) = \Pi^{-1}(u)$, i.e., $u \in C_0^{\ge 3}$.
+\end{itemize}
+Finally, $b$ is an involution on $B_+ \setminus R(M)$ (since $b(b(w)) = w$), hence injective on $B_+ \setminus R(M)$ with image contained in the disjoint union $B_- \sqcup C_0^{\ge 3}$. Therefore
+\[
+  |B_+| \;\le\; |B_+ \setminus R(M)| + |R(M)| \;\le\; |B_-| + |C_0^{\ge 3}| + |R(M)|. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master} and Corollary~\ref{cor:glitzner}]
+Combining~\eqref{eq:lower} and~\eqref{eq:upper} immediately gives
+\[
+  |\mathcal{O}_I^{\ge 3}| + |B_-| + |C_0^{\ge 3}| \;\le\; |B_+| \;\le\; |B_-| + |C_0^{\ge 3}| + |R(M)|,
+\]
+and cancelling $|B_-| + |C_0^{\ge 3}|$ proves Theorem~\ref{thm:master}.
+
+For Corollary~\ref{cor:glitzner}, let $B'$ be any $(r_1, r_2, r_3)$-bundle with complete stable arrangement $M$. Every agent $a$ in a $P_1$ component has $b(a) = a$, contributing $0$ to $R(M)$. Every pair $\{a, c\}$ in a $P_2$ component has $b(a) = c$ and $b(c) = a$, contributing $0$ to $R(M)$. Every triple $(a, c, d)$ forming a $P_3$ component with centre $c$ satisfies $b(a) = c$, $b(d) = c$, and either $b(c) = a$ (in which case $R(M) \cap \{a, c, d\} = \{d\}$) or $b(c) = d$ (in which case $R(M) \cap \{a, c, d\} = \{a\}$), contributing exactly~$1$ to $R(M)$. Summing over all components gives $|R(M)| = r_3$, so $r_3 \ge |\mathcal{O}_I^{\ge 3}|$ by Theorem~\ref{thm:master}. Since Algorithm~1 of \cite{Glitzner2026} outputs a bundle with $r_3 = |\mathcal{O}_I^{\ge 3}|$, it minimizes $r_3$ exactly.
+\end{proof}
+
+\begin{remark}[Sharpness and Verification]
+The bound is tight for every $k \ge 0$ (e.g., on the canonical $3$-cycle $0: 1 \succ 2$, $1: 2 \succ 0$, $2: 0 \succ 1$, where $|\mathcal{O}_I^{\ge 3}| = 1$ and $r_3 \ge 1$ is witnessed in Lean by \texttt{cycle3\_requires\_P3}). 
+\end{remark}
+
+
+\section{Scope of verification}
+Lean bounds the number of odd cycles by the number of three-vertex paths in a stable bundle. Glitzner's construction supplies attainment. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+
+\bibitem{Glitzner2026}
+F.~Glitzner,
+\emph{Designing Pairwise-Stable Agent Seating Arrangements},
+arXiv:2607.27102v1, July 2026.
+
+\bibitem{Tan1991a}
+J.~J.~M. Tan,
+\emph{A necessary and sufficient condition for the existence of a complete stable matching},
+Journal of Algorithms \textbf{12} (1991), no.~1, 154--178.
+
+\bibitem{Tan1991b}
+J.~J.~M. Tan,
+\emph{Stable matchings and stable partitions},
+International Journal of Computer Mathematics \textbf{39} (1991), no.~1--2, 11--20.
+
+\end{thebibliography}
+
+\end{document}

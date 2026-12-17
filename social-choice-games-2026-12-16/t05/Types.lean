@@ -1,0 +1,17 @@
+import BCClusterPatterns
+
+#check BCClusterPatterns.qReduce_eq
+#check BCClusterPatterns.qDistLeOne_iff_lt_of_noTie
+#check BCClusterPatterns.expandGroups_length
+#check BCClusterPatterns.expandGroups_neighborSum_eq
+#check BCClusterPatterns.witnessA_total_agents
+#check BCClusterPatterns.witnessA_strictly_connected
+#check BCClusterPatterns.witnessA_no_boundary_ties_all_steps
+#check BCClusterPatterns.witnessA_frozen_at_4
+#check BCClusterPatterns.witnessA_clusters_refute_1111
+#check BCClusterPatterns.witnessB_total_agents
+#check BCClusterPatterns.witnessB_strictly_connected
+#check BCClusterPatterns.witnessB_no_boundary_ties_all_steps
+#check BCClusterPatterns.witnessB_frozen_at_4
+#check BCClusterPatterns.witnessB_clusters_refute_2211122
+#check BCClusterPatterns.kurz_conjecture1_both_parts_refuted

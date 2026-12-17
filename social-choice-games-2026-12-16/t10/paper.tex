@@ -1,0 +1,267 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\newcommand{\QW}{\mathcal{Q}_W}
+\newcommand{\Stab}{\mathcal{S}}
+\newcommand{\TF}{\mathcal{T}_F}\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries The Lattice of Worker-Quasi-Stable Outcomes in Many-to-Many Matching with Contracts under Strong Substitutability}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We resolve in the affirmative the open question posed in Section~4 of Bonifacio, Juarez, and Manasero (2026, \texttt{arXiv:2612.05955v1}) concerning whether the set $\QW$ of worker-quasi-stable outcomes forms a lattice under the firms' unanimous order $\ge_F$ in many-to-many matching markets with contracts (allowing arbitrarily many parallel contracts between the same firm and worker). Assuming workers have substitutable preferences and firms have strongly substitutable preferences over contract bundles, we prove that: (i)~strong substitutability for firms implies ordinary substitutability and Plott path independence; (ii)~the firm-wise pointwise maximum $Y \vee_F Y'$ of any two worker-quasi-stable outcomes belongs to $\QW$ and is their exact least upper bound under $\ge_F$; (iii)~because $\emptyset \in \QW$ is the unique least element and the contract set $X$ is finite, the join of all common lower bounds in $\QW$ gives the exact greatest lower bound $Y \wedge_F Y'$, making $(\QW, \ge_F)$ a nonempty finite lattice; and (iv)~the Tarski re-equilibration operator $\TF(Y) = \bigcup_{f \in F} C_f(B_f^Y)$ maps $\QW$ into itself, is extensive and isotone under $\ge_F$, has fixed points precisely equal to the set $\Stab$ of stable outcomes, and via finite iteration establishes that $(\Stab, \ge_F)$ is itself a nonempty finite lattice.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}
+
+In two-sided matching theory, the lattice structure of stable and quasi-stable allocations underpins deferred-acceptance algorithms, comparative statics, and decentralized re-equilibration dynamics. In a recent paper, Bonifacio, Juarez, and Manasero~\cite{BJM2026} study many-to-many matching markets (without contracts) in which workers have substitutable preferences and firms have \emph{strongly substitutable} preferences, and prove that the set of worker-quasi-stable matchings forms a lattice under the firms' unanimous order. In their concluding discussion (Section~4 of~\cite{BJM2026}), they explicitly ask whether this lattice structure extends to Hatfield--Milgrom many-to-many matching with contracts:
+\begin{quote}
+\emph{``A natural question is whether worker-quasi-stable outcomes also form a lattice in this setting when the firms' unanimous order is defined over bundles of contracts.''}
+\end{quote}
+
+The passage from many-to-many matchings to many-to-many matching with contracts introduces a genuine structural subtlety: a firm $f$ and a worker $w$ may be linked by multiple distinct contracts (e.g., differing in wage, schedule, or scope), so an outcome $Y \subseteq X$ is an arbitrary subset of a finite contract set $X$ rather than a simple bipartite graph. Consequently, pointwise maximums over firm bundles cannot be reasoned about by partner identity alone; every step must operate directly on contract subsets $Y \cap X_f$ and $Y \cap X_w$ and their revealed-preference choice functions $C_f, C_w$.
+
+In this note we give a complete, self-contained affirmative answer to the open question of Bonifacio, Juarez, and Manasero~\cite{BJM2026}. Our proof works for arbitrary finite contract sets $X$ with unrestricted parallel contracts between the same firm--worker pair, and requires no assumptions beyond strict total preferences over bundles, substitutability for workers, and strong substitutability for firms. Moreover, we lift the Tarski re-equilibration operator $\TF$ to the contract setting and prove directly (without appealing to external lattice-theoretic libraries) that its fixed points are precisely the stable outcomes $\Stab$, yielding a self-contained proof that $(\Stab, \ge_F)$ is also a nonempty finite lattice.
+
+\section{Model and Definitions}
+
+Let $F$ and $W$ be finite disjoint sets of firms and workers, and let $X$ be a finite set of contracts, where each contract $x \in X$ names a unique firm $x_F \in F$ and a unique worker $x_W \in W$. Multiple distinct contracts may share the same pair $(x_F, x_W)$. For each $f \in F$ and $w \in W$, define
+\[
+X_f = \{x \in X : x_F = f\}, \qquad X_w = \{x \in X : x_W = w\}.
+\]
+An \emph{outcome} is a subset $Y \subseteq X$. Each firm $f \in F$ has a strict total preference order $P_f$ over $2^{X_f}$ (with weak relation $A\, R_f\, B \iff A\, P_f\, B \text{ or } A = B$), and each worker $w \in W$ has a strict total preference order $P_w$ over $2^{X_w}$ (with weak relation $R_w$). For any $Y \subseteq X$, the induced choice functions are
+\[
+C_f(Y) = \max_{P_f}\{S \subseteq Y \cap X_f\}, \qquad C_w(Y) = \max_{P_w}\{S \subseteq Y \cap X_w\}.
+\]
+
+\begin{definition}[Substitutability and Strong Substitutability]
+\leavevmode
+\begin{enumerate}
+\item Worker $w$'s preferences are \emph{substitutable} if for all $Y \subseteq Z \subseteq X$ and all $x \in Y$, $x \in C_w(Z)$ implies $x \in C_w(Y)$.
+\item Firm $f$'s preferences are \emph{strongly substitutable} if for all $S, S' \subseteq X_f$ satisfying $C_f(S) = S$, $C_f(S') = S'$, and $S'\, R_f\, S$, and for every $x \in X_f$, $x \in C_f(S' \cup \{x\})$ implies $x \in C_f(S \cup \{x\})$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Individual Rationality, Worker-Quasi-Stability, and Stability]
+Let $Y \subseteq X$ be an outcome.
+\begin{enumerate}
+\item $Y$ is \emph{firm-individually rational} (Firm-IR) if $C_f(Y \cap X_f) = Y \cap X_f$ for all $f \in F$, \emph{worker-individually rational} (Worker-IR) if $C_w(Y \cap X_w) = Y \cap X_w$ for all $w \in W$, and \emph{individually rational} (IR) if both hold.
+\item For each $w \in W$, the set of contracts that firms are willing to sign with $w$ given $Y$ is
+\[
+F_w^Y = \bigl\{x \in X_w : x \in C_{x_F}\bigl((Y \cap X_{x_F}) \cup \{x\}\bigr)\bigr\}.
+\]
+\item $Y$ is \emph{worker-quasi-stable} ($Y \in \QW$) if $Y$ is IR and for every $w \in W$ and every $T \subseteq F_w^Y$,
+\[
+Y \cap X_w \subseteq C_w\bigl((Y \cap X_w) \cup T\bigr).
+\]
+\item $Y$ is \emph{stable} ($Y \in \Stab$) if $Y \in \QW$ and $C_w(F_w^Y) = Y \cap X_w$ for every $w \in W$.
+\item The \emph{firms' unanimous order} on $2^X$ is defined by
+\[
+Y \ge_F Y' \iff \forall f \in F,\; (Y \cap X_f)\, R_f\, (Y' \cap X_f).
+\]
+\end{enumerate}
+\end{definition}
+
+Note that $\ge_F$ is a partial order on $2^X$: reflexivity and transitivity follow from $R_f$, and antisymmetry follows because $(Y \cap X_f) = (Y' \cap X_f)$ for every $f \in F$ implies $Y = Y'$.
+
+\section{Lattice Structure of Worker-Quasi-Stable Outcomes}
+
+We first record two structural consequences of revealed-preference maximality and strong substitutability for firms.
+
+\begin{lemma}[Substitutability and Path Independence for Firms]
+\label{lem:firm-pi}
+Suppose firm $f$ has strongly substitutable preferences. Then:
+\begin{enumerate}
+\item $C_f$ is substitutable: if $Y \subseteq Z \subseteq X$ and $x \in C_f(Z) \cap Y$, then $x \in C_f(Y)$.
+\item $C_f$ satisfies Plott's path independence: $C_f(C_f(A) \cup B) = C_f(A \cup B)$ for all $A, B \subseteq X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)~Since $C_f(Y) \subseteq Y \cap X_f \subseteq Z \cap X_f$, maximality of $C_f(Z)$ gives $C_f(Z)\, R_f\, C_f(Y)$, and idempotence gives $C_f(C_f(Z)) = C_f(Z)$ and $C_f(C_f(Y)) = C_f(Y)$. Because $x \in C_f(Z)$, we have $C_f(C_f(Z) \cup \{x\}) = C_f(Z) \ni x$. By strong substitutability, $x \in C_f(C_f(Y) \cup \{x\})$. Since $C_f(Y) \subseteq C_f(Y) \cup \{x\} \subseteq Y$, revealed-preference WARP gives $C_f(C_f(Y) \cup \{x\}) = C_f(Y)$, so $x \in C_f(Y)$.
+
+(2)~Clearly $C_f(A) \cup B \subseteq A \cup B$. For any $x \in C_f(A \cup B)$, either $x \in B$ or $x \in A$; in the latter case part~(1) applied to $A \subseteq A \cup B$ yields $x \in C_f(A)$. Thus $C_f(A \cup B) \subseteq C_f(A) \cup B \subseteq A \cup B$, so WARP gives $C_f(C_f(A) \cup B) = C_f(A \cup B)$.
+\end{proof}
+
+\begin{lemma}[Antitonicity of Willing-Firm Sets]
+\label{lem:fw-anti}
+If $Y, Y' \subseteq X$ are Firm-IR and $Y \ge_F Y'$, then $F_w^Y \subseteq F_w^{Y'}$ for every $w \in W$. Moreover, for any Firm-IR outcome $Y$, $Y \cap X_w \subseteq F_w^Y$.
+\end{lemma}
+
+\begin{proof}
+If $x \in F_w^Y$ with $f = x_F$, then $x \in C_f((Y \cap X_f) \cup \{x\})$. Since $Y, Y'$ are Firm-IR and $(Y \cap X_f)\, R_f\, (Y' \cap X_f)$, strong substitutability directly implies $x \in C_f((Y' \cap X_f) \cup \{x\})$, so $x \in F_w^{Y'}$. For the second claim, if $x \in Y \cap X_w$ and $f = x_F$, then $(Y \cap X_f) \cup \{x\} = Y \cap X_f = C_f(Y \cap X_f) \ni x$.
+\end{proof}
+
+Now define the firm-wise pointwise maximum $Y \vee_F Y'$ of two outcomes $Y, Y' \subseteq X$ by setting, for each $f \in F$,
+\[
+(Y \vee_F Y') \cap X_f =
+\begin{cases}
+Y \cap X_f & \text{if } (Y \cap X_f)\, R_f\, (Y' \cap X_f),\\
+Y' \cap X_f & \text{otherwise.}
+\end{cases}
+\]
+
+\begin{theorem}[Closure of $\QW$ under Firm-Wise Maximum]
+\label{thm:join-wqs}
+If $Y, Y' \in \QW$, then $S = Y \vee_F Y'$ belongs to $\QW$, and $S$ is the exact least upper bound of $Y$ and $Y'$ in $(\QW, \ge_F)$.
+\end{theorem}
+
+\begin{proof}
+For every $f \in F$, $S \cap X_f$ equals either $Y \cap X_f$ or $Y' \cap X_f$, so $S$ is Firm-IR, $S \ge_F Y$, $S \ge_F Y'$, and any $Z \in \QW$ with $Z \ge_F Y$ and $Z \ge_F Y'$ satisfies $Z \ge_F S$. By Lemma~\ref{lem:fw-anti}, $F_w^S \subseteq F_w^Y \cap F_w^{Y'}$ and $S \cap X_w \subseteq F_w^S$ for every $w \in W$.
+
+Fix $w \in W$ and $T \subseteq F_w^S$, and let $T' = (S \cap X_w) \cup T$. Then $T' \subseteq F_w^S \subseteq F_w^Y \cap F_w^{Y'}$. Let $x \in S \cap X_w$. By definition of $S = Y \vee_F Y'$, either $x \in Y \cap X_w$ or $x \in Y' \cap X_w$. In the first case, since $Y \in \QW$ and $T' \subseteq F_w^Y$, we have
+\[
+x \in Y \cap X_w \subseteq C_w\bigl((Y \cap X_w) \cup T'\bigr).
+\]
+Since $x \in T' \subseteq (Y \cap X_w) \cup T'$, worker substitutability yields $x \in C_w(T') = C_w((S \cap X_w) \cup T)$. The second case ($x \in Y' \cap X_w$) is identical using $Y' \in \QW$. Thus $S \cap X_w \subseteq C_w((S \cap X_w) \cup T)$ for all $T \subseteq F_w^S$. Taking $T = \emptyset$ gives $S \cap X_w \subseteq C_w(S \cap X_w) \subseteq S \cap X_w$, establishing Worker-IR and hence $S \in \QW$.
+\end{proof}
+
+\begin{theorem}[Lattice Theorem for Worker-Quasi-Stable Outcomes with Contracts]
+\label{thm:wqs-lattice}
+In any finite many-to-many matching market with contracts where workers have substitutable preferences and firms have strongly substitutable preferences, $(\QW, \ge_F)$ is a nonempty finite lattice:
+\begin{enumerate}
+\item $\emptyset \in \QW$ is the unique least element of $(\QW, \ge_F)$;
+\item every pair $Y, Y' \in \QW$ has least upper bound $Y \vee_F Y' \in \QW$;
+\item every pair $Y, Y' \in \QW$ has greatest lower bound
+\[
+Y \wedge_F Y' = \bigvee\nolimits_F \{Z \in \QW : Y \ge_F Z \text{ and } Y' \ge_F Z\} \in \QW.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $\emptyset$, $C_f(\emptyset) = \emptyset$ and $C_w(\emptyset) = \emptyset$, and the worker-quasi-stability condition is vacuous, so $\emptyset \in \QW$. For any Firm-IR outcome $Y$ and any $f \in F$, $\emptyset \subseteq Y \cap X_f = C_f(Y \cap X_f)$, so $(Y \cap X_f)\, R_f\, \emptyset$, i.e., $Y \ge_F \emptyset$. Part~(2) is Theorem~\ref{thm:join-wqs}. For part~(3), the set $\mathcal{L}(Y, Y') = \{Z \in \QW : Y \ge_F Z \text{ and } Y' \ge_F Z\}$ is finite and nonempty (it contains $\emptyset$). Folding the associative join $\vee_F$ over $\mathcal{L}(Y, Y')$ yields an element $G \in \QW$ (by induction using Theorem~\ref{thm:join-wqs}) that satisfies $G \ge_F Z$ for all $Z \in \mathcal{L}(Y, Y')$ and $Y \ge_F G$, $Y' \ge_F G$ (because $Y$ and $Y'$ are upper bounds of $\mathcal{L}(Y, Y')$). Thus $G = Y \wedge_F Y'$ is the exact greatest lower bound in $(\QW, \ge_F)$.
+\end{proof}
+
+\section{Tarski Re-Equilibration Operator and the Lattice of Stable Outcomes}
+
+For any outcome $Y \subseteq X$ and any firm $f \in F$, define the offer pool
+\[
+B_f^Y = (Y \cap X_f) \cup \bigl\{x \in X_f : x \in C_{x_W}(F_{x_W}^Y)\bigr\},
+\]
+and define the Tarski operator $\TF : 2^X \to 2^X$ by
+\[
+\TF(Y) = \bigcup_{f \in F} C_f(B_f^Y).
+\]
+
+\begin{theorem}[Properties of $\TF$ and Lattice of Stable Outcomes]
+\label{thm:tarski}
+The operator $\TF$ satisfies:
+\begin{enumerate}
+\item \emph{Closure and Extensiveness:} For every $Y \in \QW$, $\TF(Y) \in \QW$ and $\TF(Y) \ge_F Y$.
+\item \emph{Isotonicity:} If $Y, Y' \in \QW$ satisfy $Y' \ge_F Y$, then $\TF(Y') \ge_F \TF(Y)$.
+\item \emph{Fixed-Point Characterization:} For $Y \in \QW$, $\TF(Y) = Y$ if and only if $Y \in \Stab$.
+\item \emph{Stable Lattice:} $(\Stab, \ge_F)$ is a nonempty finite lattice.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Since $Y \cap X_f \subseteq B_f^Y$, maximality of $C_f(B_f^Y)$ gives $\TF(Y) \cap X_f = C_f(B_f^Y)\, R_f\, (Y \cap X_f)$, so $\TF(Y)$ is Firm-IR and $\TF(Y) \ge_F Y$. Moreover, for $Y \in \QW$, every $x \in Y \cap X_w$ satisfies $x \in C_w((Y \cap X_w) \cup F_w^Y) = C_w(F_w^Y)$ (using Lemma~\ref{lem:fw-anti}), so every $x \in B_f^Y$ satisfies $x \in C_{x_W}(F_{x_W}^Y)$. Setting $Z = \TF(Y)$, Lemma~\ref{lem:fw-anti} gives $F_w^Z \subseteq F_w^Y$. For any $T \subseteq F_w^Z$, $(Z \cap X_w) \cup T \subseteq F_w^Y$; since every $x \in Z \cap X_w$ lies in $C_w(F_w^Y)$, worker substitutability gives $x \in C_w((Z \cap X_w) \cup T)$. Taking $T = \emptyset$ yields Worker-IR, so $Z \in \QW$.
+
+(2)~Suppose for contradiction that for some $f \in F$, $S' = C_f(B_f^Y)\, P_f\, C_f(B_f^{Y'}) = S$. Then $S' \not\subseteq B_f^{Y'}$, so there exists $x \in S' \setminus B_f^{Y'}$. Since $x \in S' = C_f(S' \cup \{x\})$ and $S'\, P_f\, S$, strong substitutability gives $x \in C_f(S \cup \{x\})$. By Plott path independence (Lemma~\ref{lem:firm-pi}(2)), $C_f(S \cup \{x\}) = C_f(B_f^{Y'} \cup \{x\})$. Since $(Y' \cap X_f) \cup \{x\} \subseteq B_f^{Y'} \cup \{x\}$, firm substitutability (Lemma~\ref{lem:firm-pi}(1)) gives $x \in C_f((Y' \cap X_f) \cup \{x\})$, i.e., $x \in F_{x_W}^{Y'}$. On the other hand, $x \in S' \subseteq B_f^Y$ implies $x \in C_{x_W}(F_{x_W}^Y)$. Because $Y' \ge_F Y$, Lemma~\ref{lem:fw-anti} gives $F_{x_W}^{Y'} \subseteq F_{x_W}^Y$, so worker substitutability yields $x \in C_{x_W}(F_{x_W}^{Y'})$, hence $x \in B_f^{Y'}$, a contradiction.
+
+(3)~If $Y \in \Stab$, then $C_w(F_w^Y) = Y \cap X_w$ for all $w$, so $B_f^Y = Y \cap X_f$ and $\TF(Y) = Y$. Conversely, if $\TF(Y) = Y$, then $C_f(B_f^Y) = Y \cap X_f$ for all $f$. If $x \in C_w(F_w^Y)$ with $f = x_F$, then $x \in B_f^Y$ and $x \in C_f((Y \cap X_f) \cup \{x\})$. Since $C_f(B_f^Y) = Y \cap X_f \subseteq (Y \cap X_f) \cup \{x\} \subseteq B_f^Y$, WARP implies $C_f((Y \cap X_f) \cup \{x\}) = Y \cap X_f$, so $x \in Y \cap X_w$. The reverse inclusion $Y \cap X_w \subseteq C_w(F_w^Y)$ holds for all $Y \in \QW$.
+
+(4)~For any $Y \in \QW$, the sequence $Y_k = \TF^k(Y)$ is $\ge_F$-nondecreasing in the finite set $2^X$. By the pigeonhole principle, $Y_i = Y_j$ for some $i < j$, forcing $Y_{i+1} = Y_i$ by antisymmetry. Thus $S = Y_i$ is a fixed point (hence stable) with $S \ge_F Y$, and by induction using isotonicity it is the least stable outcome above $Y$. Applying this to $\emptyset$ proves $\Stab \neq \emptyset$; applying it to $Y \vee_F Y'$ yields the join of $Y, Y' \in \Stab$; and applying it to the $\vee_F$-join of all stable common lower bounds of $Y, Y'$ yields the meet in $(\Stab, \ge_F)$.
+\end{proof}
+
+
+\section{Scope of verification}
+Lean checks the lattice and fixed-point arguments under the stated market assumptions. Strong substitutability on the firm side is essential to the argument. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+\bibitem{BJM2026}
+A.~G.~Bonifacio, N.~Juarez, and P.~B.~Manasero,
+\emph{The lattice of worker-quasi-stable matchings under strong substitutability for firms},
+arXiv:2612.05955v1 (December 3, 2026), \url{https://arxiv.org/abs/2612.05955}.
+\end{thebibliography}
+
+\end{document}

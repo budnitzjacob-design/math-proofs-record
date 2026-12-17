@@ -1,0 +1,19 @@
+import PNWK2GMMS
+
+#check PNWK2GMMS.minimal_poly_shift
+#check PNWK2GMMS.gtGamma2_pos_root
+#check PNWK2GMMS.not_gtGamma2_of_le
+#check PNWK2GMMS.X_init_positive_singleton
+#check PNWK2GMMS.phase1_step_valid
+#check PNWK2GMMS.X_opt_no_improving_add
+#check PNWK2GMMS.X_opt_no_improving_drop
+#check PNWK2GMMS.X_opt_no_improving_move
+#check PNWK2GMMS.X_opt_local_optimum
+#check PNWK2GMMS.phase2_ece_step_valid
+#check PNWK2GMMS.A_final_complete
+#check PNWK2GMMS.agent0_final_val
+#check PNWK2GMMS.mmsPart_min_ge
+#check PNWK2GMMS.agent0_violates_beta_mms
+#check PNWK2GMMS.refutation_2981
+#check PNWK2GMMS.rho_star_minimal_poly
+#check PNWK2GMMS.numerical_separation

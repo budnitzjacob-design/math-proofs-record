@@ -1,0 +1,11 @@
+import TopKDistortion
+
+#print axioms TopKDistortion.diff_le_two_dvc
+#print axioms TopKDistortion.plurality_distortion_bound
+#print axioms TopKDistortion.approval_distortion_bound
+#print axioms TopKDistortion.sum_apprCount_eq
+#print axioms TopKDistortion.exists_high_approval
+#print axioms TopKDistortion.plurality_or_approval_exact_bound
+#print axioms TopKDistortion.cyclic_apprCount
+#print axioms TopKDistortion.cyclic_profile_lower_bound
+#print axioms TopKDistortion.threshold_lower_bound_arithmetic

@@ -1,0 +1,10 @@
+import CondorcetHalfNOMG
+
+#print axioms CondorcetHalfNOMG.majority_no_typeB_ogm
+#print axioms CondorcetHalfNOMG.nomg_of_full_option_set
+#print axioms CondorcetHalfNOMG.fStar_anonymous
+#print axioms CondorcetHalfNOMG.fStar_condorcet
+#print axioms CondorcetHalfNOMG.fStar_majority
+#print axioms CondorcetHalfNOMG.fStar_full_option_set
+#print axioms CondorcetHalfNOMG.fStar_half_nomg
+#print axioms CondorcetHalfNOMG.exists_anon_condorcet_half_nomg_4_4

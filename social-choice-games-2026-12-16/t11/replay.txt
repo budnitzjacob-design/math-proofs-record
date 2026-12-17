@@ -1,0 +1,8 @@
+'CPMajorityImpossibility.WeakOrder.triple_net_margin_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CPMajorityImpossibility.cp_acyclic_weak_n3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CPMajorityImpossibility.cp_acyclic_strict_n4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CPMajorityImpossibility.cp_cycle_weak_n4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CPMajorityImpossibility.strictRank5_injective' does not depend on any axioms
+'CPMajorityImpossibility.cp_cycle_strict_n5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CPMajorityImpossibility.no_srs_cpe_ta_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CPMajorityImpossibility.no_srs_cpe_ta_strict' depends on axioms: [propext, Classical.choice, Quot.sound]

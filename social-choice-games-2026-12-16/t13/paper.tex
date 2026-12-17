@@ -1,0 +1,256 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,mathtools,xcolor}
+\emergencystretch=3em\sloppy
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries A Maximin Share Bound for Penalized Nash Welfare at $k=2$}
+\author{Jacob Budnitz}
+\date{December 16, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{Luminal}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Amanatidis, Korfiati, Matiatos, and Voudouris (arXiv:2612.02868v1, December 2026) introduced a two-phase Penalized Nash Welfare algorithm (Algorithm~2) for additive fair division of indivisible goods, maximizing $\Phi_{\gamma_2}(X) = \prod_{i \in N} v_i(X_i) \cdot \gamma_2^{-\sum_{i \in N} |X_i|}$ at $\gamma_2 = (1+\sqrt{17})/4$ via Add/Drop/Move local search followed by Envy-Cycle Elimination (ECE). They proved that Algorithm~2 guarantees $\mathrm{EF2X}$ and $\mathrm{EF1}$, and we ask whether it also guarantees $\beta$-MMS or $\beta$-GMMS at the natural threshold $\beta = \gamma_2 - 1 = (\sqrt{17}-3)/4 \approx 0.2807764$. One permitted execution violates both proposed bounds. We construct an explicit $24$-agent, $69$-good nonnegative integer additive instance together with a valid execution of Algorithm~2 whose final complete allocation gives agent~$0$ value $22{,}000$ against an explicit $24$-partition lower bound $\mathrm{MMS}_0(24,M) \ge 79{,}347$, yielding ratio $22{,}000/79{,}347 \approx 0.277263 < \beta$. Extending the construction parametrically with $m$ touched agents and $12m+10$ heavy agents establishes the sharper asymptotic upper bound $\rho^* = 12(\gamma_2-1)/(\gamma_2+11) \approx 0.274357$ (the unique positive root of $251 r^2 + 456 r - 144 = 0$).
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+
+\section{Introduction}
+
+In fair division of indivisible goods among $n$ agents with additive valuations $v_i : 2^M \to \mathbb{R}_{\ge 0}$, reconciling envy-freeness relaxations ($\mathrm{EF1}$, $\mathrm{EF}k\mathrm{X}$) with share-based guarantees such as the maximin share ($\mathrm{MMS}$) and groupwise maximin share ($\mathrm{GMMS}$) is a central question. Amanatidis, Korfiati, Matiatos, and Voudouris~\cite{AKMV26} introduced the Penalized Nash Welfare objective
+\[
+  \Phi_{\gamma}(X) \;=\; \left(\prod_{i \in N} v_i(X_i)\right) \cdot \gamma^{-\sum_{i \in N} |X_i|}
+\]
+and designed Algorithm~2 for $k=2$ with parameter
+\[
+  \gamma_2 \;=\; \frac{1 + \sqrt{17}}{4} \;\approx\; 1.2807764,
+  \qquad
+  \beta \;=\; \gamma_2 - 1 \;=\; \frac{\sqrt{17} - 3}{4} \;\approx\; 0.2807764.
+\]
+Here $\gamma_2$ is the unique positive root of $2x^2 - x - 2 = 0$, and $\beta$ is the unique positive root of $2y^2 + 3y - 1 = 0$. Algorithm~2 operates in two phases on any instance admitting a positive-value singleton matching:
+\begin{enumerate}
+  \item \textbf{Phase~1 (Local Search on $\Phi_{\gamma_2}$).} Starting from an initial positive-value singleton matching $X_{\mathrm{init}}$, repeatedly apply any strictly $\Phi_{\gamma_2}$-improving $\mathrm{Add}(i,g)$, $\mathrm{Drop}(i,g)$ (for $|X_i| \ge 2$), or $\mathrm{Move}(j,i,g)$ (for $j \neq i$, $|X_j| \ge 2$) until reaching a local optimum $X_{\mathrm{opt}}$.
+  \item \textbf{Phase~2 (Envy-Cycle Elimination).} Allocate the remaining pool goods one by one to an unenvied agent (a source in the strict envy graph), resolving envy cycles whenever they arise, until a complete allocation $A_{\mathrm{final}}$ is obtained.
+\end{enumerate}
+While~\cite{AKMV26} showed that Algorithm~2 achieves $\mathrm{EF2X}$ and $\mathrm{EF1}$, we ask whether the resulting complete allocation always satisfies $\beta$-MMS or $\beta$-GMMS.
+
+\begin{theorem}[Refutation of $\beta$-MMS and $\beta$-GMMS]\label{thm:main}
+There exists a $24$-agent, $69$-good nonnegative integer additive fair division instance and a valid execution of Algorithm~2 producing a complete allocation $A_{\mathrm{final}}$ such that
+\[
+  \frac{v_0(A_{\mathrm{final},0})}{\mathrm{MMS}_0(24,M)} \;\le\; \frac{22{,}000}{79{,}347} \;\approx\; 0.277263 \;<\; \beta \;=\; \frac{\sqrt{17}-3}{4} \;\approx\; 0.2807764.
+\]
+Consequently, Algorithm~2 guarantees neither $\beta$-MMS nor $\beta$-GMMS (even for the grand coalition $S = N$).
+\end{theorem}
+
+\begin{theorem}[Asymptotic Upper Bound]\label{thm:asymp}
+For every $\varepsilon > 0$, there exists a finite nonnegative integer additive instance and a valid execution of Algorithm~2 whose output fails $(\rho^* + \varepsilon)$-MMS, where
+\[
+  \rho^* \;=\; \frac{12\beta}{\beta + 12} \;=\; \frac{12(\gamma_2 - 1)}{\gamma_2 + 11} \;\approx\; 0.274357
+\]
+is the unique positive root of $251 r^2 + 456 r - 144 = 0$.
+\end{theorem}
+
+\section{Exact Algebraic Predicates}
+
+To keep all inequality checks exact over $\mathbb{N}$ and $\mathbb{Z}$, we clear denominators and eliminate radicals using the minimal polynomials of $\gamma_2$ and $\beta$.
+
+\begin{lemma}\label{lem:alg}
+For all integers $x$, $2(x+1)^2 - (x+1) - 2 = 2x^2 + 3x - 1$. Moreover, for positive integers $a, b, A, T$:
+\begin{enumerate}
+  \item $a/b > \gamma_2 \iff 2a^2 > ab + 2b^2$, and this implies $4a > b$.
+  \item $A < \beta T \iff T^2 > 3AT + 2A^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Expanding $2(x+1)^2 - (x+1) - 2$ directly gives $2x^2 + 3x - 1$. Since $p(x) = 2x^2 - x - 2$ has one negative root $(1-\sqrt{17})/4$ and one positive root $\gamma_2 = (1+\sqrt{17})/4$, for $a,b > 0$ we have $p(a/b) > 0 \iff a/b > \gamma_2 \iff 2a^2 > ab + 2b^2$, and if $b \ge 4a$ then $2a^2 \le \frac{1}{8}b^2 < ab + 2b^2$. Similarly, $q(y) = 2y^2 + 3y - 1$ has unique positive root $\beta$, so for $A,T > 0$, $A/T < \beta \iff q(A/T) < 0 \iff T^2 > 3AT + 2A^2$.
+\end{proof}
+
+\section{The $24$-Agent, $69$-Good Counterexample}
+
+Let $N = \{0, 1, \dots, 23\}$ ($n = 24$ agents) and $M = \{0, 1, \dots, 68\}$ ($m = 69$ goods), partitioned as follows:
+\begin{itemize}
+  \item Good $0$ ($a_0$): initial singleton for target agent $0$.
+  \item Good $1$ ($b_1$): initial singleton for touched agent $1$.
+  \item Goods $2,\dots,23$ ($w_1,\dots,w_{22}$): $22$ tiny pool goods.
+  \item Good $24$ ($w^*$): one final pool good.
+  \item Goods $25,\dots,46$ ($g_j^* = j+23$ for $j \in \{2,\dots,23\}$): $22$ big goods, one per heavy agent $j$.
+  \item Goods $47,\dots,68$ ($g_j' = j+45$ for $j \in \{2,\dots,23\}$): $22$ secondary goods, one per heavy agent $j$.
+\end{itemize}
+
+The nonnegative integer additive valuations $v_i(g)$ are defined in Table~\ref{tab:vals}.
+
+\begin{table}[ht]
+\centering
+\caption{Additive valuations $v_i(g)$ in the $24$-agent, $69$-good counterexample.}
+\label{tab:vals}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Agent $i$ & $a_0$ ($0$) & $b_1$ ($1$) & $w_1,\dots,w_{22}$ ($2$--$23$) & $w^*$ ($24$) & $g_j^*$ ($j{+}23$) & $g_j'$ ($j{+}45$) \\
+\midrule
+Agent $0$ & $22{,}000$ & $0$ & $1{,}000$ & $6{,}177$ & $78{,}347$ & $6{,}177$ \\
+Agent $1$ & $0$ & $1$ & $0$ & $0$ & $0$ & $0$ \\
+Agent $j \in \{2,\dots,23\}$ & $0$ & $0$ & $0$ & $0$ & $10{,}000$ (own) & $2{,}808$ (own) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Phase 1: Local Search Execution and Local Optimality}
+
+Initialize $X_{\mathrm{init}}$ by assigning $0 \mapsto \{0\}$, $1 \mapsto \{1\}$, and $j \mapsto \{j+23\}$ for $2 \le j \le 23$. Every agent receives a singleton of strictly positive value ($22{,}000$, $1$, and $10{,}000$, respectively).
+
+For $t = 0, 1, \dots, 21$, execute $\mathrm{Add}(t+2,\, t+47)$. Before step $t$, agent $j = t+2$ has own value $10{,}000$ and good $g_j' = t+47$ has value $2{,}808$ to $j$. The multiplicative gain ratio is $12{,}808 / 10{,}000 = 1.2808 > \gamma_2 \approx 1.2807764$, certified in exact integer arithmetic by
+\[
+  2 \cdot 12{,}808^2 \;=\; 328{,}089{,}728 \;>\; 328{,}080{,}000 \;=\; 12{,}808 \cdot 10{,}000 + 2 \cdot 10{,}000^2.
+\]
+After all $22$ additions, we reach $X_{\mathrm{opt}}$ with own values $v_0 = 22{,}000$, $v_1 = 1$, $v_j = 12{,}808$ ($2 \le j \le 23$) and bundle sizes $|X_{\mathrm{opt},0}| = |X_{\mathrm{opt},1}| = 1$, $|X_{\mathrm{opt},j}| = 2$.
+
+\begin{proposition}\label{prop:localopt}
+$X_{\mathrm{opt}}$ is a strict local optimum of $\Phi_{\gamma_2}$ under all $\mathrm{Add}$, $\mathrm{Drop}$, and $\mathrm{Move}$ operations.
+\end{proposition}
+
+\begin{proof}
+We check the three move families:
+\begin{itemize}
+  \item \textbf{No improving Add:} The remaining pool consists of $w_1,\dots,w_{22}$ and $w^*$. Agents $1,\dots,23$ value every pool good at $0$. Agent~$0$ values $w_k$ at $1{,}000$ and $w^*$ at $6{,}177$, with maximum ratio $(22{,}000 + 6{,}177)/22{,}000 = 28{,}177/22{,}000 \approx 1.2807727 < \gamma_2$, since $2 \cdot 28{,}177^2 = 1{,}587{,}886{,}658 \le 1{,}587{,}894{,}000 = 28{,}177 \cdot 22{,}000 + 2 \cdot 22{,}000^2$.
+  \item \textbf{No improving Drop:} Only agents $j \ge 2$ have $|X_{\mathrm{opt},j}| = 2$. Dropping $g_j'$ leaves value $10{,}000$, which fails to improve $\Phi_{\gamma_2}$ because $12{,}808/10{,}000 > \gamma_2$. Dropping $g_j^*$ leaves value $2{,}808$, and $12{,}808/2{,}808 > \gamma_2$.
+  \item \textbf{No improving Move:} Only goods $g_j^*, g_j'$ held by $j \ge 2$ can be moved. Moving a good from $j$ to any $i \neq 0$ gives $v_i(g) = 0$, strictly decreasing $\Phi_{\gamma_2}$. Moving $g_j^*$ to agent~$0$ yields product $(22{,}000 + 78{,}347)\cdot 2{,}808 = 281{,}774{,}376 \le 281{,}776{,}000 = 22{,}000 \cdot 12{,}808$. Moving $g_j'$ to agent~$0$ yields $(22{,}000 + 6{,}177)\cdot 10{,}000 = 281{,}770{,}000 \le 281{,}776{,}000$.
+\end{itemize}
+All $24 \times 69$ Add/Drop and $24 \times 24 \times 69$ Move pairs are exhaustively verified in Lean~4.
+\end{proof}
+
+\subsection{Phase 2: Acyclic Envy-Cycle Elimination and $\beta$-MMS Violation}
+
+In Phase~2, allocate the $23$ remaining pool goods $2, 3, \dots, 24$ sequentially to agent~$1$. At stage $s \in \{0, \dots, 22\}$ (just before allocating good $s+2$), agent~$1$ values all bundles except $\{b_1\}$ at $0$, and every heavy agent $j \ge 2$ values every other agent's bundle at $0$. Hence only agent~$0$ can strictly envy another agent, so the envy graph is strictly acyclic at every stage. Moreover, before allocating good $s+2$, agent~$0$'s valuation of agent~$1$'s bundle is $1{,}000 s \le 22{,}000 = v_0(X_{\mathrm{opt},0})$, so agent~$0$ does not strictly envy agent~$1$ either. Thus agent~$1$ is a source in the envy graph at all $23$ steps, making the sequential allocation of goods $2, \dots, 24$ to agent~$1$ a valid ECE execution.
+
+In the resulting complete allocation $A_{\mathrm{final}}$, agent~$0$ still holds only $\{a_0\}$, with value $v_0(A_{\mathrm{final},0}) = 22{,}000$. Now consider the explicit $24$-partition of $M$ for agent~$0$:
+\begin{itemize}
+  \item Bundles $0, \dots, 21$: $\{g_{k+2}^*, w_{k+1}\}$, each of value $78{,}347 + 1{,}000 = 79{,}347$.
+  \item Bundle $22$: $\{a_0, b_1, g_2', \dots, g_{11}'\}$, of value $22{,}000 + 0 + 10 \cdot 6{,}177 = 83{,}770$.
+  \item Bundle $23$: $\{w^*, g_{12}', \dots, g_{23}'\}$, of value $6{,}177 + 12 \cdot 6{,}177 = 80{,}301$.
+\end{itemize}
+Thus $\mathrm{MMS}_0(24, M) \ge 79{,}347$. By Lemma~\ref{lem:alg}, $22{,}000 < \beta \cdot 79{,}347$ holds because
+\[
+  79{,}347^2 \;=\; 6{,}295{,}946{,}409 \;>\; 6{,}204{,}902{,}000 \;=\; 3 \cdot 22{,}000 \cdot 79{,}347 + 2 \cdot 22{,}000^2.
+\]
+This proves Theorem~\ref{thm:main}.
+
+\section{Parametric Asymptotic Bound}
+
+For any integer $m \ge 1$, generalize the construction to $n = 13m + 11$ agents consisting of $1$ target agent~$0$, $m$ touched agents (each starting with a private singleton of value $1$ to itself and $0$ to everyone else), and $r = 12m + 10$ heavy agents . Normalize $v_0(a_0) = 1$, give each heavy agent $j$ its own pair $(g_j^*, g_j')$ with $v_j(g_j^*) = 1$, $v_j(g_j') = \beta + \delta$ ($\delta > 0$ arbitrarily small), $v_0(g_j') = \beta - \delta'$, and $v_0(g_j^*) = 1/\beta - \delta''$ at the Move threshold. Place $mr$ tiny pool goods of value $1/r$ each to agent~$0$ (total tiny value $m$) plus $m$ final pool goods $w_1^*, \dots, w_m^*$ of value $\beta - \delta'$ each.
+
+All unspecified values are zero. Choose the three perturbed values rational, with $b=\beta+\delta<1$ and $a=\beta-\delta'>0$. Adding the second heavy good improves welfare since $1+b>\gamma_2$. Dropping either heavy good cannot improve it since $1+b>\gamma_2\max(1,b)$. Moving the first to agent zero multiplies the product by at most $(1+1/\beta)b/(1+b)$ before accounting for the decrement $\delta''$. Choose $\delta$ small enough that $1/b>1/\beta-\delta''$, so the actual multiplier is below one. Moving the second gives $(1+a)/(1+b)<1$. All other transfers lose value or empty a singleton. Pool values are below $\beta$, so no addition improves welfare. Clearing denominators yields integer valuations without changing comparisons.
+
+In Phase~2 each of the $m$ touched agents can absorb $r$ tiny goods summing to $1$ followed by one final good $w_\ell^*$ while unenvied before each receipt. Only agent zero can envy another bundle, so no envy cycle occurs. Thus agent~$0$ ends with value $1$. In the $(13m+11)$-partition for agent~$0$:
+\begin{itemize}
+  \item Each of the $r = 12m+10$ heavy bundles pairs one $g_j^*$ with $m$ tiny pool goods, giving value $\frac{1}{\beta} + \frac{m}{12m+10} - \delta''$.
+  \item One bundle takes all private touched singletons, $a_0$ and $10$ goods $g_j'$, giving value $1 + 10(\beta - \delta') \approx 3.8078$.
+  \item Each of the remaining $m$ bundles takes one $w_\ell^*$ and $12$ goods $g_j'$, giving value $13(\beta - \delta') \approx 3.6501$.
+\end{itemize}
+Since $\frac{1}{\beta} + \frac{1}{12} = \frac{12+\beta}{12\beta} \approx 3.6449 < 3.6501 < 3.8078$, as $m \to \infty$ and $\delta,\delta',\delta'' \to 0^+$ an upper bound on the ratio $v_0(A_{\mathrm{final},0}) / \mathrm{MMS}_0(n,M)$ approaches
+\[
+  \rho^* \;=\; \frac{12\beta}{\beta + 12} \;=\; \frac{12(\gamma_2 - 1)}{\gamma_2 + 11} \;\approx\; 0.274357.
+\]
+Substituting $r(\beta + 12) = 12\beta$ into $2\beta^2 + 3\beta - 1 = 0$ yields the exact algebraic identity
+\[
+  (251 r^2 + 456 r - 144)(\beta + 12)^2 \;=\; 20{,}736\,(2\beta^2 + 3\beta - 1) \;=\; 0,
+\]
+and exact integer arithmetic confirms $0.27435 < \rho^* < 0.27436 < 22{,}000/79{,}347 < 0.27727 < \beta$, proving Theorem~\ref{thm:asymp}.
+
+
+\section{Scope of verification}
+Lean checks one execution and a partition giving a lower bound on the maximin share. This defeats a guarantee over all executions. The limiting construction is a separate written argument. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+
+\section{Contributions and use of AI}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+
+\begin{thebibliography}{9}
+
+\bibitem{AKMV26}
+G.~Amanatidis, A.~Korfiati, S.~Matiatos, and A.~A. Voudouris,
+\emph{The More You Get, the Less It Counts: Improved EF$k$X with EF1 via Penalized Nash Welfare},
+arXiv:2612.02868v1, December 1, 2026.
+
+\end{thebibliography}
+
+\end{document}
