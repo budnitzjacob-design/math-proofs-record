@@ -3,7 +3,7 @@
 Jacob Budnitz · December 16, 2026  
 *Compute sponsored by [Luminal](https://www.luminal.com/)*
 
-This collection of fifteen preprints records the attached proofs and their limits. Six topics have earlier editions in this repository. The dates of those editions stand. The public release history documents disclosure of these files. Historical priority for any additional result remains unresolved.
+This collection of fifteen preprints records the attached proofs and their limits. Eight topics have earlier editions in this repository. The dates of those editions stand. The public release history documents disclosure of these files. Historical priority for any additional result remains unresolved.
 
 ## Papers and comparisons
 
@@ -20,8 +20,8 @@ Each row links to the revised paper, its exact audited Lean types and the public
 | [7. Tournament colorings](t07/paper.pdf) | [11 types](t07/types.txt) | [2601.23246v1](https://arxiv.org/abs/2601.23246v1) | Theorem 13 of the preprint gives the upper bound. The advance under study is the exponential lower bound in the number of zero steps, matching the growth rate for all-zero sequences. |
 | [8. Heterogeneous matroids](t08/paper.pdf) | [11 types](t08/types.txt) | [2606.11494v1](https://arxiv.org/abs/2606.11494v1) | The linked edition already discusses the four-item obstruction and gives a sharper formula. The example leaves the universal common-matroid conjecture undecided. [Earlier edition](../matroid-envy/README.md) |
 | [9. State costs](t09/paper.pdf) | [11 types](t09/types.txt) | [2611.36033v1](https://arxiv.org/abs/2611.36033v1) | The alternator is prior work. The upper bound for arbitrary finite machines concerns the semi-perfect threshold only. [Earlier edition](../state-cost/README.md) |
-| [10. Matching with contracts](t10/paper.pdf) | [16 types](t10/types.txt) | [2612.05955v1](https://arxiv.org/abs/2612.05955v1) | The source treats matchings. The extension uses bundles of contracts and the stated substitutability assumptions. |
-| [11. Coalitional majority](t11/paper.pdf) | [8 types](t11/types.txt) | [2611.19021v1](https://arxiv.org/abs/2611.19021v1) | Separate impossibility from the minimum cycle sizes of four for weak orders and five for strict orders. Earlier CP-majority examples require further comparison. |
+| [10. Matching with contracts](t10/paper.pdf) | [16 types](t10/types.txt) | [2612.05955v1](https://arxiv.org/abs/2612.05955v1) | The source treats matchings. The extension uses bundles of contracts and the stated substitutability assumptions. [Earlier edition](../dec16-six-manuscripts/README.md) |
+| [11. Coalitional majority](t11/paper.pdf) | [8 types](t11/types.txt) | [2611.19021v1](https://arxiv.org/abs/2611.19021v1) | Separate impossibility from the minimum cycle sizes of four for weak orders and five for strict orders. Earlier CP-majority examples require further comparison. [Earlier edition](../dec16-six-manuscripts/README.md) |
 | [12. Half-electorate voting](t12/paper.pdf) | [8 types](t12/types.txt) | [2611.26224v1](https://arxiv.org/abs/2611.26224v1) | Immunity already appears in an earlier default construction. The parity rule also gives full option sets. Its Lean module matches the linked edition. [Earlier edition](../half-electorate-options/README.md) |
 | [13. Penalized Nash welfare](t13/paper.pdf) | [17 types](t13/types.txt) | [2612.02868v1](https://arxiv.org/abs/2612.02868v1) | The proposed MMS threshold is a strengthening of the cited algorithm's guarantees. One execution suffices to disprove a universal guarantee. The limiting bound uses a separate argument. |
 | [14. Reflexive subtraction](t14/paper.pdf) | [15 types](t14/types.txt) | [2612.03458v1](https://arxiv.org/abs/2612.03458v1) | Maki proves minimality. The question here concerns a least element. The family in all dimensions goes beyond testing one finite pair. |
