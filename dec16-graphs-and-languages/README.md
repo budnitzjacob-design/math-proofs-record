@@ -5,13 +5,13 @@ December 16, 2026
 Jacob Budnitz  
 Compute sponsored by [Luminal](https://www.luminal.com/)
 
-[Website source revision](https://github.com/budnitzjacob-design/portfolio/commit/c6707f249acd9f089466860770b846e6b71861ac). Verify with `shasum -a 256 -c SHA256SUMS` here. Extract each verification ZIP separately and run `sh verify.sh` with elan and Python 3. The Mathlib packages fetch a pinned version. Each package includes the TeX source. The checks cover the specific steps described below.
+[Website source revision](https://github.com/budnitzjacob-design/portfolio/commit/325d66657699f701faf7610968a6882b4c3d6782). Verify with `shasum -a 256 -c SHA256SUMS` here. Extract each verification ZIP separately and run `sh verify.sh` with elan and Python 3. The Mathlib packages fetch a pinned version. Each package includes the TeX source. The checks cover the specific steps described below.
 
 ## Small divisors on Ferrers rook graphs
 
 [Archive](https://jacobbudnitz.com/mathematics/ferrers-rook-divisors/) · [PDF](ferrers-rook-divisors.pdf) · [Verification](ferrers-rook-divisors-verification.zip) · [Audit](ferrers-rook-divisors-audit.txt) · [Related paper](https://arxiv.org/abs/2405.07947)
 
-The eight-cell board appears in Figure 7 of the original preprint. A divisor of degree four contradicts its proposed value five. The gap grows without bound on larger boards. Priority for the refutation remains open.
+Jensen and coauthors published the eight-cell board and claimed gonality five. Likely priority here is for the four-chip refutation of Theorem 4.6 and the family with an unbounded gap in Conjecture 3.3. [Comparison source](https://doi.org/10.46787/pump.v8i.4174).
 
 Lean verifies the case conditions, excluded-row counts and one-step firing certificate. The paper relates this certificate to divisorial gonality.
 
@@ -35,7 +35,7 @@ Lean checks the cardinality equivalence, bounded automata construction and unary
 
 [Archive](https://jacobbudnitz.com/mathematics/wheeler-letter-maps/) · [PDF](wheeler-letter-maps.pdf) · [Verification](wheeler-letter-maps-verification.zip) · [Audit](wheeler-letter-maps-audit.txt) · [Related paper](https://arxiv.org/abs/2606.29405)
 
-This specializes the Wheeler criterion of D’Agostino and Paradiso to letter maps. One alternating sequence detects both identifications and reversals. Priority for the specialization is open.
+D’Agostino and Paradiso already give the alternating sequence for binary complementation. The same sequence works for tied images by comparing lengths. This is a specialization of their criterion. No priority claimed. [Comparison source](https://arxiv.org/abs/2606.29405v3).
 
 Lean checks piecewise monotonicity exactly for strictly increasing letter maps. The Wheeler conclusion uses the published characterization in the text.
 
@@ -51,7 +51,7 @@ Lean checks the final integer inequality in the leaf argument. The distance esti
 
 [Archive](https://jacobbudnitz.com/mathematics/zagreb-density/) · [PDF](zagreb-density.pdf) · [Verification](zagreb-density-verification.zip) · [Audit](zagreb-density-audit.txt) · [Related paper](https://www.dmlett.com/archive/v16/DML25_v16_pp88-93.pdf)
 
-Random vertex sampling bounds the normalized second Zagreb index by maximum average degree. Clique coronas give square-root growth in the cycle rank. Optimal constants and priority remain open.
+Došlić and coauthors already give the clique examples and their growth rate. The strict density bound supplies a sufficient range, leaving a gap to their obstruction. No firstness or optimal constant claimed. [Comparison source](https://doi.org/10.47443/dml.2025.169).
 
 Lean verifies the positive-root and threshold inequalities. Sampling and the spectral estimate are written proofs.
 
@@ -59,7 +59,7 @@ Lean verifies the positive-root and threshold inequalities. Sampling and the spe
 
 [Archive](https://jacobbudnitz.com/mathematics/sombor-energy-weights/) · [PDF](sombor-energy-weights.pdf) · [Verification](sombor-energy-weights-verification.zip) · [Audit](sombor-energy-weights-audit.txt) · [Related paper](https://arxiv.org/abs/2508.06531)
 
-Both energies are irrational on every positive-degree bipartite biregular graph. The seven-vertex elliptic example is due to trureturing. Priority for the general exclusion remains open.
+Trureturing gave the seven-vertex elliptic example. Newton’s rational-eigenvalue obstruction implies both regular cases. The proof here treats all positive bipartite biregular degree pairs. No priority claimed. [Comparison source](https://doi.org/10.5281/zenodo.23690166).
 
 Lean verifies the arithmetic of the two nonzero squared singular values and the split graph irrationality step. The Galois argument is a written proof.
 

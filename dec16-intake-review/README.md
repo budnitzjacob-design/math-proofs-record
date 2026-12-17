@@ -11,8 +11,8 @@ The combined intake contained 25 distinct submissions. Twenty-three produced pub
 |---|---|
 | [Bakers and Millers](https://jacobbudnitz.com/mathematics/bakers-millers-full-participation/) | Likely priority for strong NP-completeness. Priority for the restricted-cost results is provisional. |
 | [Two-tree Sombor minimum](https://jacobbudnitz.com/mathematics/two-tree-sombor-minimum/) | Likely priority for the proof and corrected sharp value. The journal already drew the extremizing graphs. |
-| [Two-tree Sombor coindex](https://jacobbudnitz.com/mathematics/two-tree-coindex/) | Provisional priority for the counterexample family from order 19. |
-| [Euler–Sombor domination](https://jacobbudnitz.com/mathematics/euler-sombor-domination/) | Provisional priority for the connected-graph refinements. Above domination number two the maximum is established only in the stated split-clique family. |
+| [Two-tree Sombor coindex](https://jacobbudnitz.com/mathematics/two-tree-coindex/) | Du and coauthors proposed the path square. The likely new part is the family exceeding their coindex bound for every order from 19 onward. No firstness or optimal threshold claimed. |
+| [Euler–Sombor domination](https://jacobbudnitz.com/mathematics/euler-sombor-domination/) | Newton’s Lemma 2.1 and Theorem 3.1 already give the tree reduction and the connected maximum for every domination number. His equality graph includes the optimizer of the split family. |
 | [Strong dichotomy defect](https://jacobbudnitz.com/mathematics/even-dichotomy-defect/) | Provisional priority for the defect formula and even subgroup obstruction. The paper gives specific failures and leaves the full even classification open. |
 | [Enharmonic reflection](https://jacobbudnitz.com/mathematics/enharmonic-reflection-families/) | Provisional priority for the stated families, rigidity and enumeration. |
 | [Worker-quasi-stable contracts](https://jacobbudnitz.com/mathematics/contract-quasi-stable-lattice/) | Provisional priority for the contract-bundle extension. |

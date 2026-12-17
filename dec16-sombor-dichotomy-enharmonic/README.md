@@ -3,13 +3,13 @@
 Jacob Budnitz  
 *Compute sponsored by [Luminal](https://www.luminal.com/)*
 
-[Website source revision](https://github.com/budnitzjacob-design/portfolio/commit/c6d067c970e901417b894598499be9da568fd75a). Verify with `shasum -a 256 -c SHA256SUMS` here. Extract each verification ZIP separately and run `sh verify.sh` with elan, Lean 4.36.0 and Python 3.11 or newer. Each package includes the TeX source and the exact type and axiom audit. See the individual scope statements below.
+[Website source revision](https://github.com/budnitzjacob-design/portfolio/commit/325d66657699f701faf7610968a6882b4c3d6782). Verify with `shasum -a 256 -c SHA256SUMS` here. Extract each verification ZIP separately and run `sh verify.sh` with elan, Lean 4.36.0 and Python 3.11 or newer. Each package includes the TeX source and the exact type and axiom audit. See the individual scope statements below.
 
 ## Counterexamples to the Sombor coindex bound for two-trees
 
 [PDF](two-tree-coindex.pdf) · [Verification](two-tree-coindex-verification.zip) · [Audit](two-tree-coindex-audit.txt)
 
-The journal conjectures an upper bound for the Sombor coindex of two-trees. An explicit family exceeds its numerical bound at every order from nineteen onward. Priority for the family is provisional.
+Du and coauthors proposed the path square. The likely new part is the family exceeding their coindex bound for every order from 19 onward. No firstness or optimal threshold claimed. [Comparison source](https://doi.org/10.3934/math.2023967).
 
 The written proof gives the infinite family. The supplied Python certificate reconstructs the graphs and verifies exact radical signs using rational bounds.
 

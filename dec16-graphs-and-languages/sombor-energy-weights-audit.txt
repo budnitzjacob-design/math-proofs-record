@@ -1,5 +1,5 @@
-cc0eb7b0cfbd56d15ad4b23f2a2ebe5bb96e62feb495f1b37bdb87d86b74534f  manuscripts/sombor-energy-weights.pdf
-2c08bdadda440bc18a4794da0bd98e16ec17d9c8976a15f7a1473f1905d6bc58  manuscripts/sources/sombor-energy-weights-verification.zip
+eb87dc9ae23c368fa3454f7e128607367bf81fe8e3d78d1fc2cef6445b5a176a  manuscripts/sombor-energy-weights.pdf
+42f1ac465e1f744e608919c62dbcb75c62d0791f36a43ce7d1a69239e4c47a78  manuscripts/sources/sombor-energy-weights-verification.zip
 
 Lean verifies the arithmetic of the two nonzero squared singular values and the split graph irrationality step. The Galois argument is a written proof.
 

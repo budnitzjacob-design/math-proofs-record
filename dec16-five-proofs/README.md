@@ -3,7 +3,7 @@
 Jacob Budnitz  
 *Compute sponsored by [Luminal](https://www.luminal.com/)*
 
-[Website source revision](https://github.com/budnitzjacob-design/portfolio/commit/22d8b0a124f685f2ec0cefebbbf88003ebd8cb10). Verify with `shasum -a 256 -c SHA256SUMS` here. Extract each verification ZIP separately and run `sh verify.sh` with elan, Lean 4.36.0 and Python 3.11 or newer. Each package includes the TeX source and the exact type and axiom audit. See the individual scope statements below.
+[Website source revision](https://github.com/budnitzjacob-design/portfolio/commit/325d66657699f701faf7610968a6882b4c3d6782). Verify with `shasum -a 256 -c SHA256SUMS` here. Extract each verification ZIP separately and run `sh verify.sh` with elan, Lean 4.36.0 and Python 3.11 or newer. Each package includes the TeX source and the exact type and axiom audit. See the individual scope statements below.
 
 ## Closed forms and existence for semitone-trichord cycles
 
@@ -33,7 +33,7 @@ Lean checks the dihedral criterion and the one-sided example in the finite group
 
 [PDF](euler-sombor-domination.pdf) · [Verification](euler-sombor-domination-verification.zip) · [Audit](euler-sombor-domination-audit.txt)
 
-Earlier work determines the tree extrema. The minimum reduces to trees, the connected maximum is determined for domination numbers one and two, and a split-clique family is optimized for larger domination numbers. Priority is provisional.
+Newton’s Lemma 2.1 and Theorem 3.1 already give the tree reduction and the connected maximum for every domination number. His equality graph includes the optimizer of the split family. [Comparison source](https://doi.org/10.5281/zenodo.24402919).
 
 The spanning-tree argument, the degree-cap comparison and split-clique optimization are written proofs. The archived Lean supplement addresses scalar inequalities only.
 

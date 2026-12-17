@@ -207,3 +207,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Static information pricing and robust appointment scheduling, December 16
 
 [Manuscripts and verification](pricing-and-scheduling/README.md)
+
+## Graph and language priority review, December 16
+
+[Fourteen assessments and independent finite checks](dec16-priority-comparison/README.md)

@@ -3,7 +3,7 @@
 Jacob Budnitz  
 *Compute sponsored by [Luminal](https://www.luminal.com/)*
 
-[Website source revision](https://github.com/budnitzjacob-design/portfolio/commit/a3798a51a78cfaee318ca153f75a5dfa1b686e75). Verify with `shasum -a 256 -c SHA256SUMS` here. Extract each verification ZIP separately and run `sh verify.sh` with elan, Lean 4.36.0 and Python 3.11 or newer. Each package includes the TeX source and the exact type and axiom audit. See the individual scope statements below.
+[Website source revision](https://github.com/budnitzjacob-design/portfolio/commit/325d66657699f701faf7610968a6882b4c3d6782). Verify with `shasum -a 256 -c SHA256SUMS` here. Extract each verification ZIP separately and run `sh verify.sh` with elan, Lean 4.36.0 and Python 3.11 or newer. Each package includes the TeX source and the exact type and axiom audit. See the individual scope statements below.
 
 ## Extending consonant sets under Cayley graph reflections
 
@@ -25,6 +25,6 @@ Lean proves the length bound for circular words on four letters with four Parikh
 
 [PDF](szeged-wiener-equality.pdf) · [Verification](szeged-wiener-equality-verification.zip) · [Audit](szeged-wiener-equality-audit.txt)
 
-Zhang and Li already give one equality example at each order. The new claims are additional equality families and a local formula for joins. Priority for the exact families is provisional. The endpoint family with one clique of size two recovers Lemma 8.
+He’s Theorem 1 includes the whole four-cycle family and all nine cones considered here, plus a tenth. Newton’s Proposition 1 already gives the cone identity for arbitrary bases. [Comparison source](https://doi.org/10.5281/zenodo.25144517).
 
 Lean checks the scalar arithmetic. The graph constructions and distance counts are written proofs.
