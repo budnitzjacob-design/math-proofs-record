@@ -199,3 +199,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Trichords, voice leading, paving and extremal graphs, December 16
 
 [Five papers with verification packages](dec16-five-proofs/README.md)
+
+## Graph invariants, chessboards and formal languages, December 16
+
+[Nine manuscripts and verification packages](dec16-graphs-and-languages/README.md)
