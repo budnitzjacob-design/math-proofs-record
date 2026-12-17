@@ -174,7 +174,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 
 [One paper with verification packages](tempo-canon-aperiodicity/README.md)
 
-## Universal Borda drafts at the two longest lengths, December 16
+## Turn sums in universal Borda drafts, December 16
 
 [Manuscript and verification](borda-drafts/README.md)
 
