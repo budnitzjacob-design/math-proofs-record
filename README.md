@@ -195,3 +195,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Two Sombor indices at fixed cyclomatic number, December 16
 
 [Manuscript and verification](sombor-cut/README.md)
+
+## Trichords, voice leading, paving and extremal graphs, December 16
+
+[Five papers with verification packages](dec16-five-proofs/README.md)
