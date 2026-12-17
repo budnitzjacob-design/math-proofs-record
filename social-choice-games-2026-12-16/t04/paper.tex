@@ -11,8 +11,7 @@
 % \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
 \makeatother
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{enumitem,booktabs,mathtools,xcolor}
-\emergencystretch=3em\sloppy
+\usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 
@@ -64,9 +63,11 @@
 \pagestyle{fancy}
 \raggedbottom
 
-\title{\LARGE\bfseries Minimizing Three-Vertex Paths in Stable Seating}
+\usepackage{booktabs,array,mathtools,xcolor,graphicx}
+
+\title{\LARGE\bfseries Minimizing three-vertex paths in stable seating}
 \author{Jacob Budnitz}
-\date{December 16, 2026}
+\date{December 17, 2026}
 % Leave the AMS abstract skip intact for a full line below the credit.
 \makeatletter
 \apptocmd{\@setauthors}{%
@@ -77,6 +78,7 @@
     \vss}%
 }{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
 \makeatother
+\setlength{\emergencystretch}{3em}
 \begin{document}
 % Leave a full line of clearance above the page number.
 \setlength{\footskip}{30pt}
@@ -86,22 +88,16 @@
 \setlength{\abovedisplayshortskip}{\baselineskip}
 \setlength{\belowdisplayshortskip}{\baselineskip}
 \begin{abstract}
-In the pairwise-stable agent seating arrangement framework of Glitzner (\emph{Designing Pairwise-Stable Agent Seating Arrangements}, \texttt{arXiv:2607.27102v1}, July 2026), agents with ordinal preferences over one another are seated on an undirected simple graph $G$, and an arrangement is stable if no two agents strictly prefer each other to their respective best neighbours in $G$. For strict preference systems $I = (A, \succ)$, Glitzner's Algorithm~1 computes in $O(n^2)$ time a $(r_1, r_2, r_3)$-bundle---a disjoint union of $r_1$ isolated vertices ($P_1$), $r_2$ edges ($P_2$), and $r_3$ three-vertex paths ($P_3$)---with $r_3 = |\mathcal{O}_I^{\ge 3}|$, the invariant number of odd cycles of length at least~$3$ in any stable partition of~$I$. Glitzner proved that every $(r_1, r_2, r_3)$-bundle satisfies $r_3 \ge |\mathcal{O}_I^{\ge 3}| - 1$ (an additive $1$-approximation) and conjectured in the conclusion that Algorithm~1 in fact minimizes $r_3$ exactly.
-
-We resolve Glitzner's conjecture in the affirmative and establish a stronger graph-theoretic invariant: for \emph{any} undirected simple graph $G$ and \emph{any} complete pairwise-stable arrangement $M$ of a strict preference system $I$ on $G$, the set $R(M) = \{w \in A : b(w) \neq \mathrm{null} \text{ and } b(b(w)) \neq w\}$ of agents whose best neighbour does not reciprocate satisfies $|R(M)| \ge |\mathcal{O}_I^{\ge 3}|$. Because every $P_1$ and $P_2$ component contributes $0$ to $R(M)$ and every $P_3$ component contributes exactly $1$, any $(r_1, r_2, r_3)$-bundle satisfies $r_3 = |R(M)| \ge |\mathcal{O}_I^{\ge 3}|$, proving exact optimality of Algorithm~1.
-% For an applied proof, name the decision, calculation, or check the result enables.
+For complete strict preferences, each odd cycle of length at least three in a stable partition forces at least one asymmetric best-neighbour relation in aggregate. In a fully occupied union of isolated vertices, edges and three-vertex paths, the number of these relations equals the number of three-vertex paths. Glitzner's construction attains the resulting lower bound and therefore minimizes this number.
 \end{abstract}
 \maketitle
 \thispagestyle{fancy}
-\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
-
-
-
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
 \section{Introduction}
 
-Seating arrangement and hedonic network-design problems model how social, organizational, and civic institutions assign agents to physical or relational structures so that no pair of participants has a mutual incentive to deviate. In \emph{Designing Pairwise-Stable Agent Seating Arrangements} \cite{Glitzner2026}, Glitzner introduced a pairwise-stability notion for seating arrangements on general undirected simple graphs: given a preference system $I = (A, \succsim)$ on $n$ agents and a simple graph $G = (V, E)$, a complete arrangement $M : A \hookrightarrow V$ assigns each agent $a \in A$ a best neighbour $b(a) \in N_M(a)$ (or $b(a) = \mathrm{null}$ if $a$ is isolated in $G$), and $M$ is \emph{stable} if no two distinct agents $a_i, a_j \in A$ strictly prefer each other to $b(a_i)$ and $b(a_j)$, respectively.
+In Glitzner's model~\cite{Glitzner2026}, a complete seating arrangement assigns each agent a distinct seat. Some seats may remain empty. Write $b(a)$ for the best neighbour of agent $a$ among occupied adjacent seats, setting $b(a)=a$ if there is none. Every agent ranks herself last. Stability excludes any two distinct agents who both prefer each other to their current best neighbours.
 
-A central structural primitive in \cite{Glitzner2026} is an $(r_1, r_2, r_3)$-\emph{bundle}: a graph $G_B$ consisting of $r_1$ copies of $P_1$, $r_2$ copies of $P_2$, and $r_3$ copies of $P_3$ admitting a complete stable arrangement of $I$. Smaller components are strictly more versatile when packing bundles into target seating graphs (such as tables or cycles). Leveraging Tan's stable partition theory \cite{Tan1991a,Tan1991b}, Glitzner gave an $O(n^2)$-time procedure (Algorithm~1, \texttt{alg:klmbundle}) that decomposes any reduced stable partition $\Pi$ of a strict preference system $I$ into a bundle with
+A central structural primitive in \cite{Glitzner2026} is an $(r_1, r_2, r_3)$-\emph{bundle}: a graph $G_B$ consisting of $r_1$ copies of $P_1$, $r_2$ copies of $P_2$, and $r_3$ copies of $P_3$ admitting a bijective stable arrangement of $I$. Smaller components are strictly more versatile when packing bundles into target seating graphs (such as tables or cycles). Leveraging Tan's stable partition theory \cite{Tan1991a,Tan1991b}, Glitzner gave an $O(n^2)$-time procedure (Algorithm~1, Theorem~3.6) that decomposes any reduced stable partition $\Pi$ of a strict preference system $I$ into a bundle with
 \[
   r_1 = |\mathcal{O}_I^{=1}|, \qquad
   r_2 = \frac{n - |\mathcal{O}_I|}{2} - |\mathcal{O}_I^{\ge 3}|, \qquad
@@ -113,7 +109,7 @@ In Theorem~3.8 of \cite{Glitzner2026}, Glitzner derived a lower bound on $r_3$ b
 \[
   r_3 \ge |\mathcal{O}_I^{\ge 3}| - 1.
 \]
-In the conclusion of \cite{Glitzner2026}, Glitzner conjectured that this slack never occurs:
+In Section~5 of \cite{Glitzner2026}, Glitzner conjectured that this slack never occurs:
 \begin{quote}
 \emph{``Furthermore, on the technical side, we conjecture that, when preferences are strict, Algorithm~1 actually computes a bundle with the minimum number of $P_3$ components, not merely an approximation.''}
 \end{quote}
@@ -122,9 +118,9 @@ In the conclusion of \cite{Glitzner2026}, Glitzner conjectured that this slack n
 We prove Glitzner's conjecture in full generality by bypassing the internally stable matching relaxation and instead directly comparing the best-neighbour map $b$ of \emph{any} complete stable arrangement against the predecessor map $\Pi^{-1}$ of \emph{any} stable partition $\Pi$.
 
 \begin{theorem}[Asymmetric Best-Neighbour Lower Bound]\label{thm:master}
-Let $I = (A, \succ)$ be a complete strict preference system on $n$ agents, let $\Pi$ be any stable partition of $I$, and let $\mathcal{O}_I^{\ge 3}$ be the set of odd cycles of $\Pi$ of length at least~$3$. For \emph{any} undirected simple graph $G = (V, E)$ and \emph{any} complete pairwise-stable arrangement $M : A \hookrightarrow V$ on $G$ with best-neighbour map $b : A \to A \cup \{\mathrm{null}\}$, define the set of \emph{asymmetric best-neighbour agents}
+Let $I = (A, \succ)$ be a complete strict preference system on $n$ agents, let $\Pi$ be any stable partition of $I$, and let $\mathcal{O}_I^{\ge 3}$ be the set of odd cycles of $\Pi$ of length at least~$3$. For \emph{any} undirected simple graph $G = (V, E)$ and \emph{any} complete pairwise-stable arrangement $M : A \hookrightarrow V$ on $G$ with best-neighbour map $b : A \to A $, define the set of \emph{asymmetric best-neighbour agents}
 \[
-  R(M) \;=\; \{w \in A : b(w) \neq \mathrm{null} \text{ and } b(b(w)) \neq w\}.
+  R(M) \;=\; \{w \in A : b(w) \neq w \text{ and } b(b(w)) \neq w\}.
 \]
 Then
 \[
@@ -133,14 +129,14 @@ Then
 \end{theorem}
 
 \begin{corollary}[Affirmative Resolution of Glitzner's Conjecture]\label{cor:glitzner}
-Let $I = (A, \succ)$ be a complete strict preference system. For every $(r_1, r_2, r_3)$-bundle $B'$ of $I$ with complete stable arrangement $M$, one has $|R(M)| = r_3$ and hence
+Let $I = (A, \succ)$ be a complete strict preference system. For every $(r_1, r_2, r_3)$-bundle $B'$ of $I$ with bijective stable arrangement $M$, one has $|R(M)| = r_3$ and hence
 \[
   r_3 \;\ge\; |\mathcal{O}_I^{\ge 3}|.
 \]
 Consequently, Algorithm~1 of \cite{Glitzner2026} always computes a bundle with the exact minimum number of $P_3$ components.
 \end{corollary}
 
-Notice why the additive-$1$ gap disappears completely: whereas Tan's maximum internally stable matching bound discards all stability constraints involving isolated ($P_1$) agents, full pairwise stability of $M$ forces every $P_1$ agent to be strictly less preferred than $b(v)$ by every neighbour $v$ in its cycle of $\Pi$, so $P_1$ agents can never subsidize an odd cycle of length $\ge 3$. Moreover, Theorem~\ref{thm:master} requires neither that $\Pi$ be reduced nor that $G$ be a bundle.
+The proof uses stability even at isolated agents. For any isolated agent $a$ and any other agent $v$, stability forces $v$ to prefer $b(v)$ to $a$, since $a$ prefers $v$ to isolation. The lower bound allows vacant seats and does not require a reduced partition.
 
 \section{Preliminaries}
 
@@ -219,7 +215,7 @@ Let $w \in B_+ \setminus R(M)$. Because $w \in B_+$, we have $b(w) \succ_w \Pi^{
   \item If $b(u) \neq \Pi^{-1}(u)$, then by strictness $\Pi^{-1}(u) \succ_u b(u)$, so $u \in B_-$.
   \item If $b(u) = \Pi^{-1}(u)$, then $w = \Pi^{-1}(u)$. We cannot have $\Pi(u) = \Pi^{-1}(u)$: otherwise $\Pi(u) = w$, hence $\Pi^{-1}(w) = u = b(w)$, contradicting $b(w) \succ_w \Pi^{-1}(w)$. Thus $\Pi(u) \neq \Pi^{-1}(u)$ and $b(u) = \Pi^{-1}(u)$, i.e., $u \in C_0^{\ge 3}$.
 \end{itemize}
-Finally, $b$ is an involution on $B_+ \setminus R(M)$ (since $b(b(w)) = w$), hence injective on $B_+ \setminus R(M)$ with image contained in the disjoint union $B_- \sqcup C_0^{\ge 3}$. Therefore
+Finally, $b$ has a left inverse on $B_+ \setminus R(M)$ (since $b(b(w)) = w$), hence injective on $B_+ \setminus R(M)$ with image contained in the disjoint union $B_- \sqcup C_0^{\ge 3}$. Therefore
 \[
   |B_+| \;\le\; |B_+ \setminus R(M)| + |R(M)| \;\le\; |B_-| + |C_0^{\ge 3}| + |R(M)|. \qedhere
 \]
@@ -232,19 +228,20 @@ Combining~\eqref{eq:lower} and~\eqref{eq:upper} immediately gives
 \]
 and cancelling $|B_-| + |C_0^{\ge 3}|$ proves Theorem~\ref{thm:master}.
 
-For Corollary~\ref{cor:glitzner}, let $B'$ be any $(r_1, r_2, r_3)$-bundle with complete stable arrangement $M$. Every agent $a$ in a $P_1$ component has $b(a) = a$, contributing $0$ to $R(M)$. Every pair $\{a, c\}$ in a $P_2$ component has $b(a) = c$ and $b(c) = a$, contributing $0$ to $R(M)$. Every triple $(a, c, d)$ forming a $P_3$ component with centre $c$ satisfies $b(a) = c$, $b(d) = c$, and either $b(c) = a$ (in which case $R(M) \cap \{a, c, d\} = \{d\}$) or $b(c) = d$ (in which case $R(M) \cap \{a, c, d\} = \{a\}$), contributing exactly~$1$ to $R(M)$. Summing over all components gives $|R(M)| = r_3$, so $r_3 \ge |\mathcal{O}_I^{\ge 3}|$ by Theorem~\ref{thm:master}. Since Algorithm~1 of \cite{Glitzner2026} outputs a bundle with $r_3 = |\mathcal{O}_I^{\ge 3}|$, it minimizes $r_3$ exactly.
+For Corollary~\ref{cor:glitzner}, let $B'$ be any $(r_1, r_2, r_3)$-bundle with bijective stable arrangement $M$. Every agent $a$ in a $P_1$ component has $b(a) = a$, contributing $0$ to $R(M)$. Every pair $\{a, c\}$ in a $P_2$ component has $b(a) = c$ and $b(c) = a$, contributing $0$ to $R(M)$. Every triple $(a, c, d)$ forming a $P_3$ component with centre $c$ satisfies $b(a) = c$, $b(d) = c$, and either $b(c) = a$ (in which case $R(M) \cap \{a, c, d\} = \{d\}$) or $b(c) = d$ (in which case $R(M) \cap \{a, c, d\} = \{a\}$), contributing exactly~$1$ to $R(M)$. Summing over all components gives $|R(M)| = r_3$, so $r_3 \ge |\mathcal{O}_I^{\ge 3}|$ by Theorem~\ref{thm:master}. Since Algorithm~1 of \cite{Glitzner2026} outputs a bundle with $r_3 = |\mathcal{O}_I^{\ge 3}|$, it minimizes $r_3$ exactly.
 \end{proof}
 
 \begin{remark}[Sharpness and Verification]
-The bound is tight for every $k \ge 0$ (e.g., on the canonical $3$-cycle $0: 1 \succ 2$, $1: 2 \succ 0$, $2: 0 \succ 1$, where $|\mathcal{O}_I^{\ge 3}| = 1$ and $r_3 \ge 1$ is witnessed in Lean by \texttt{cycle3\_requires\_P3}). 
+Bijectivity in Definition~3.5 of~\cite{Glitzner2026} is essential for the component count. Two agents in adjacent seats of a three-vertex path form a stable pair. With the remaining endpoint empty, the graph contains one such path but neither agent is asymmetric.
+
+Equality is attained for every positive number $k$ of nontrivial odd cycles. Take $k$ disjoint triples, ranking both insiders above every outsider, with first choices cyclic within each triple. Order outsiders strictly in any way. The cyclic permutations satisfy (T1) and (T2), since the only preferred alternatives to predecessors are successors and no two first choices are mutual. Seat each triple along a path. Only its endpoints are nonadjacent and one endpoint ranks the centre first, so they do not block. No cross-triple pair blocks. For zero cycles take one mutual pair.
 \end{remark}
 
 
-\section{Scope of verification}
-Lean bounds the number of odd cycles by the number of three-vertex paths in a stable bundle. Glitzner's construction supplies attainment. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
+Lean proves the lower bound given a stable partition and its cycle decomposition. For attainment take the reduced partition used by Algorithm~1. Under strict preferences the tie-breaking step changes nothing, and Theorem~3.6 of~\cite{Glitzner2026} supplies a bijective stable bundle attaining the bound for that very partition.
 
-\section{Contributions and use of AI}
-Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the preprint, corrected the occupancy hypothesis, supplied the equality family and independently tested all profiles and graphs on two to four agents.
 
 \begin{thebibliography}{9}
 
