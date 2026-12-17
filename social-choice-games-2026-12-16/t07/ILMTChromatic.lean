@@ -1,6 +1,6 @@
 /-!
 # Tight Exponential Growth of the Chromatic Number of ILMT Tournaments
-# (Resolution of Bonato–Carr–Chaudhary–Marbach–Mishura, arXiv:2601.23246, Section 5)
+# (Growth rate previously proved by Bonato et al., arXiv:2611.03843, Theorems 40 and 41)
 
 Zero-dependency Lean 4.36.0 formalization.
 Uses only core Lean axioms: `[propext, Classical.choice, Quot.sound]`.

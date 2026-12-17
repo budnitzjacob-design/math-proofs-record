@@ -17,7 +17,7 @@
     5. `fStar_half_nomg`: `fStar` is `(n/2)`-NOMG (immune to both Type (W) and Type (B)
        obvious group manipulations by every coalition of size `≤ n/2`).
     6. `exists_anon_condorcet_half_nomg_4_4`: Direct affirmative resolution of the open
-       benchmark question for `n = 4, m = 4` in Arribillaga et al. (2026, Sec. 8).
+       benchmark question for n = 4, m = 4 in AFTD OP-2119.
 
   Axioms used: strictly `[propext, Classical.choice, Quot.sound]`.
 -/

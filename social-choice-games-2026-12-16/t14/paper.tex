@@ -86,7 +86,7 @@
 \setlength{\abovedisplayshortskip}{\baselineskip}
 \setlength{\belowdisplayshortskip}{\baselineskip}
 \begin{abstract}
-Takuto Maki (arXiv:2612.03458v1, December 2026) studied reflexivity of normal-play subtraction games on $(\mathbb{N}_0)^n$, where the dual of a subtraction set $S \subseteq (\mathbb{N}_0)^n \setminus \{0\}$ is $S^* = \mathcal{P}(S) \setminus \{0\}$ and $S$ is reflexive if $(S^*)^* = S$. We ask whether every reflexive subtraction set $S$ is the minimum element (under inclusion) of the equivalence class $\mathcal{S}(\mathcal{P}(S)) = \{T \subseteq (\mathbb{N}_0)^n \setminus \{0\} : \mathcal{P}(T) = \mathcal{P}(S)\}$. We refute this property completely in every dimension $n \ge 1$. For every integer $k \ge 2$, we prove that the finite $1$-dimensional set $S_k = \{1, 2k, 2k+1\}$ is reflexive, while the competing finite set $T_k = \{1, 3, \dots, 2k-1\} \cup \{2k, 2k+3\}$ satisfies $\mathcal{P}(T_k) = \mathcal{P}(S_k)$ yet omits $2k+1 \in S_k$. Embedding $S_k$ and $T_k$ onto coordinate~$0$ of $(\mathbb{N}_0)^n$ preserves both reflexivity and $\mathcal{P}$-position equivalence for every $n \ge 1$, giving an infinite family of finite counterexamples in every dimension, with explicit $1$-dimensional witness $S_2 = \{1,4,5\}$ and $T_2 = \{1,3,4,7\}$.
+Takuto Maki (arXiv:2612.03458v1, December 2026) studied reflexivity of normal-play subtraction games on $(\mathbb{N}_0)^n$, where the dual of a subtraction set $S \subseteq (\mathbb{N}_0)^n \setminus \{0\}$ is $S^* = \mathcal{P}(S) \setminus \{0\}$ and $S$ is reflexive if $(S^*)^* = S$. We ask whether every reflexive subtraction set $S$ is the minimum element (under inclusion) of the equivalence class $\mathcal{S}(\mathcal{P}(S)) = \{T \subseteq (\mathbb{N}_0)^n \setminus \{0\} : \mathcal{P}(T) = \mathcal{P}(S)\}$. We give a family violating this property in every dimension $n \ge 1$. For every integer $k \ge 2$, we prove that the finite $1$-dimensional set $S_k = \{1, 2k, 2k+1\}$ is reflexive, while the competing finite set $T_k = \{1, 3, \dots, 2k-1\} \cup \{2k, 2k+3\}$ satisfies $\mathcal{P}(T_k) = \mathcal{P}(S_k)$ yet omits $2k+1 \in S_k$. Embedding $S_k$ and $T_k$ onto coordinate~$0$ of $(\mathbb{N}_0)^n$ preserves both reflexivity and $\mathcal{P}$-position equivalence for every $n \ge 1$, giving an infinite family of finite counterexamples in every dimension, with the explicit $1$-dimensional witness $S_2 = \{1,4,5\}$ and $T_2 = \{1,3,4,7\}$.
 % For an applied proof, name the decision, calculation, or check the result enables.
 \end{abstract}
 \maketitle
@@ -102,6 +102,8 @@ Let $n \ge 1$ and $X = (\mathbb{N}_0)^n$ be ordered componentwise by $u \le v$. 
   v \in \mathcal{P}(S) \iff \forall s \in S,\; (s \le v \implies v - s \notin \mathcal{P}(S)).
 \]
 Following Maki~\cite{Maki26}, the \emph{dual} of $S$ is $S^* := \mathcal{P}(S) \setminus \{0\}$, and $S$ is \emph{reflexive} if $(S^*)^* = S$. Writing $\mathcal{S}(\mathcal{P}(S)) := \{T \subseteq X \setminus \{0\} : \mathcal{P}(T) = \mathcal{P}(S)\}$ for the family of all subtraction sets generating the same $\mathcal{P}$-positions, we ask whether every reflexive subtraction set $S$ is necessarily the minimum element of $\mathcal{S}(\mathcal{P}(S))$ under set inclusion.
+
+AFTD OP-2920~\cite{AFTD} asks this stronger question. It does not dispute the minimality theorem.
 
 \begin{theorem}[All-Dimension Refutation]\label{thm:main}
 For every dimension $n \ge 1$ and every integer $k \ge 2$, there exist finite subtraction sets $S_k^{(n)}, T_k^{(n)} \subseteq (\mathbb{N}_0)^n \setminus \{0\}$ such that:
@@ -209,11 +211,16 @@ Removing $0$ gives $\bigl((A^{(n)})^*\bigr)^* = A^{(n)}$.
 Combining Propositions~\ref{prop:ref} and~\ref{prop:Tk} with Lemma~\ref{lem:lift} immediately establishes Theorem~\ref{thm:main}.
 
 
+\section{An earlier family}
+He~\cite{He} studied least realisers for the losing set $W$ of residues $0,1$ modulo $p$. That family already supplies a counterexample when $p=8$. The reflexivity check below is our observation about those data.
+
+Let $S=\{2,4,6\}$ and $T=\{2,3,5,6\}$. For either move set, adding the moves to residues $0,1$ covers exactly residues $2$ through $7$, without wraparound. Thus both games have losing set $W$. For the moves $W\setminus\{0\}$, the losing positions are exactly $0,2,4,6$. No positive difference between them is an allowed move. From any other position $8q+r$, $0\le r<8$, subtract $8q+(r\bmod 2)$ to reach one of them. This move is positive outside the four listed positions. Hence $S$ is reflexive but $4\notin T$. The family in this paper uses a different losing set. We make no priority claim for existence.
+
 \section{Scope of verification}
 Lean checks the family and its coordinate lift. Maki proves inclusion minimality. Our example rules out the stronger property of being contained in every equivalent set. The supplement lists the exact Lean statements and their axiom dependencies. This edition makes no claim of first publication.
 
 \section{Contributions and use of AI}
-Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, compared the cited preprint and revised this edition.
+Jacob Budnitz directed the research and set the verification standards. Gemini assisted with proof development, Lean code and drafting. OpenAI Codex replayed the proofs, derived the periodic comparison from He’s family and revised this edition.
 
 \begin{thebibliography}{9}
 
@@ -222,6 +229,10 @@ T.~Maki,
 \emph{Reflexivity Criteria and Minimality in Subtraction Games},
 arXiv:2612.03458v1, December 2, 2026.
 
+\bibitem{He}
+Z.~He, \emph{Least and inclusion-minimal rules for lattice and suffix subtraction games}, December 10, 2026, periodic family in the deposit description.
+\url{https://doi.org/10.5281/zenodo.25037094}
+\bibitem{AFTD} AFTD, Open Problem 2920, December 2026 snapshot. \url{https://rainwangphy.github.io/aftd-platform/problems/#OP-2920}
 \end{thebibliography}
 
 \end{document}
