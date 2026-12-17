@@ -185,3 +185,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Sombor coindex, dichotomy counts, and enharmonic reflection, December 16
 
 [Three papers with verification packages](dec16-sombor-dichotomy-enharmonic/README.md)
+
+## Choice, balanced words and graphs, December 16
+
+[Six papers with verification packages](dec16-six-manuscripts/README.md)
