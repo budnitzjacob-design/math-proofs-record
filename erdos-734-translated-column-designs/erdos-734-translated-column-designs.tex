@@ -1,0 +1,151 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Translated Columns in Pairwise Balanced Designs}
+\author{Jacob Budnitz}
+\date{December 18, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\renewcommand{\@setdate}{\@date}
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+For Erdős Problem \#734 we record a pairwise balanced design on sixteen points with twelve blocks of each of sizes two, three and four. A difference test verifies the design and applies to arbitrary cyclic translated-column constructions. At the saturated multiplicity cap, any asymptotic family of such constructions must disagree with any choice of $q$ reference functions on at least a third of its entries, up to a vanishing error. The unrestricted existence problem remains open.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{An exact design on sixteen points}
+
+A proper pairwise balanced design covers each unordered point pair exactly once, with each block of size between two and one less than the number of points. Erdős Problem \#734 asks for such designs on all sufficiently large orders, with $O(\sqrt{n})$ blocks of each size \cite{problem}. Zribi develops a shifted-correlation approach over finite fields \cite[\S2]{zribi}. Here the points are $(x,y)$ for $x,y\in\mathbb Z/q$. Include each of the $q$ rows as a block. A column is a function $g$ on a subset of the rows of size at least two. Use all $q$ vertical translates of its graph as blocks.
+
+\begin{lemma}
+The construction is pairwise balanced exactly when, for each $x<x'$, the columns defined on both rows give every value of $g(x')-g(x)$ exactly once in $\mathbb Z/q$.
+\end{lemma}
+\begin{proof}
+A same-row pair belongs to the row block only. For a pair on rows $x,x'$, its second-coordinate difference determines the column. The first point then determines the unique shift.
+\end{proof}
+
+Zribi reports small exact characteristic-two cases \cite[\S5.1]{zribi}. The eight columns below give a design using the cyclic group of order four. A dash indicates an omitted row.
+\[
+\begin{array}{c|cccccccc}
+x&1&2&3&4&5&6&7&8\\\hline
+0&0&0&0&0&0&-&-&-\\
+1&0&1&2&3&-&0&0&-\\
+2&0&2&1&-&3&2&-&0\\
+3&0&3&-&2&1&-&1&3
+\end{array}
+\]
+The columns yield $32$ graph blocks, and the rows supply four more. For each of the six row pairs, the differences are a permutation of $0,1,2,3$. The replay also expands the blocks and counts each of the $120$ point pairs directly. The histogram is twelve blocks apiece of sizes two, three and four.
+
+\newpage
+\section{A limitation of the saturated translated model}
+
+Suppose a translated-column design on $q^2$ points has at most $3q$ blocks of each size. There are at most three columns per size and at most two full columns, since the $q$ rows already contribute blocks of size $q$. Each column on $k$ rows covers one difference for each of $\binom{k}{2}$ row pairs. The total required number of row-pair differences equals the total capacity:
+\[
+q\binom q2=2\binom q2+3\sum_{k=2}^{q-1}\binom k2 .
+\]
+Consequently all the column caps are attained. The number of column entries is $T=2q+3\sum_{k=2}^{q-1}k=(3q^2+q-6)/2$.
+
+\begin{proposition}
+Given any $q$ reference functions defined on all rows, assign each column to any one reference and shift its values by an arbitrary constant. At most $q^2+O(q^{3/2})$ column entries can agree with their assigned references. Thus at least a fraction $1/3-o(1)$ of the entries disagree as $q$ tends to infinity.
+\end{proposition}
+\begin{proof}
+For one reference, suppose it serves $b$ columns. Their sets of agreement rows meet pairwise in at most one row. Two shared agreement rows would force the same difference in two columns. The shifts cancel in that difference.
+
+Let $L$ be the total size of these agreement sets, counted with multiplicity. If $r_x$ counts agreements in row $x$, then $\sum_x r_x=L$ and $\sum_x r_x(r_x-1)\le b(b-1)$. Cauchy--Schwarz gives $L^2/q\le L+b(b-1)$, hence $L\le q+b\sqrt q$. Summing over the $q$ references and using at most $3q$ columns gives the claimed agreement bound. Divide by $T$ to obtain the mismatch proportion.
+\end{proof}
+This argument constrains designs obtained by changing a small fraction of entries in $q$ common reference functions. The original question allows other multiplicity constants and designs outside the translated model. Koch gives separate obstructions using global symmetry and the replication matrix \cite[Theorem~8]{koch}.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the work and requested reproducible construction checks. Google Gemini investigated the translated-column model and its finite constraints. OpenAI Codex generated and verified the finite design, developed the agreement bound from the pair-difference condition and prepared this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{problem} T.~F. Bloom, \href{https://www.erdosproblems.com/734}{\emph{Erdős Problem \#734}}, catalogue.
+\bibitem{zribi} M.~Zribi, \href{https://drive.google.com/file/d/1dp5tbTjJR3t1jdvDUO90U3gxZp2nxySe/view}{\emph{Erdos Problem 734: Conditional Reduction, Obstructions, and Current Finite-Field Target}}, 2026.
+\bibitem{koch} B.~L. Koch, \emph{Block sizes and pair coverage in Erdős Problem 734}, \href{https://doi.org/10.5281/zenodo.25134586}{Zenodo}, 2026.
+\end{thebibliography}
+\end{document}
