@@ -1,0 +1,242 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\hypersetup{pdftitle={Thresholds for a Modular Intersection Bound},pdfauthor={Jacob Budnitz}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title[Thresholds for a modular intersection bound]{\LARGE\bfseries Thresholds for a\\Modular Intersection Bound}
+\author{Jacob Budnitz}
+\date{December 18, 2026}
+\makeatletter
+\renewcommand{\@setdate}{\@date}
+\makeatother
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Heged\H{u}s conjectured an upper bound on the cardinality of a set
+system with restricted intersection sizes modulo a prime power.
+When all members have the same size residue modulo \(q\), we show
+that the bound holds universally exactly when the ground set has
+at least \(2q-3\) elements. We also determine the thresholds for
+two and three allowed size residues modulo four.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{The thresholds}
+
+Let \(q=p^\alpha\) be a prime power, \(k\ge2\), and
+\(L\) a nonempty proper subset of \(\{0,\ldots,q-1\}\).
+For a family \(\mathcal F\subseteq 2^{[n]}\), suppose that
+\(|F|\bmod q\notin L\) for every member \(F\), while each intersection of
+\(k\) distinct members has size residue in \(L\). If at most \(t\)
+residues occur among the individual set sizes, Heged\H{u}s
+\cite[Conjecture~1]{H} proposed the bound
+\begin{equation}\label{bound}
+ |\mathcal F|\le (k-1)\sum_{j=q-t}^{q-1}\binom nj.
+\end{equation}
+We put \(\binom nj=0\) for \(j>n\).
+
+\begin{theorem}
+For every prime power \(q\), the bound \eqref{bound} with \(t=1\)
+holds for all \(k\) and \(L\) exactly when \(n\ge2q-3\), among
+positive ground-set sizes. For \(q=4\), the corresponding
+thresholds are \(n\ge3\) for \(t=2\) and \(n\ge1\) for \(t=3\).
+Each failure below a threshold occurs already with \(k=2\).
+\end{theorem}
+
+\section{Reduction to a restriction rank}
+
+Let \(R\) be the set of size residues occurring in \(\mathcal F\).
+Write \(d_R\) for the dimension over \(\mathbb F_p\) of the
+restrictions of multilinear polynomials of degree at most
+\(q-1\) to Boolean vectors with weight residue in \(R\).
+We use the block selection from \cite[proof of Theorem~1.6]{H}
+to obtain \(|\mathcal F|\le(k-1)d_R\).
+
+Choose a first unused set \(X_i\) and repeatedly enlarge its block
+by an unused set whenever the intersection still has size residue
+outside \(L\). Mark the block used and let \(Y_i\) be its final
+intersection. Each block has at most \(k-1\) members. The
+diagonal size \(|Y_i\cap X_i|=|Y_i|\) lies outside \(L\) modulo \(q\).
+For \(j>i\), the residue of \(|Y_i\cap X_j|\) lies in \(L\) by
+maximality of block \(i\).
+
+For \(s\ge0\), Lucas's theorem gives
+\(\binom{s+q-1-r}{q-1}\bmod p=\mathbf 1_{s\equiv r\pmod q}\)
+when \(0\le r<q\). On a Boolean vector \(x\) of a set \(X\),
+take \(s=|Y_i\cap X|\) and sum these indicators over \(r\notin L\).
+Vandermonde's identity expands each binomial into terms
+\(\binom{s}{h}\), which are elementary symmetric polynomials in the
+coordinates of \(Y_i\). Thus the sum is a multilinear polynomial
+of degree at most \(q-1\). Evaluation on the vectors of the
+\(X_j\) gives a triangular matrix with diagonal entries one.
+The number of blocks is at most \(d_R\), as required.
+
+A second bound will handle small \(n\). Any chain in the Boolean
+lattice contains at most \(k-1\) members of \(\mathcal F\), since the
+intersection of \(k\) sets in a chain is the smallest of them.
+Averaging the number of members on a uniformly random maximal
+chain therefore gives
+\[
+ \sum_{F\in\mathcal F}\binom n{|F|}^{-1}\le k-1,
+ \qquad
+ |\mathcal F|\le (k-1)\binom n{\lfloor n/2\rfloor}.
+\]
+
+\section{One residue for a prime power}
+
+When \(R\) is a singleton and \(n\ge2q-2\), the inclusion-matrix
+rank theorem of Heged\H{u}s and R\'onyai
+\cite[Theorems~1.3 and~3.2]{HR} gives \(d_R\le\binom n{q-1}\).
+Indeed, the columns of their inclusion matrix are the evaluations
+of the squarefree monomials through degree \(q-1\).
+If \(n=2q-3\), rank \(q-1\) is central, so the chain bound gives
+the same conclusion.
+
+For \(1\le n\le2q-4\), put \(r=\max(1,\lfloor n/2\rfloor)\)
+and take \(\mathcal F=\binom{[n]}r\) with \(L=\{0,\ldots,r-1\}\)
+and \(k=2\). Here \(r<q\) and distinct members meet in fewer than
+\(r\) elements. The family has \(\binom nr>\binom n{q-1}\)
+members, since \(q-1\) is beyond the central ranks. For \(n=1\)
+the family is a singleton and the right-hand side is zero.
+
+\section{Two and three residues modulo four}
+
+For the two-residue bound at \(n\ge4\), enlarge \(R\) to a pair
+if necessary. The two low bits of the weight on the Boolean
+cube are \(e_1(x)\) and \(e_2(x)\) over \(\mathbb F_2\), where
+\(e_i\) is the \(i\)th elementary symmetric polynomial. The pair
+of allowed residues is an affine line in these bits. If \(e_1\)
+is constant on the line, eliminate \(x_n\) by a linear substitution.
+Multilinear reduction after substitution preserves the degree
+bound. The dimension is at most
+\(\sum_{j=0}^3\binom{n-1}j=\binom n3+n\le\binom n3+\binom n2\).
+
+\newpage
+Otherwise the line gives a relation \(P=e_2+b e_1+c=0\).
+In the Boolean polynomial ring, \(P\) and the \(x_iP\) are
+\(n+1\) independent polynomials of degree at most three. In a linear
+combination, the cubic coefficient on a triple \(i,j,h\) is
+\(a_i+a_j+a_h\) if the coefficients on the multiples are \(a_i\).
+Comparing triples with a common pair forces all \(a_i\) equal,
+since \(n\ge4\), and the sum on any triple forces their common value
+to be zero. The coefficient of \(P\) then vanishes as well.
+These relations lie in the kernel of restriction, so
+\(d_R\le\sum_{j=0}^3\binom nj-(n+1)=\binom n2+\binom n3\).
+At \(n=3\) the chain bound gives the smaller coefficient \(3\).
+At \(n=1,2\) all singletons give a counterexample with \(L=\{0\}\)
+and \(k=2\).
+
+For \(t=3\) and \(n\ge3\), a missing residue provides a nonzero
+cubic indicator, by the Lucas formula above, which vanishes on
+the allowed vectors. This reduces the dimension bound by one,
+giving \(d_R\le\sum_{j=1}^3\binom nj\). For \(n=1,2\) that
+sum is at least the central binomial coefficient, so the
+chain bound applies.
+
+\section{Contributions and use of artificial intelligence}
+
+Jacob Budnitz directed the recovery, review and publication of the
+result and set the standards for verification and attribution.
+Gemini recovered the small-ground-set obstruction from the earlier
+work. Codex connected the block argument to the earlier
+inclusion-matrix rank theorem, derived and checked the
+modulus-four bounds, ran the companion rank checks and prepared the
+manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{H}
+G.~Heged\H{u}s, \emph{New upper bounds for the size of set systems with
+restricted intersections modulo prime powers}, 2025,
+\href{https://arxiv.org/abs/2501.02925v1}{arXiv:2501.02925v1}.
+
+\bibitem{HR}
+G.~Heged\H{u}s and L.~R\'onyai, \emph{Standard monomials for \(q\)-uniform
+families and a conjecture of Babai and Frankl}, Cent. Eur. J. Math.
+\textbf{1} (2003), 198--207, \href{https://doi.org/10.2478/BF02476008}{doi:10.2478/BF02476008}.
+\end{thebibliography}
+\end{document}
