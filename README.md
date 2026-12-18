@@ -4,6 +4,8 @@ The [public manuscript archive](public-archive/README.md) mirrors 105 published 
 
 ## Standalone packages
 
+- [Luminal Lean audit bridges](luminal-lean-audit-bridges-2026-12-18/README.md)
+
 - [Luminal expanded knot Lean supplements](luminal-lean-knot-bridges-2026-12-18/README.md)
 
 - [Luminal Lean coverage audit repairs](luminal-lean-coverage-audit-repairs-2026-12-18/README.md)
