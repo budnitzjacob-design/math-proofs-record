@@ -701,3 +701,9 @@ dbd5ea23fea21ca73082e40ea438a376bc784b5230d290cf046c694ec369c639  one-leak-forci
 bf9bad382931bf2753551bcf7478642f4f4c489f41115fba79e5dcdf9b205e49  one-leak-forcing-across-three-complete-layers/one-leak-forcing-across-three-complete-layers.pdf
 bd883f25eb1deb2c625673ea5e5db0034cc6a9ba4333fe00e50f6903feaf1aec  one-leak-forcing-across-three-complete-layers/one-leak-forcing-across-three-complete-layers.tex
 0ee5bdd32fa5a17669b6a04a0e6676e177ecb8dbb6cfe172412a43f79beffee5  one-leak-forcing-across-three-complete-layers/SHA256SUMS
+81e3faecd9e95016cc0a8b3fd5457deca447fb8d296c90f42d3dd91ea2e30114  a-convexity-gap-for-forbidden-boolean-posets/README.md
+4c9bf6bdf7fa03bd735962bc930da64397ea91f31db08b09a6c7bf4f4bb68852  a-convexity-gap-for-forbidden-boolean-posets/a-convexity-gap-for-forbidden-boolean-posets-audit.txt
+8ff5f952401a512923977ed3d2ecf7a7dc8bf58c35274281473caaed2c89e105  a-convexity-gap-for-forbidden-boolean-posets/a-convexity-gap-for-forbidden-boolean-posets-verification.zip
+2342d3154bfa7f00038941480d2c8e5aa9956fb34058436a7bfa02ea7cda0d9c  a-convexity-gap-for-forbidden-boolean-posets/a-convexity-gap-for-forbidden-boolean-posets.pdf
+b7879905e751e0f692910ec0892487a2e0bd771d4e4428faad763a9b0c3178e6  a-convexity-gap-for-forbidden-boolean-posets/a-convexity-gap-for-forbidden-boolean-posets.tex
+b93b5677c6d971c5d3ac858df343d24f8be80e186102ffb579d1d166458d4441  a-convexity-gap-for-forbidden-boolean-posets/SHA256SUMS

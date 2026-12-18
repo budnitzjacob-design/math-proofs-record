@@ -1,0 +1,232 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\hypersetup{pdftitle={A Convexity Gap for Forbidden Boolean Posets},pdfauthor={Jacob Budnitz}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title[Convexity gap for forbidden Boolean posets]{\LARGE\bfseries A Convexity Gap for\\Forbidden Boolean Posets}
+\author{Jacob Budnitz}
+\date{December 18, 2026}
+\makeatletter
+\renewcommand{\@setdate}{\@date}
+\makeatother
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Patkós asks whether imposing order convexity can reduce the extremal
+size of a family that avoids all posets obtained by removing a maximal
+or minimal element from a fixed poset. We prove a constant-factor
+gap using the disjoint union of any fixed number of at least two
+Boolean posets of the same dimension \(d\geq2\). The convex extremal
+size has leading coefficient \(d\) in units of the middle binomial
+coefficient. The unrestricted size has a strictly larger lower bound
+from existing constructions for a single forbidden Boolean poset.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{The forbidden family}
+Let \(B_d=(2^{[d]},\subseteq)\). A weak copy of a poset preserves
+order under an injective map, allowing extra inclusions. A family is
+convex if it contains every set between two comparable members.
+For a collection \(\mathcal{Q}\) of posets let \(\mathrm{La}(n,\mathcal{Q})\)
+and \(\mathrm{La}_{\mathrm{con}}(n,\mathcal{Q})\) denote the maximum sizes of
+an unrestricted and a convex family in \(2^{[n]}\) avoiding all weak
+copies of members of \(\mathcal{Q}\), respectively. Forbidding a single
+poset needs no braces. Let \(\mathcal{P}^{-}(P)\) consist of the posets
+formed by deleting one maximal or minimal element from \(P\).
+Patkós asks if the two maxima for \(\mathcal{P}^{-}(P)\) can differ
+by a fixed positive proportion \cite[Problem 1.4]{patkos}.
+
+\begin{theorem}\label{thm:main}
+Fix integers \(d\geq1\) and \(r\geq2\), and let \(P\) be the disjoint
+union of \(r\) copies of \(B_d\). Then
+\[
+\mathrm{La}_{\mathrm{con}}(n,\mathcal{P}^{-}(P))
+  =(d+o(1))\binom{n}{\lfloor n/2\rfloor}.
+\]
+If \(d\geq2\), then for some \(\varepsilon>0\) and every sufficiently
+large \(n\), the unrestricted maximum is at least \(1+\varepsilon\)
+times the convex maximum. For \(d=2\), one may take \(\varepsilon=1/20\).
+\end{theorem}
+
+\section{The convex maximum}
+Put \(M_n=\binom{n}{\lfloor n/2\rfloor}\).
+Every member of \(\mathcal{P}^{-}(P)\) contains a full \(B_d\), and
+every such member is a subposet of \(P\). Hence
+\[
+\mathrm{La}(n,B_d)\leq\mathrm{La}(n,\mathcal{P}^{-}(P)),
+\qquad
+\mathrm{La}_{\mathrm{con}}(n,\mathcal{P}^{-}(P))
+\leq\mathrm{La}_{\mathrm{con}}(n,P).
+\]
+The union of \(d\) consecutive middle layers is convex and cannot
+contain the \((d+1)\)-element chain of \(B_d\). This proves the
+convex lower bound \((d+o(1))M_n\).
+
+For the upper bound, let \(\mathcal{F}\) be convex and weak
+\(P\)-free. Ignore sets with size outside \([n/4,3n/4]\):
+their total number is \(o(M_n)\). For example, if \(X\) is the size
+of a uniformly random subset of \([n]\), Markov's inequality gives
+\(\Pr(X\leq n/4)\leq 2^{n/4}(3/4)^n\) by using \(2^{-X}\).
+Use complementation for the upper tail and \(M_n\geq 2^n/(n+1)\).
+The remaining family \(\mathcal{F}_0\) is still convex.
+
+Take a maximal collection of pairwise vertex-disjoint weak copies
+of \(B_d\) in \(\mathcal{F}_0\), and let \(J\) be their union of
+sets. There are at most \(r-1\) copies, since \(r\) disjoint weak
+copies yield a weak copy of \(P\). Every dimension-\(d\) Boolean
+interval contained in \(\mathcal{F}_0\) meets \(J\), by maximality.
+
+Consider a uniformly random maximal chain \(\mathcal{C}\) in
+\(2^{[n]}\). If \(\mathcal{C}\) meets \(\mathcal{F}_0\) more than \(d\)
+times, convexity gives consecutive sets on the chain with endpoints
+\(L\subset U\) differing by exactly \(d\) elements. The entire interval
+\([L,U]\) is in \(\mathcal{F}_0\), so some \(T\in J\) lies in it.
+Consequently the chain passes through a subset \(L\) of \(T\) with
+\(|T\setminus L|\leq d\).
+
+There are at most
+\((r-1)2^d\sum_{j=0}^{d}\binom{n}{j}=O(n^d)\)
+possible such \(L\) in the central ranks. The probability that a
+uniform maximal chain contains a given set of size \(s\) is
+\(\binom{n}{s}^{-1}\). For \(n/4\leq s\leq3n/4\) that probability is
+at most \(2^{-\lfloor n/4\rfloor}\), since
+\(\binom{n}{\lfloor n/4\rfloor}\geq(n/\lfloor n/4\rfloor)^{\lfloor n/4\rfloor}\).
+The exceptional event has exponentially small probability and at most
+\(n+1\) intersections, so
+\[
+\frac{|\mathcal{F}_0|}{M_n}
+\leq \sum_{S\in\mathcal{F}_0}\binom{n}{|S|}^{-1}
+=\mathbb{E}|\mathcal{C}\cap\mathcal{F}_0|
+\leq d+o(1).
+\]
+Adding back the discarded ranks proves the convex asymptotic.
+
+\section{The gap}
+For all sufficiently large \(n\), \(\mathrm{La}(n,B_d)\geq(d+\delta_d)M_n\)
+for some \(\delta_d>0\). For \(d=2\) use Tompkins
+\cite[Theorem 1]{tompkins}. For \(d=3\), Patkós's weak \(D_6\)-free
+construction suffices \cite[Theorem 3]{bthree}: the poset \(D_6\) has six
+middle elements which map to all six intermediate elements of \(B_3\),
+giving a weak embedding. For \(d\geq4\), Ellis, Ivan and Leader
+\cite[Section 1]{ellis} use \(d+1\) ranks with a daisy-free middle
+rank. A weak \(B_d\) on \(d+1\) ranks must fill a dimension-\(d\)
+interval. At its middle rank, fix the stem and choose exactly two
+points from four free coordinates to obtain a forbidden daisy.
+
+The ratio is therefore bounded away from one. For \(d=2\), Tompkins's
+limiting lower coefficient is \(2+(29/135)\prod_{i\geq1}(1-4^{-i})\).
+Since the product is at least \(1-\sum_{i\geq1}4^{-i}=2/3\),
+the coefficient exceeds \(2.10\). The ratio is eventually at least
+\(21/20\), completing \resultref{Theorem}{thm:main}.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the review of unpublished Gemini research
+and set the verification and publication standards. Google Gemini
+suggested disjoint unions of Boolean posets and a chain-averaging
+proof of the convex bound. OpenAI Codex checked the weak embedding
+conditions, extended the argument to every fixed number of copies,
+verified the dimension-three transfer, audited the prior literature,
+and prepared the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{patkos}
+B. Patkós, \emph{Anti-Ramsey forbidden poset problems},
+Discrete Appl. Math. 393 (2026), 111--120.
+\href{https://arxiv.org/abs/2603.10610v3}{arXiv:2603.10610v3}.
+\bibitem{tompkins}
+C. Tompkins, \emph{An improved lower bound for diamond-free families},
+\href{https://arxiv.org/abs/2607.09497}{arXiv:2607.09497}, 2026.
+\bibitem{bthree}
+B. Patkós, \emph{On the maximum size of \(B_3\)-free and \(D_s\)-free families},
+\href{https://arxiv.org/abs/2607.11753v4}{arXiv:2607.11753v4}, 2026.
+\bibitem{ellis}
+D. Ellis, M.-R. Ivan, and I. Leader,
+\emph{Turán densities for daisies and hypercubes},
+\href{https://arxiv.org/abs/2401.16289v2}{arXiv:2401.16289v2}, 2024.
+\end{thebibliography}
+\end{document}

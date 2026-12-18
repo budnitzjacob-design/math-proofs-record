@@ -4,6 +4,8 @@ The [public manuscript archive](public-archive/README.md) mirrors 105 published 
 
 ## Standalone packages
 
+- [A Convexity Gap for Forbidden Boolean Posets](a-convexity-gap-for-forbidden-boolean-posets/README.md)
+
 - [One-Leak Forcing Across Three Complete Layers](one-leak-forcing-across-three-complete-layers/README.md)
 
 - [The Twelve-Row Qualitative Independence Core via Steiner Systems](the-twelve-row-uniform-qualitative-independence-hypergraph/README.md)
