@@ -221,3 +221,5 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 ## Graph and language priority review, December 16
 
 [Fourteen assessments and independent finite checks](dec16-priority-comparison/README.md)
+
+- [Joós’s Crosspolytope Covering Conjecture](joos-crosspolytope-covering-conjecture/)
