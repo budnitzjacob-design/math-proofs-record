@@ -832,3 +832,7 @@ bbd4cacc6eed9f16a6f2d5a98b3052e648c22134b980f4a10340272d9e13788c  erdos-470-prim
 855118cf7978aa095887f90687a7079ab855714e3d8cfe30e9e5b2f74057b473  erdos-470-primitive-weird-divisor-sum-intervals/erdos-470-primitive-weird-divisor-sum-intervals-verification.zip
 6ffee567e4e2e8dc743c17fe320b9c042cb4dabc9a07b8161ca4fdcc516d502c  erdos-470-primitive-weird-divisor-sum-intervals/erdos-470-primitive-weird-divisor-sum-intervals-audit.txt
 db4fb40f287fb26283d67d598cbc9573b4f5af14cdfae08a685938e3081ea728  erdos-470-primitive-weird-divisor-sum-intervals/erdos-470-primitive-weird-divisor-sum-intervals.tex
+c9c01d798d2f4d65e003a60792d8e296dc46681a4205cf45a3457bfb46059a67  least-squares-sign-approximation/least-squares-sign-approximation.pdf
+4d1737c7969370fbf28219c03035e859dfb6300589444e0aa8adafa6ee75ada2  least-squares-sign-approximation/least-squares-sign-approximation-verification.zip
+21f1d624648fae591ea766d599c5828aeda1d5a1faf004954e5ff4c9258a54e3  least-squares-sign-approximation/least-squares-sign-approximation-audit.txt
+792c7b5b0668d474c30245c861e6b5c560a3a12c9ff9df7848e7011a736baf41  least-squares-sign-approximation/least-squares-sign-approximation.tex

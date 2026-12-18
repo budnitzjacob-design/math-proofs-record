@@ -273,3 +273,5 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 - [Five Integers with Four Common Factor Differences](erdos-885-five-integers-four-factor-differences/)
 
 - [Six Primitive Weird Numbers from a Divisor-Sum Gap](erdos-470-primitive-weird-divisor-sum-intervals/)
+
+- [Least-Squares Sign Approximation with Two Matrix Products](least-squares-sign-approximation/)
