@@ -269,3 +269,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 - [Digit Tiles with Boundary Dimension Approaching One in Every Base](digit-tile-boundary-dimensions-in-fixed-bases/)
 
 - [An Auction Without a Convex Potential](an-auction-without-a-convex-potential/)
+
+- [Five Integers with Four Common Factor Differences](erdos-885-five-integers-four-factor-differences/)
+
+- [Six Primitive Weird Numbers from a Divisor-Sum Gap](erdos-470-primitive-weird-divisor-sum-intervals/)

@@ -1,0 +1,160 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,tikz}
+\emergencystretch=1em
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Six Primitive Weird Numbers\\from a Divisor-Sum Gap}
+\author{Jacob Budnitz}
+\date{December 18, 2026}
+\makeatletter
+\renewcommand{\@setdate}{\@date}
+\makeatother
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We certify six prime-search intervals in which every prime $p$ produces a primitive weird integer of the form $2^kabc p$. The intervals use a gap in the subset sums of divisors of $2^kabc$ above the prime $c$. Four have integer length greater than $p^{21/40}$ at the displayed prime, and the largest has length $42{,}846{,}184{,}007{,}732{,}925$. These are finite results for the even-number part of Erd\H{o}s Problem~\#470.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{A divisor-sum interval}
+Write $\sigma(n)$ for the sum of all positive divisors. An integer $n$ is weird if $\sigma(n)>2n$ and $n$ is not the sum of a subset of its proper divisors. It is primitive weird if it has no weird proper divisor. Erd\H{o}s Problem~\#470~\cite{catalog} asks whether there is an odd weird number and whether there are infinitely many primitive weird numbers. Melfi~\cite{melfi} proves infinitude conditional on a prime-gap hypothesis. Amato, Hasler, Melfi and Parton~\cite[Theorem~3.1]{amato} use gaps in divisor subset sums to verify primitive weirdness. We give an explicit gap and certify six intervals.
+
+\begin{theorem}\label{thm:gap}
+Let $k\ge1$ and $a<b<c$ be distinct odd primes. Set
+\[
+ T=2^kabc,\quad S=2^{k+1}-1,\quad d=2T-\sigma(T),\quad
+ L=\sigma(2^kab)+Sc+1,\quad H=ac-1.
+\]
+Assume $d>0$ and $0<L\le H$. Put
+\[
+ A=\max\!\left(H+1,\left\lceil\frac{\sigma(T)-H}{d}\right\rceil\right),
+ \qquad B=\left\lfloor\frac{\sigma(T)-L}{d}\right\rfloor .
+\]
+Assume $A\le B$ and $\sigma(T/q)(A+1)<2(T/q)A$ for each $q\in\{2,a,b,c\}$. Then $Tp$ is primitive weird for every prime $p>c$ in $[A,B]$.
+\end{theorem}
+\begin{proof}
+The sum of all divisors of $T$ that are not multiples of $c$ is $\sigma(2^kab)$. The multiples of $c$ smaller than $ac$ are powers of two times $c$, and their sum is at most $Sc$. Consequently every divisor subset sum avoiding divisors at least $ac$ is strictly below $L$, and including one of those divisors makes the sum exceed $H$.
+
+For $A\le p\le B$, the abundance of $Tp$ is $\sigma(T)-dp\in[L,H]$. Since $p>H$, no divisor divisible by $p$ can contribute to a subset sum in this gap. The remaining divisors are those of $T$. Thus the abundance is positive and is not a subset sum of proper divisors of $Tp$. Taking complements within the proper divisors makes representability of the abundance equivalent to representability of $Tp$.
+
+The maximal proper divisor $T$ is deficient. For each other maximal proper divisor $p(T/q)$, its divisor-sum ratio is $\sigma(T/q)/(T/q)$ times $1+1/p$, which decreases with $p$. The hypothesis at $A$ proves that each such divisor is deficient. The divisor-sum ratio is nondecreasing under divisibility by the prime-factor formula, so every proper divisor is deficient.
+\end{proof}
+
+\section{Exact inputs and certificates}
+Table~\ref{tab:inputs} gives a prime in each interval and its integer length $B-A+1$. The replay verifies the prime inputs using complete Lucas primality certificates. It computes the two interval endpoints and checks the four ratio inequalities at $A$ using integer arithmetic. For example at $k=2$, the gap in divisor sums is $[4{,}866,5{,}758]$, the prime interval is $[97{,}183,97{,}293]$, and $97{,}187$ gives abundance $5{,}720$.
+
+\begin{table}[ht]
+\centering
+\caption{Exhibited primes and interval sizes.}\label{tab:inputs}
+\small
+\begin{tabular}{@{}rlrr@{}}
+\toprule
+$k$ & $(a,b,c)$ & Prime $p$ & $B-A+1$\\
+\midrule
+2 & $(13,17,443)$ & $97187$ & $111$\\
+7 & $(293,1973,36997717)$ & $62219435280797$ & $14294574$\\
+8 & $(787,1459,36743461)$ & $225013322537041$ & $99513541$\\
+9 & $(1489,3271,311713219)$ & $24291275238847723$ & $2191733572$\\
+12 & $(15773,17041,78639599327)$ & $1352790805128628185767$ & $4640965104033$\\
+15 & $(71563,778027,228056867639297)$ & $26004967438213788027825788377$ & $42846184007732925$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the four rows $k\ge8$, the exact comparison $(B-A+1)^{40}>p^{21}$ holds. The exponent $21/40$ is the one in the prime-interval theorem of Baker, Harman and Pintz~\cite{bhp}. The table provides no infinite sequence of cores with a growing interval-length ratio, and the two questions in Problem~\#470 remain beyond the stated theorem.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the research and specified the verification and publication scope. Google Gemini supplied the six prime tuples and the divisor-sum gap. OpenAI Codex independently proved the finite prime-interval criterion, certified primality and the interval endpoints, compared earlier constructions, and prepared the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{catalog} T. F. Bloom, \href{https://www.erdosproblems.com/470}{Erd\H{o}s Problem~\#470}.
+\bibitem{melfi} G. Melfi, \emph{On the conditional infiniteness of primitive weird numbers}, J. Number Theory 147 (2015), 508--514. \href{https://doi.org/10.1016/j.jnt.2014.07.024}{DOI}.
+\bibitem{amato} G. Amato, M. Hasler, G. Melfi and M. Parton, \emph{Primitive weird numbers having more than three distinct prime factors}, \href{https://www.sci.unich.it/~amato/papers/matparma16.pdf}{author's copy}.
+\bibitem{bhp} R. C. Baker, G. Harman and J. Pintz, \emph{The difference between consecutive primes, II}, Proc. London Math. Soc. 83 (2001), 532--562. \href{https://doi.org/10.1112/plms/83.3.532}{DOI}.
+\end{thebibliography}
+\end{document}

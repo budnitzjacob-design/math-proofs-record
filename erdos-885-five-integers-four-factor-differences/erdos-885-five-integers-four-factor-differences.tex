@@ -1,0 +1,160 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,tikz}
+\emergencystretch=1em
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Five Integers with Four Common\\Factor Differences}
+\author{Jacob Budnitz}
+\date{December 18, 2026}
+\makeatletter
+\renewcommand{\@setdate}{\@date}
+\makeatother
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We give five distinct positive integers whose common factor differences are exactly four specified numbers. The same four differences occur together only in those five integers. A separate six-by-four rectangle of integer square sums admits no further integer row or column. Both maximality assertions follow by finite divisor enumeration with no bound on the size of a potential extension.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{Five integers with four common differences}
+A factor difference of $N>0$ is $|x-y|$ for positive integers $x,y$ with $xy=N$. Write $D(N)$ for the set of all these differences. Erd\H{o}s and Rosenfeld~\cite{er} asked (Problem~\#885~\cite{catalog}) whether for each $k$ there are $k$ distinct integers with at least $k$ common factor differences. Bremner~\cite{br} proved existence for $k=4$. Guillabert~\cite{crx} has reported an obstruction for sufficiently large $k$, which leaves the specific size-five question separate.
+
+\begin{theorem}\label{thm:five}
+The following five integers have exactly the four common factor differences shown below. They are also the only positive integers having all four of those differences.
+\[
+\begin{gathered}
+30{,}111{,}272{,}870{,}679,\;64{,}473{,}448{,}260{,}375,\\
+2{,}317{,}815{,}381{,}828{,}375,\;9{,}110{,}108{,}425{,}138{,}875,\\
+25{,}028{,}451{,}876{,}414{,}231;\\
+8{,}609{,}370,\;19{,}874{,}470,\;31{,}307{,}430,\;92{,}985{,}690.
+\end{gathered}
+\]
+\end{theorem}
+\begin{proof}
+The test $d\in D(N)$ is that $d^2+4N=t^2$ for a positive integer $t$. Equality modulo four gives equal parity, and $(t-d)/2,(t+d)/2$ are the positive factors. The supplied replay checks the twenty entries by multiplying these factors. It enumerates the divisors up to the square root of the first displayed integer, forms its full difference set, and tests those differences on the other four.
+
+For the reverse statement, fix the two smallest displayed differences $d_0<d_1$. Then $t_1^2-t_0^2=d_1^2-d_0^2$. Enumerate every positive factor pair $(u,v)$ of the right-hand side with $u\le v$ and $u\equiv v\pmod 2$. Set $t_0=(v-u)/2$, retain $N=(t_0^2-d_0^2)/4$ when it is a positive integer, and check all four differences. This returns precisely the five integers listed.
+\end{proof}
+
+The data come from three integers $20{,}054{,}581{,}624{,}000$, $56{,}627{,}120{,}088{,}000$, and $535{,}763{,}580{,}811{,}200$ sharing six differences with smallest difference $q=4{,}304{,}685$. Indeed, if $N_i$ share $q$ and $d_1,\ldots,d_s>q$, the $s$ integers $d_j^2-q^2$ share $2q$ and every $2\sqrt{q^2+4N_i}$. This follows because adding $(2q)^2$ or $4(q^2+4N_i)$ to $4(d_j^2-q^2)$ gives a square. This change of variables is obtained by shifting and transposing a square-sum rectangle.
+
+\section{A separate square-sum rectangle}
+In a square-sum rectangle, the row labels $a_i$ and column labels $b_j$ are distinct within their respective lists and all entries $a_i+b_j$ are integer squares. Choudhry~\cite{ch} discusses integer rectangles and normalization by translation. White~\cite{white} reports saturation checks for earlier rectangles, including a community list of 71 examples of size four by six. We present a specific second rectangle with its accompanying extension test.
+
+\begin{proposition}\label{prop:rectangle}
+The following row labels and column labels give a six-by-four square-sum rectangle with no additional integer row or column.
+\[
+\begin{array}{r@{\qquad}r}
+\text{Row labels} & \text{Column labels}\\
+3{,}645{,}140{,}625 & 0\\
+3{,}593{,}962{,}850{,}625 & 15{,}302{,}446{,}149{,}375\\
+85{,}239{,}887{,}177{,}025 & 27{,}754{,}121{,}481{,}471\\
+265{,}636{,}049{,}739{,}025 & 1{,}379{,}576{,}518{,}149{,}375\\
+1{,}685{,}314{,}735{,}182{,}225 & \\
+4{,}825{,}634{,}218{,}236{,}225 &
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+An integer square-root test checks all 24 sums. In particular the first row has roots $60{,}375$, $3{,}912{,}300$, $5{,}268{,}564$, and $37{,}142{,}700$. For each possible row label $x$, the roots of $x+b_0$ and $x+b_1$ differ in squares by $b_1-b_0$. The factor-pair enumeration of \resultref{Theorem}{thm:five} therefore lists all candidates. Test the remaining columns. Interchanging rows and columns lists all possible column labels, including potential negative labels. The two tests return exactly the displayed labels.
+\end{proof}
+
+The positive $b_j$ in \resultref{Proposition}{prop:rectangle} share the six factor differences $2\sqrt{a_i}$. The rectangle associated with \resultref{Theorem}{thm:five} instead has square labels $d^2$ and column labels $0,4N_1,\ldots,4N_5$. The size-five question would require five integers and five common differences.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the research and set the verification and publication scope. Google Gemini found the displayed witnesses and formalized the twenty factor-difference memberships. OpenAI Codex corrected the witness interpretation, compared earlier constructions, developed the independent integer extension checks for both arrays, and prepared the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{catalog} T. F. Bloom, \href{https://www.erdosproblems.com/885}{Erd\H{o}s Problem~\#885}.
+\bibitem{er} P. Erd\H{o}s and M. Rosenfeld, \emph{The factor-difference set of integers}, Acta Arith. 79 (1997), 353--359. \href{https://doi.org/10.4064/aa-79-4-353-359}{DOI}.
+\bibitem{br} A. Bremner, \emph{On a problem of Erd\H{o}s related to common factor differences}, Int. J. Number Theory 15 (2019), 1059--1068. \href{https://doi.org/10.1142/S1793042119500581}{DOI}.
+\bibitem{ch} A. Choudhry, \emph{Two sets of integers such that all elements of the sumset of the two sets are perfect squares}, \href{https://arxiv.org/abs/2508.07806}{arXiv:2508.07806}.
+\bibitem{white} P. White, \emph{Erd\H{o}s \#885: three near-miss families, exactly saturated}, \href{https://erdosproblemaday.com/day/885-factor-difference-k5}{research note}, 2026.
+\bibitem{crx} M. Guillabert, \emph{Erd\H{o}s problem 885}, \href{https://github.com/max-otc/crx-erdos-885/blob/ca54c7ea50fbadb27f6ada2d808367d736ee0b03/README.md}{CRX research report}, 2026.
+\end{thebibliography}
+\end{document}
