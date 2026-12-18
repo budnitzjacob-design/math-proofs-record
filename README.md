@@ -263,3 +263,9 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 - [Translated Columns in Pairwise Balanced Designs](erdos-734-translated-column-designs/)
 
 - [A One-Vertex Extension Obstruction in the Erdős Degree Game](one-vertex-extension-obstruction-erdos-degree-game/)
+
+- [Central Intervals in Repeated Sums of Cantor Sets](central-intervals-in-repeated-sums-of-cantor-sets/)
+
+- [Digit Tiles with Boundary Dimension Approaching One in Every Base](digit-tile-boundary-dimensions-in-fixed-bases/)
+
+- [An Auction Without a Convex Potential](an-auction-without-a-convex-potential/)

@@ -1,0 +1,202 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,tikz}
+\emergencystretch=1em
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Central Intervals in Repeated Sums\\of Cantor Sets}
+\author{Jacob Budnitz}
+\date{December 18, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\renewcommand{\@setdate}{\@date}
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+For every odd $p\ge5$ we construct a central Cantor set whose $p$-fold sum contains a neighborhood of its center while the next sum does not. For three summands we give a multigeometric example. The successful orders form two parity tails or the empty set, with a finite test for integer-base multigeometric sets. We also give two further witnesses for the failure of a central-interval condition on difference sets.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{Which orders contain the center?}
+Write $C$ for the subsums of a positive series $\sum x_i=1$ with $x_i>r_i=\sum_{j>i}x_j$ for every $i$. This construction takes two disjoint end intervals at each step, and the successive shifts in a central dissection yield the converse representation. Let $pC$ denote the sum of $p$ copies and put $P(C)=\{p\ge1:p/2\in\operatorname{int}(pC)\}$. Marchwicki's Remark 4.4 gives persistence under adding two summands. Question 4.8 asks about consecutive orders and the structure of $P(C)$~\cite{mar}. The earlier transition theorem of Marchwicki, Nowakowski and Prus-Wiśniowski governs the topological type of each $pC$~\cite[Theorem~4.16]{sums}.
+
+\begin{theorem}\label{thm:orders}
+Either $P(C)$ is empty or it consists of one infinite tail in each parity class. For fixed $p$, sort the distinct sums $\sum_{i\le n}a_i x_i$ with $0\le a_i\le p$ integral. Merge the closed intervals of length $pr_n$ starting at these sums. Let $b_n(p)$ be zero if $p/2$ is absent and otherwise its distance to the nearer end of its merged component. Then
+\[
+ p\in P(C)\quad\Longleftrightarrow\quad \inf_{n\ge1}b_n(p)>0.
+\]
+\end{theorem}
+\begin{proof}
+Adding $0+1$ preserves success two orders later. If any $pC$ contains an interval, symmetry supplies its reflection about $p/2$. Their sum contains a neighborhood of $p$. Adding sufficiently many copies of that neighborhood gives radius greater than $1/2$. One additional copy of $C$ contributes zero, so the next odd center also lies inside. This proves the parity assertion.
+
+The merged sets decrease to $pC$. Indeed every point retained at stage $n$ is within $pr_n$ of an actual prefix sum, and $pC$ is compact. Containment of a common closed neighborhood in all stages is exactly the positive infimum condition.
+\end{proof}
+
+\section{A terminating test for periodic blocks}
+The general connection between graph-directed compact sets and digit automata appears in Charlier, Leroy and Rigo~\cite{clr}. We use a carry test for a specific interval and a finite cutoff for the orders. For positive integers $w_1,\ldots,w_m$ and $N\ge2$, write $w=\sum w_i$, $\tau=w/(N-1)$ and $E$ for the subsums of blocks $N^{-j}(w_1,\ldots,w_m)$, $j\ge1$. Then $C=E/\tau$ is central if each weight exceeds the sum of the later weights in its block plus $\tau$. The digits of $pE$ are
+\[
+ \Sigma_p=\left\{\sum_i a_iw_i: a_i\in\{0,\ldots,p\}\right\}.
+\]
+For $Y=2(N-1)(pE-p\tau/2)$ the hull is $[-H,H]$ with $H=pw$ and the digits are $A=(N-1)(2\Sigma_p-H)$. Thus $NY=A+Y$.
+
+\begin{proposition}\label{prop:automaton}
+For these blocks the entire set $P(C)$ can be determined in finitely many steps.
+\end{proposition}
+\begin{proof}
+For $t\in[0,1)$ read its base-$N$ expansion using terminating expansions when possible. Start with $S=\{0\}$ and on each digit $r$ replace the current set by
+\[
+ \{Ni+r-a:i\in S,\ a\in A\}\cap\{-H,\ldots,H-1\}.
+\]
+For nonterminating, non-endpoint inputs the integers record possible residuals after dropping the known fractional tail. Indeed $N(i+t')-a=Ni+r-a+\{Nt'\}$ for a current fractional part $t'$ with first digit $r$. For an irrational input the fractional parts never vanish, so the integer range is exact. Survival at all depths is equivalent to membership by nested compact approximation, or by a finitely branching tree of compatible digits.
+
+From a given state every continuation survives exactly when the empty set is unreachable. A finite word reaching the empty set excludes every irrational in its cylinder. Conversely if all irrational inputs in an interval belong to $Y$, closedness includes the endpoints too. Symmetry now gives a central interval precisely when some initial run of zero digits reaches a state from which the empty set is unreachable. The orbit under zero and the reachability searches are finite.
+
+Finally, for $p$ with $p\tau$ at least the largest gap between consecutive digits of $\Sigma_p$, the first-stage intervals fill the hull and $pC=[0,p]$. It suffices to take $p\tau\ge\max_i w_i$, since incrementing the coefficients one at a time gives a path of digits from zero to $pw$ with at most that spacing. Test all smaller orders.
+\end{proof}
+
+\section{Two tests for explicit constructions}
+If $\Sigma_p$ covers all residues modulo $N$, integer translates of $pE$ cover the line. To see this start with $[0,p\tau]$, of length at least one since $pw\ge N-1$, and iterate $K\mapsto(\Sigma_p+K)/N$. If $Ny+z$ belongs to the old stage for some integer $z$, choose a digit congruent to $-z$ modulo $N$. This places an integer translate of $y$ in the next stage. Only finitely many translates can occur for a fixed $y$, so the assertion passes to the intersection. Baire's theorem gives nonempty interior. If a finite stage excludes every nonzero integer translate of an open interval $I$, then $\overline I\subseteq pE$.
+
+For $p=2s$, let $X=2sE-s\tau$ and $F=\Sigma_{2s}-sw$. Write $\delta$ for the least positive digit of $F$ and $\eta=\delta-s\tau$. If $\eta>0$, then $|Nx|<\eta$ forces the first digit to be zero for any $x\in X$. Consequently any open gap inside $(-\eta,\eta)$ yields gaps scaled by every $N^{-j}$. When $\delta>2s\tau$ the interval $(s\tau/N,\eta/N)$ is already such a gap.
+
+In the examples, a sum with interior and infinitely many gaps is a Cantorval by the achievement-set classification~\cite{mar}. A gap used below has endpoints in the set, or separates points of the set tending to the center. Finite sums are achievement sets by repeating each term, and $C-C=2C-1$ by symmetry.
+
+\newpage\section{Odd orders}
+Marchwicki's Theorem 4.6 and Proposition 4.7 already give the unrestricted three-summand example by adding a first dissection to the base-$64$ series with weights $(52,16,5)$~\cite{mar}. We extend that construction to every larger odd order and give a wholly periodic series for order three.
+
+\begin{theorem}\label{thm:odd}
+Every odd $p\ge3$ admits a central Cantor set with $p\in P(C)$ and $p+1\notin P(C)$. At $p=3$ one may take a multigeometric series.
+\end{theorem}
+\begin{proof}
+First let $p=2s-1$ with $s\ge3$. Take $N=8s^3$ and
+\[
+ (w_1,w_2,w_3)=(4s^3+4s^2+2s,\ 4s^2,\ 2s+1).
+\]
+Here $w=4s^3+8s^2+4s+1<N-1$ for $s\ge3$. Thus $\tau<1$ and the weight inequalities hold. With $m=2s$ we have $N=m^3$, $w_3\equiv1\bmod m$, $w_1/m\equiv1\bmod m$ and $w_2=m^2$. Match a target residue successively modulo $m,m^2,m^3$ using coefficients of $w_3,w_1,w_2$ in that order. Thus $pD$ has interior for $D=E/\tau$.
+
+In a nonzero signed sum with coefficients of absolute value at most $s$, the first nonzero term gives lower bounds $w_1-s(w_2+w_3)=2s^2+s$, $w_2-sw_3=2s^2-s$, or $w_3$. Hence $\delta=2s+1>2s\tau$ and $2sD$ has gaps approaching $s$.
+
+Since $D/N\subseteq D$, choose $u\in\operatorname{int}(pD)$ with $0<u<(s-1)/2$. Put $\lambda=1/(2(s-u))$ and $C=\lambda D\cup(1-\lambda+\lambda D)$. This adds a first central dissection, since $\lambda<1/(s+1)$. The translate $s(1-\lambda)+\lambda pD$ contains $p/2$ in its interior by the choice of $u$. Among the translates $j(1-\lambda)+\lambda\,2sD$, only $j=s$ can meet a small neighborhood of $s$, since $1-\lambda>s\lambda$. It inherits the gaps.
+
+For an explicit first dissection when $p=5$, take $u=36/37$, so $\lambda=37/150$. The weights are $(150,36,7)$ with $N=216$. The interval $[1389599,1389601]/1591000$ has midpoint $\tau u$. To check inclusion in $5E$, form all $216d+e$ with $d,e\in\Sigma_5$. For each nonzero integer $z$ between $-5$ and $5$, none of the intervals $216d+e+[0,5\tau]$ meets the open translated interval multiplied by $216^2$. Larger shifts miss the hull. The companion program performs these rational comparisons.
+
+At $p=3$ take weights $(146,48,16,5)$ and $N=182$, so $\tau=215/181$. The four weight inequalities hold directly. The $4^4$ coefficient tuples give 208 distinct digits for $\Sigma_3$, covering all residues. For
+\[
+ I=(58565,58825)/32942
+\]
+only shifts $\pm1$ could meet the hull apart from zero. For shift $+1$ a digit whose first-stage interval meets $I+1$ must satisfy $502<d<507$. None occurs, by listing $146a+48b+16c+5e$ for $0\le a,b,c,e\le3$. Symmetry excludes the other shift. Thus $3C$ contains $[901,905]/602$. The same enumeration with coefficients from $-2$ to $2$ gives $\delta=5>4\tau$ for $4E$, giving gaps arbitrarily close to the center. The largest gap in $\Sigma_5$ is five, below $5\tau$, hence $5C=[0,5]$.
+
+In both constructions $pC$ is itself a Cantorval. Otherwise it would be a finite union of nondegenerate intervals, since it has interior and no isolated points. Adding $C$ to each such interval gives only finitely many components, as each contains a translate of that interval. This contradicts the gaps in $(p+1)C$.
+\end{proof}
+
+\section{Small dissection gaps do not suffice}
+\begin{theorem}\label{thm:gap}
+For weights $(15,9,4)$ and $N=27$, the least dissection gap $m_n=\min_{i\le n}(x_i-r_i)$ satisfies $0<m_n<r_n$ at every step. Yet $C-C$ is a Cantorval with zero outside its interior. This gives another negative answer to Question 5.1 of~\cite{mar}.
+\end{theorem}
+\begin{proof}
+Here $\tau=14/13$. In block $j$ starting at $j=0$, in units $27^{-j}/378$, the three normalized terms are $195,117,52$, the tails $183,66,14$ and the gaps $12,51,38$. The running minimum is twelve in these units.
+
+The $27$ digits $15a+9b+4c$ for $0\le a,b,c\le2$ cover all residues modulo 27, first choosing $c$ modulo three, then $a$ and $b$. For $I=(431,455)/351$ only shift $-1$ needs checking, and $27(I-1)=(80/13,8)$. No digit lies strictly between four and eight. Thus $2E$ contains $\overline I$ and $C-C$ contains $[53,77]/378$.
+
+For $E-E$ the least positive digit is two and consecutive digits six and nine leave a gap $(92,103)/351$ at stage one. This is inside $(-12/13,12/13)$, so the gap test gives gaps $(92,103)/(14\cdot27^{j+1})$ in $C-C$ for all $j\ge0$. Their endpoints are realized using extremal tails and leading zeros. This proves the claim.
+\end{proof}
+
+The public formal proof~\cite{other} uses weights $(15,11)$ at base nine. The present examples use different digit sets and do not claim priority for the negative answer.
+
+A shorter companion to \resultref{Theorem}{thm:gap} uses $(8,5)$ and $N=7$. In units $7^{-j}/91$ the tails are $43,13$ and the gaps $5,17$. The digits of $2E$ cover all residues, while those of $E-E$ are $0,\pm3,\pm5,\pm8,\pm13$. Between the consecutive two-step digit sums $8$ and $13$ of the form $7d+e$ the residual radius $13/6$ leaves the gap $(61,65)/(6\cdot49)$. This lies inside the interval of radius $3-13/6$ required for propagation. Thus the normalized difference set has gaps $(61,65)/(13\cdot7^{j+2})$ for $j\ge0$ as well as interior.
+
+The accompanying program independently tests the intervals and the decision procedure of \resultref{Proposition}{prop:automaton}. For $(146,48,16,5)$ the first five outcomes are no, no, yes, no, yes. The Lean file checks arithmetic, residue and rational stage statements. The compactness and interior arguments are given here.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the review of previously unreported results, set the verification criteria and specified the presentation of proofs and evidence. Google Gemini found the explicit series and supplied the digit estimates and Lean certificates. OpenAI Codex derived the parity and stage criteria and the finite decision procedure, checked the examples, replayed Lean 4.36.0 and wrote this account.
+
+\begin{thebibliography}{9}
+\bibitem{mar} J. Marchwicki, \emph{Sum of two central Cantor sets which is a Cantorval with no interval in the middle}, \href{https://arxiv.org/abs/2612.25562v1}{arXiv:2612.25562v1}, Questions 4.8 and 5.1, 2026.
+\bibitem{sums} J. Marchwicki, P. Nowakowski and F. Prus-Wiśniowski, \href{https://arxiv.org/abs/2309.01589}{Algebraic sums of achievable sets involving Cantorvals}, 2023.
+\bibitem{clr} É. Charlier, J. Leroy and M. Rigo, \href{https://arxiv.org/abs/1310.0309}{An analogue of Cobham's theorem for graph directed iterated function systems}, Adv. Math. 280 (2015), 86--120.
+
+\bibitem{other} Trureturing, \href{https://github.com/the-omega-institute/trureturing/pull/45325}{Refutation of Marchwicki's centre-gap implication}, December 18, 2026.
+\end{thebibliography}
+\end{document}

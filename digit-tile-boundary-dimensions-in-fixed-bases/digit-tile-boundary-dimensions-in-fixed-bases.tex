@@ -1,0 +1,175 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,tikz}
+\emergencystretch=1em
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Digit Tiles with Boundary Dimension\\Approaching One in Every Base}
+\author{Jacob Budnitz}
+\date{December 18, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\renewcommand{\@setdate}{\@date}
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Moving the last digit of a standard alphabet out by a multiple of the base produces Cantorvals. We bound their boundary dimensions from both sides by counting signed displacement paths, obtaining convergence to one in each fixed base $Q\ge4$. The same bounds apply in base three, where convergence was established in earlier work.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{A fixed base and a growing digit}
+For integers $Q\ge3$ and $k\ge1$, put $M=Qk+Q-1$, $D=\{0,1,\ldots,Q-2,M\}$ and
+\[
+ T=\left\{\sum_{i\ge1}d_i Q^{-i}: d_i\in D\right\},
+ \qquad L=\lfloor M/(Q-1)\rfloor.
+\]
+The digits represent all residues modulo $Q$, their differences have greatest common divisor one, and they are not consecutive. By Theorems 1.1 and 2.4 of Frank et al.~\cite{frank}, $T$ is a Cantorval, is the closure of its interior, and tiles the line by integer translations with disjoint interiors. At $Q=3$ the tile in their Conjecture 1.2 is $T-1/2$, obtained by subtracting one from each digit. Trureturing proved this case using a quantitative absorption estimate and formalized the dimension argument~\cite{tru}. Keesling gave examples with boundary dimension close to the ambient dimension~\cite{kees}. Veerman's example with dimensions tending to one varies the base~\cite[Example~7.4]{veerman}. Here the base stays fixed as the last digit increases.
+
+\begin{theorem}\label{thm:bounds}
+For every integer $N\ge1$ satisfying $Q^N\le M-L$,
+\[
+ 1-\frac{\log(Q/2)}{N\log Q}
+ \ \le\ \dim_H\partial T\
+ \le\ \frac{\log(Q^L-1)}{L\log Q}<1.
+\]
+The upper bound always holds, also with the exponent $L$ replaced throughout the upper bound by $J=1+\lceil\log_Q L\rceil$. In particular $\dim_H\partial T\to1$ as $k\to\infty$ at fixed $Q$.
+\end{theorem}
+
+\section{Why displacement paths compute dimension}
+Use signed states $s$ with $1\le |s|\le L$. A directed edge labeled $(d,e)\in D^2$ goes from $s$ to $Qs+d-e$ whenever the latter is a state. Zero is impossible here by uniqueness of residue representatives. Let $F$ count edges with rows indexed by sources, and put $\rho=\rho(F)$.
+
+\begin{lemma}\label{lem:dim}
+The Hausdorff dimension of the boundary is $\log_Q\rho$.
+\end{lemma}
+\begin{proof}
+The contact-matrix formula is classical~\cite{dkv}; here is a direct proof for the present integer digits.
+
+The boundary consists of the intersections $T\cap(T+s)$ for the indicated shifts, taken in union. Indeed these intersections lie on the boundary by density and disjointness of interiors. Every boundary point is approached from outside $T$ and local finiteness gives a fixed other translate containing a subsequence. The diameter bound limits the shifts.
+
+Two expansions with difference $s$ determine a path by stripping off their first digits $e,d$ and continuing on the residual difference. Conversely along any infinite path the bounded residual divided by $Q^j$ tends to zero. Thus the first expansion, with digits $e$, gives a point in the intersection. In particular the nonempty boundary gives an infinite path and $\rho\ge1$.
+
+Each path of length $j$ covers its continuations by an interval of length $Q^{-j}\operatorname{diam}T$. The number of paths is $O_\epsilon((\rho+\epsilon)^j)$ for every $\epsilon>0$ by the matrix power bound. This gives the upper estimate. For the reverse choose a strongly connected component of spectral radius $\rho$ and a positive right Perron vector $v$ there. From a fixed state use probability $v_t/(\rho v_s)$ for each individual edge from $s$ to $t$ in the component. The probabilities sum to one, and a length-$j$ path has mass at most a constant times $\rho^{-j}$ by telescoping.
+
+An interval of length $Q^{-j}$ meets only boundedly many possible first digit prefixes of length $j$, uniformly in $j$. Indeed after multiplication by $Q^j$ the prefix sums are integers and the residual lies in $[0,M/(Q-1)]$. Distinct prefixes have distinct integer sums, by reducing modulo $Q$ successively from the last digit. The same bound applies to the second expansion by translating the interval by the fixed initial shift. Each prefix pair determines its path. The projected mass of the interval is thus $O(\rho^{-j})$, which gives the lower estimate by the mass distribution principle.
+\end{proof}
+
+States with empty intersection have no path to an infinite path and induce an acyclic subgraph. Consequently deleting them removes only a nilpotent diagonal block. For example at $Q=4,k=5$, the shift $3$ has no successor, since every $|12+d-e|$ exceeds seven for $D=\{0,1,2,23\}$. It is essential to distinguish a candidate shift from an actual intersection.
+
+\section{Counting paths in reverse}
+For any integer $s$ in $[-L,L]$ and input $d\in D$, choose the unique $e\in D$ congruent to $s+d$ modulo $Q$. Put
+\[
+ U(s,d)=(s+d-e)/Q.
+\]
+This stays in the interval because $M+L<Q(L+1)$. Zero is absorbing. The transitions avoiding zero count precisely the edges of $F^{\mathsf T}$, exchanging the labels $d,e$ in the forward rule. Signs give identical counts by swapping the two digits in each valid pair. For positive $s$, absorption in one step means $s+d\in D$. Since $L+Q-2<M$, the row sum is $\min(Q,s+1)$.
+
+\begin{proof}[Proof of \resultref{Theorem}{thm:bounds}]
+For the upper bound choose $d=0$ if the residue of $s$ is at most $Q-2$, and $d=1$ otherwise. The two possible numerators are $s-(s\bmod Q)$ and $s+1$, respectively. Their absolute values are at most $|s|+Q-2<Q|s|$ for $s\ne0$. Within $L$ steps at least one word reaches zero. Thus every row sum of $(F^{\mathsf T})^L$ is at most $Q^L-1$.
+
+In fact the greedy step gives $|U(s,d)|\le\lceil |s|/Q\rceil$, since it rounds $s/Q$ to one of the neighboring integers. Iterating the ceiling bound gives magnitude at most one after $\lceil\log_Q L\rceil$ steps. Both $1$ and $-1$ reach zero on the next step. Thus the same row bound holds with $J$ in place of $L$. That last step matters. At $Q=3,k=1$ the state $2$ has all three successors nonzero even though $L=2<Q$.
+
+For the lower bound suppose a word of length $N$ takes $s$ to zero, with input and output digits $d_t,e_t$ in time order. Then
+\[
+ s+\sum_{t=0}^{N-1} Q^t(d_t-e_t)=0.
+\]
+Replace every occurrence of $M$ by zero. The modified left side is divisible by $M$ and has magnitude at most $L+Q^N-1<M$, so it is zero. The two strings of indicators of the digit $M$ therefore have identical base-$Q$ values. They coincide position by position.
+
+If $s$ has nonzero residue $r$, either input $M$ or $Q-1-r$ at the first step makes exactly one of the input and output equal to $M$. Both choices preclude absorption by time $N$, regardless of the suffix. If $Q$ divides $s$, every first digit gives $s/Q$ and all choices survive that step. Strip off such steps until the first nonzero residue or the end. At least $2Q^{N-1}$ words survive, even if every step was unrestricted.
+
+The spectral radius of a nonnegative matrix lies between its extreme row sums, by iterating the bounds on the all-ones vector. Apply this to the two powers and use \resultref{Lemma}{lem:dim}. Since $M-L\ge M/2$, the admissible $N$ tend to infinity with $k$.
+\end{proof}
+
+The accompanying Lean file checks the arithmetic of the displacement counts. The dimension argument above uses the tiling theorem, finite matrix theory and a measure on paths.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the review of previously unreported results, set the verification criteria and specified the presentation of proofs and evidence. Google Gemini proposed the digit family, survival estimates and Lean arithmetic proofs. OpenAI Codex checked the calculations, replayed Lean 4.36.0, derived the shorter upper-bound exponent and direct dimension argument, compared the base-three result and prepared the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{frank} N. P. Frank, J. Mazáč, M. Mei, P. Staynova and K. Yang, \emph{The Cantorval structure of digit tiles}, \href{https://arxiv.org/abs/2612.11349v1}{arXiv:2612.11349v1}, 2026.
+\bibitem{tru} Trureturing, \href{https://github.com/the-omega-institute/trureturing/issues/45267\#issuecomment-7826038192}{Base-three proof outline} and \href{https://github.com/the-omega-institute/trureturing/pull/45307}{formal proof}, December 2026.
+\bibitem{kees} J. Keesling, \href{https://doi.org/10.1016/S0166-8641(98)00031-5}{The boundaries of self-similar tiles in $\mathbb R^n$}, Topology Appl. 94 (1999), 195--205.
+\bibitem{dkv} P. Duvall, J. Keesling and A. Vince, \href{https://people.clas.ufl.edu/avince/files/HausdorffDim.pdf}{The Hausdorff dimension of the boundary of a self-similar tile}, J. London Math. Soc. 61 (2000), 748--760.
+\bibitem{veerman} J. J. P. Veerman, \href{https://arxiv.org/abs/math/9701215}{Hausdorff dimension of boundaries of self-affine tiles in $\mathbb R^n$}, Bol. Soc. Mat. Mex. 4 (1998), 1--24.
+\end{thebibliography}
+\end{document}
