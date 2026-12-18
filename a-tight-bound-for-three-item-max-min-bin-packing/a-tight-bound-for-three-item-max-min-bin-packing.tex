@@ -111,12 +111,13 @@ Each item has size in \((0,1]\), and each bin may contain at most
 three items with total size at most one. Write \(\operatorname{OPT}_3(I)\)
 for the minimum number of bins on input \(I\). We analyze
 \(\operatorname{MM}_3\), Algorithm~2 of Fujiwara, Atsumi and Yamamoto
-\cite{FAY}. In decreasing size order, the algorithm tries the
+\cite{FAY}. Their Table~2 and Theorem~8 give the upper factor
+\(3/2\) at cardinality three. In decreasing size order, the algorithm tries the
 largest remaining item for the current bin. If that item does not
 fit, it tries the smallest. It closes the bin when neither fits or
 the bin holds three items. Only one bin is open at a time.
 
-\begin{theorem}
+\begin{theorem}\label{thm:mm-three}
 For every input \(I\),
 \[
  \operatorname{MM}_3(I)\le \tfrac43\operatorname{OPT}_3(I)+1 .
@@ -233,15 +234,15 @@ Jacob Budnitz directed the recovery, review and publication of
 the result and set the standards for verification and attribution.
 Gemini proposed the two-regime weighting argument. Codex
 reconstructed and checked the proof, compared the exact algorithm
-and lower bound with the cited preprint, ran the finite replay and
-prepared the manuscript.
+and both prior bounds with the journal version, ran the finite replay
+and prepared the manuscript.
 
 \begin{thebibliography}{9}
 \bibitem{FAY}
 H.~Fujiwara, R.~Atsumi and H.~Yamamoto, \emph{Max-min and 1-bounded
-space algorithms for the bin packing problem},
-\href{https://arxiv.org/html/2508.18718v3}{arXiv:2508.18718v3},
-Algorithm~2 and Theorem~9. Journal version, Theor. Comput. Sci.
-(2026), \href{https://doi.org/10.1016/j.tcs.2026.116000}{doi:10.1016/j.tcs.2026.116000}.
+space algorithms for the bin packing problem}, Theor. Comput. Sci.
+\textbf{1077} (2026), 116000.
+\href{https://doi.org/10.1016/j.tcs.2026.116000}{doi:10.1016/j.tcs.2026.116000}.
+Algorithm~2, Table~2 and Theorems~8--9.
 \end{thebibliography}
 \end{document}
