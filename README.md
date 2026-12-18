@@ -4,6 +4,8 @@ The [public manuscript archive](public-archive/README.md) mirrors 105 published 
 
 ## Standalone packages
 
+- [Luminal Lean knot supplements](luminal-lean-knot-supplements-2026-12-18/README.md)
+
 - [Luminal Lean Batch 3](luminal-lean-batch-3-2026-12-18/README.md)
 
 - [Eight Luminal Lean supplements](luminal-lean-supplements-2026-12-18/README.md)
