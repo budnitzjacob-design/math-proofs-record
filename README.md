@@ -4,6 +4,8 @@ The [public manuscript archive](public-archive/README.md) mirrors 105 published 
 
 ## Standalone packages
 
+- [Eight Luminal Lean supplements](luminal-lean-supplements-2026-12-18/README.md)
+
 - [A Convexity Gap for Forbidden Boolean Posets](a-convexity-gap-for-forbidden-boolean-posets/README.md)
 
 - [One-Leak Forcing Across Three Complete Layers](one-leak-forcing-across-three-complete-layers/README.md)
