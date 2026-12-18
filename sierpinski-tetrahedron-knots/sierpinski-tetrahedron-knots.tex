@@ -1,0 +1,260 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip24\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries An Explicit \texorpdfstring{$8_{21}$}{8-21} Knot and Arborescent Links in the Sierpi\'nski Tetrahedron}
+\author{Jacob Budnitz}
+\date{}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We answer the named case in Malors Espinosa's Question~2 by exhibiting a 244-edge copy of the knot $8_{21}$ in the sixth finite Sierpi\'nski tetrahedron skeleton. Its eight-crossing projection agrees with the Knot Atlas planar diagram by cyclic relabeling. We give an inductive description of edge subsets forming links in a fixed skeleton and show how to realize every arborescent link, including the two-bridge and Montesinos families. The same construction realizes diagrams on the octahedral shadow $6^*$ with one vertex kept as a crossing and algebraic tangles at the other five vertices.
+\end{abstract}
+\maketitle
+\begingroup
+\renewcommand\thefootnote{}
+\footnotetext{December 18, 2026}
+\endgroup
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{Introduction}
+
+Write $ST_k$ for the edge graph after $k$ simultaneous corner subdivisions of a solid regular tetrahedron, starting with $ST_0=K_4$ in space. Each subdivision retains the four half-size tetrahedra at the corners. Edges of $ST_k$ survive in $ST_{k+1}$ as pairs of edges.
+
+Broden, Espinosa, Nazareth and Voth constructed every pretzel knot in a finite skeleton and gave a separate universality construction for the Menger sponge~\cite[Theorems A and B]{Broden}. Espinosa proved that a knot in a finite tetrahedron skeleton has spherewidth at most six, which excludes, for example, torus knots $T(p,q)$ with $\min(p,q)>9$~\cite[Theorems A and B]{Espinosa}. His Question~2 asks which types occur and singles out $8_{21}$. The explicit embedding below answers this named case. The family constructions give sufficient conditions for occurrence. A classification by ambient-isotopy type across all finite stages remains open.
+
+\section{The finite skeleton and its edge subsets}
+
+Use the tetrahedron with vertices
+\[
+v_0=(0,0,1),\qquad v_1=(1,1,1),\qquad
+v_2=(1,0,0),\qquad v_3=(0,1,0).
+\]
+In unscaled coordinates the four child maps are $p\mapsto (v_a+p)/2$. Scaled coordinates at level $k$ multiply by $2^k$. In these coordinates a copy of $ST_k$ in $ST_{k+1}$ is translated by $2^k v_a$, and its outer corners are translated copies of $2^k v_b$. Thus a level-$k$ edge is specified by an address of length $k$ in $\{0,1,2,3\}$ followed by a base edge $ij$. The addresses are read from the outermost cell inward.
+
+In barycentric coordinates of the unscaled tetrahedron the $a$th child is the region with $a$th coordinate at least $1/2$. Two different children therefore meet at the single midpoint $m_{ab}=(v_a+v_b)/2$. Their edge sets are disjoint. This also gives injectivity of edge addresses and rules out intersections between distinct graph edges away from shared endpoints.
+
+Call an edge set \emph{boundary-valid} if its four outer corner degrees are at most two and every other vertex has degree zero or two. A \emph{2-tangle} has degree one at each outer corner and may contain closed components. A boundary-valid edge set represents a closed link, allowing the empty link, when its corner degrees are also zero or two. These are degree conditions on the embedded graph.
+
+\begin{theorem}\label{thm:recursion}
+Boundary-valid edge sets in $ST_k$ correspond bijectively to depth-$k$ rooted four-way trees whose leaves specify base edge subsets of maximum degree two. At each node the degrees contributed by the two children at each shared midpoint must sum to zero or two. Closed links correspond to the trees with even degrees at the four root corners.
+\end{theorem}
+
+\begin{proof}
+Restrict a set of edges to each child. At a child vertex away from its corners the parent and child degrees agree. Each outer corner of the parent belongs to exactly one child. At a shared midpoint the parent degree is the sum of the two child degrees. In particular, a parent degree of two can split as $2+0$, $1+1$ or $0+2$. These identities give the forward and reverse steps of the recursion. Each step is unique because the child edge sets are disjoint and cover the parent edge set. A finite graph embedded in space with every used vertex of degree two is a disjoint union of polygonal circles.
+\end{proof}
+
+For a closed link, a strand passes between a cell and its complement exactly when one of the two incident edges is in the cell. Such a transition can occur only at a corner. For a pair of sibling cells, the shared corner is internal to the pair: any edges using that point belong to one of the two siblings. This gives at most four transition points for a cell and six for a sibling pair anywhere in the subdivision tree. At the root split the bounds are smaller since the root corners have no exterior edges. Espinosa obtained the corresponding counts in the sphere decomposition~\cite[Propositions 2 and 3]{Espinosa}. An example attaining both counts in an embedded knot appears below.
+
+\section{Tangle operations in the skeleton}
+
+Project onto the $xy$-square and use the positive $z$ direction for height. The labels $0,2,1,3$ run counterclockwise from southwest. A tangle diagram is read in a disk with these cyclically marked ends. The base pairs
+\[
+0=\{02,13\},\qquad \infty=\{03,12\},\qquad +1=\{01,23\}
+\]
+have the horizontal, vertical and diagonal matchings respectively. In $+1$ the $01$ strand passes over $23$. Let $\Phi(A_0,A_1,A_2,A_3)$ place four equal-level tangles in children $0,1,2,3$ without rotating them. At every midpoint the two unit degrees add to two. Refinement of an edge into its two half-edges preserves the geometric set, so inputs at different levels can first be refined to a common level.
+
+The square projection of $\Phi$ has the four tangles in the southwest, northeast, southeast and northwest quadrants. Adjacent quadrants meet along a side and their midpoint joint lies halfway along that side of the \emph{parent} square. The other two joints, $m_{01}$ and $m_{23}$, project to the same center, at heights one and zero. There the strand between children $0$ and $1$ passes over the strand between $2$ and $3$.
+
+For this diagram description, one may shrink each child tangle slightly toward the center of its tetrahedron, retaining short extensions to its four corners. Concretely, apply a small homothety to the child and join its shrunken corner to the original corner along the radial segment. This is an isotopy of the arcs and closed components. For positive shrink parameter the extensions meet the shrunken tetrahedron only at the shrunken corners, and different extensions are disjoint. The child interiors project into disjoint smaller squares. The extensions leave those squares along the projected diagonals and meet only at the prescribed projected joints. At the central joint the two diagonal connections are transverse and separated in height. Small perturbations inside the squares give regular diagrams for the input tangles. The same argument applies when some children carry single edges.
+
+The opposite crossing $-1$ lies in $ST_1$ as $\Phi(0,0,\infty,\infty)$. Its two routes are
+\[
+0\to m_{02}\to m_{23}\to m_{13}\to 1,
+\qquad
+2\to m_{12}\to m_{01}\to m_{03}\to 3.
+\]
+The first now passes under the second. The projected connections have only that crossing, with the same four marked ends as $+1$.
+
+\begin{lemma}\label{lem:ops}
+The following operations realize horizontal sum, vertical stacking with $A$ below $B$, and numerator closure, respectively. The first two increase the level by one and the closure increases it by two.
+\end{lemma}
+
+\begin{proof}
+For horizontal sum take $\Phi(A,\infty,B,\infty)$. The lower joining arc uses $m_{02}$. The upper joining arc runs from $m_{01}$ through $m_{13}$ to $m_{23}$. The two occurrences of the central projection on that upper arc bound a loop in the north half of the square, with no other strand inside. A Reidemeister~I move removes this curl. The remaining arcs extend the left and right exterior ends to the four marked corners. This is the horizontal-sum diagram.
+
+For vertical stacking use $\Phi(A,0,0,B)$. The left joining arc uses $m_{03}$. The right joining arc runs from $m_{01}$ through $m_{12}$ to $m_{23}$, and the central curl lies in the east half of the square, with no other strand inside. The same move gives the stacking diagram.
+
+For closure place $A$ at address $01$, in the square $[1/4,1/2]^2$ in the projection of the root. Insert the following straight edges in the indicated cells, refining them to the output level:
+\[
+(00,12),\quad (02,01),\quad (03,13),\quad (3,01),\quad (1,03).
+\]
+The first two edges form the cap joining the lower pair of ends, via $(1/4,0)$ in projection. The other three form the cap joining the upper pair, via $(0,1/2)$ and $(1/2,1)$. The caps have disjoint interiors outside the input square and connect the two horizontal pairs. All four root corners are unused.
+\end{proof}
+
+For the cut bounds, use the numerator closure of $\Phi(0,0,\infty,\infty)$. It is a single knot since the tangle pairs opposite corners and the caps pair horizontal corners. All four ends of the tangle connect to the caps, and all six midpoint joints within it are used. Each of its children has four transitions and any two of those siblings have six, including their two connections to the complement of the parent.
+
+\begin{theorem}\label{thm:arborescent}
+Every arborescent link embeds in $ST_k$ for some finite $k$. In particular this holds for all two-bridge links and all Montesinos links.
+\end{theorem}
+
+\begin{proof}
+In Conway's description an algebraic tangle is generated from the trivial and one-crossing tangles by addition and quarter-turns of the marked diagram. Arborescent links are their closures~\cite{TangleAddition,TangleEquations}. Quarter-turns can be pushed through a diagram expression. A quarter-turn exchanges horizontal sum and vertical stacking, permuting the two operands when their order reverses. On the generators it interchanges $0$ and $\infty$ and interchanges the two one-crossing diagrams. Thus the two compositions in \resultref{Lemma}{lem:ops} suffice for every algebraic term. Refine the inputs to the larger depth before composing. The numerator closure is supplied by \resultref{Lemma}{lem:ops}. The denominator closure is a numerator closure after a quarter-turn. Two-bridge links come from rational tangles, and Montesinos links come from sums of rational tangles, including any integral twist term.
+\end{proof}
+
+\begin{theorem}\label{thm:oct}
+Every link diagram on the octahedral shadow $6^*$ with one vertex kept as a single crossing and the other five vertices replaced by algebraic tangles occurs in a finite skeleton. If the five marked tangles have realizations at a common level $d$, the construction uses $ST_{d+4}$, allowing reflection for the other choice of the central crossing.
+\end{theorem}
+
+\begin{proof}
+Put four tangles in the quadrants using $\Phi$, use a horizontal sum with the fifth, then take the numerator closure. The four quadrant boxes are joined in a cycle by the four side joints. They are each joined to the central crossing through the two diagonal joints, and to the fifth box by the two exterior caps and the two joining arcs of the sum. The latter arcs can be read after removing the curl in \resultref{Lemma}{lem:ops}. In the projection sphere the fifth box occupies the exterior disk of the four-cycle. The center, exterior box and four-cycle give the standard planar octahedron, with the cyclic order at each vertex inherited from the square. Its symmetry on the sphere allows any specified single-crossing vertex to be the center. A reflection of the tetrahedron preserves every skeleton. Applying it to a construction with reflected inputs supplies the opposite central crossing. The level increases by one for $\Phi$, by one for the sum and by two for the closure.
+\end{proof}
+
+\section{An explicit copy of \texorpdfstring{$8_{21}$}{8-21}}
+
+\begin{theorem}\label{thm:821}
+The skeleton $ST_6$ contains a 244-edge polygonal embedding of $8_{21}$.
+\end{theorem}
+
+\begin{proof}
+Let $U$ be the vertical stack of $+1$ above the horizontal sum of two $+1$ tangles, and let $W$ be the stack of two $-1$ tangles. Use the numerator closure of $U+(U+W)$. Both $U$ and $W$ have level two by \resultref{Lemma}{lem:ops}, so the sum has level four and the closure level six. The edge sets of the leaves and the cell addresses above specify the witness.
+
+The exact replay follows all 244 edges as one cycle with distinct vertices. Removing intermediate vertices on straight runs leaves 58 vertices with the same polygonal image. To read the knot diagram, take dot products with the rows of the following matrix, using the third coordinate for height:
+\[
+\begin{pmatrix}
+1000 & 0 & -113\\
+0 & 1000 & -271\\
+113 & 271 & 1000
+\end{pmatrix}.
+\]
+Its determinant is positive and the third vector is orthogonal to the first two. The projected polygon has exactly eight transverse crossings. The replay checks projected segment intersections by integer determinants and orders the crossing events on each segment by rational parameters.
+
+Start the cycle at $(0,32,32)$ in scaled coordinates and first take the edge to $(1,32,33)$. Give the incoming arcs labels $1$ through $16$ in crossing-event order. The four entries of each tuple below are the arcs going counterclockwise from the incoming under-arc:
+\[
+\begin{gathered}
+(1,4,2,5),\ (13,2,14,3),\ (3,14,4,15),\ (5,8,6,9),\\
+(11,6,12,7),\ (7,12,8,13),\ (16,10,1,9),\ (10,16,11,15).
+\end{gathered}
+\]
+Adding $12$ to each label cyclically modulo $16$ gives the same eight tuples as the Knot Atlas planar diagram of $8_{21}$~\cite{Atlas}. The tuples record both the cyclic orders of the planar map and the overpasses. They certify equality of the diagrams on the sphere after relabeling.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{!}{2.25in}{\input{projection.tex}}
+\caption{The integer projection of the $ST_6$ polygon and a magnification of the boxed region. Gaps in the curve mark the eight underpasses.}
+\label{fig:knot}
+\end{figure}
+
+The Alexander polynomial normalizes to $(t^2-t+1)(t^2-3t+1)$ and the determinant is $15$. The connected sum $3_1\mathbin{\#}4_1$ has the same Alexander polynomial. The exact Jones polynomial matches the Atlas entry, and the diagram identification in \resultref{Theorem}{thm:821} gives the knot type directly.
+
+\section{Verification}
+
+The Lean 4.36.0 project checks the edge-set recursion, the degree conditions for the operations, and the witness's edge walk, simplification, crossing arithmetic and Alexander minor. The geometric interpretation is proved in the text. Python matches the walk and simplified coordinates to Lean, checks the planar diagram against the Atlas, and recomputes the Jones polynomial. A mutation reversing the cyclic order at one crossing fails the diagram comparison.
+
+\section{Contributions and use of artificial intelligence}
+
+Jacob Budnitz directed the project and commissioned the mathematical, verification and priority review and the preparation of the manuscript for publication. Google Gemini developed the original recursive construction and the level-six witness, prepared the initial Lean project and Python verifier, and drafted the handoff manuscript. OpenAI Codex independently replayed the Lean project, compared the explicit diagram with the Knot Atlas, supplied the geometric proof of the tangle operations and the scope of the octahedral construction, revised the manuscript, and reviewed the public record for priority.
+
+\begin{thebibliography}{9}
+\bibitem{Broden}
+J.~Broden, M.~Espinosa, N.~Nazareth and N.~Voth,
+\emph{Knots Inside Fractals}, Experimental Mathematics (2026).
+\href{https://arxiv.org/abs/2409.03639}{arXiv:2409.03639}.
+
+\bibitem{Espinosa}
+M.~Espinosa, \emph{Knots and the Sierpinski Tetrahedron}, 2026.
+\href{https://arxiv.org/html/2609.24545v1}{arXiv:2609.24545v1}.
+
+\bibitem{Atlas}
+The Knot Atlas, \href{https://katlas.org/wiki/8_21}{Knot $8_{21}$} and
+\href{https://katlas.org/wiki/Planar_Diagrams}{Planar Diagrams}.
+
+\bibitem{TangleAddition}
+M.~Sto\v{s}i\'c and P.~Wedrich,
+\emph{Tangle addition and the knots--quivers correspondence}.
+\href{https://arxiv.org/abs/2004.10837}{arXiv:2004.10837}.
+
+\bibitem{TangleEquations}
+A.~S.~Sikora,
+\emph{Tangle equations, the Jones conjecture, slopes of surfaces in tangle complements,
+and $q$-deformed rationals}.
+\href{https://doi.org/10.4153/S0008414X23000755}{Canad. J. Math. \textbf{76} (2024), 707--727}.
+\end{thebibliography}
+
+\end{document}
