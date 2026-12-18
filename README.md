@@ -223,3 +223,5 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 [Fourteen assessments and independent finite checks](dec16-priority-comparison/README.md)
 
 - [Joós’s Crosspolytope Covering Conjecture](joos-crosspolytope-covering-conjecture/)
+
+- [Leaky Forcing in Direct Products with the Paw](leaky-forcing-in-direct-products-with-the-paw/)

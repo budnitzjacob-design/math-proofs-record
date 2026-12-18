@@ -1,0 +1,213 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\hypersetup{pdftitle={Leaky Forcing in Direct Products with the Paw},pdfauthor={Jacob Budnitz}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title[Direct products with the paw]{\LARGE\bfseries Leaky Forcing in Direct Products\\with the Paw}
+\author{Jacob Budnitz}
+\date{December 18, 2026}
+\makeatletter
+\renewcommand{\@setdate}{\@date}
+\makeatother
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We determine the ordinary and one-leaky zero forcing numbers of the
+direct product of a complete graph and the paw. The two numbers differ
+for complete graphs of order three and four, and agree at \(4n-8\)
+for every order \(n\geq5\). We also give a connected odd-cycle family
+satisfying the direct-product inequality at every leak level.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{Zero forcing in the direct product}
+Let \(Z_\ell(G)\) be the smallest number of initial blue vertices
+that can color all of \(G\) under any placement of up to \(\ell\) leaks.
+A blue vertex with a unique white neighbor may force it blue. A
+leak can receive a force but cannot perform one. The direct product
+\(G\times H\) joins two vertices exactly when their coordinates are
+adjacent in both factors. Write \(P\) for the paw, with triangle
+\(abc\) and pendant edge \(ad\). A vertex in its column \(x\)
+and row \(i\in\{0,\ldots,n-1\}\) is denoted \(x_i\).
+
+\begin{theorem}\label{thm:paw}
+For \(G=K_n\times P\), the pair \((Z_0(G),Z_1(G))\) is
+\((5,6)\) at \(n=3\), \((8,9)\) at \(n=4\), and
+\((4n-8,4n-8)\) at every \(n\geq5\).
+\end{theorem}
+
+Three initially white vertices in one column can never receive a first
+force into that triple. Every outside vertex sees at least two of them
+if its column is adjacent, and otherwise sees none. Thus \(Z_0\geq4n-8\).
+For \(n\geq4\), the ordinary upper bound also follows from
+Benson et al.\ \cite[Theorem 2.1]{benson}: the skew forcing number
+of the paw is zero, witnessed from an empty blue set by
+\(d\to a,\ b\to c,\ c\to b,\ a\to d\).
+
+For \(n=3,4\) the source bundle implements the following finite
+calculation. For each seed set \(B\) of size \(k\), run the process
+with each eligible leak separately and also with no leak.
+In each round add all vertices that are uniquely white neighbors
+of eligible blue vertices. This computes the full forcing closure:
+each simultaneous round can be serialized, since turning a vertex
+blue can only preserve an available force or complete its target.
+A fixed point contains every vertex reachable by a legal sequence,
+by induction on the sequence. The counts below give the first
+positive sizes in each column, using monotonicity in the seed set.
+\[
+\begin{array}{rr|rr}
+n&k&\text{ordinary}&\text{one-leaky}\\ \hline
+3&4&0&0\\
+3&5&150&0\\
+3&6&486&156\\
+4&8&900&0\\
+4&9&2952&1008
+\end{array}
+\]
+
+\section{A one-leaky set for every \(n\geq5\)}
+Leave white precisely the following rows in columns \(a,b,c,d\),
+respectively:
+\[
+\{n-2,n-1\},\qquad \{0,1\},\qquad \{0,2\},\qquad \{0,1\}.
+\]
+The blue vertices \(d_{n-1},d_{n-2}\) offer different forces into
+column \(a\). After an available force, the remaining white there
+has at least two blue neighbors in column \(d\), including \(d_2\).
+Hence all of column \(a\) becomes blue.
+
+If \(c_1\) is available, it forces \(b_0\). At least one of
+\(c_3,c_4\) can then force \(b_1\). Now \(b_0,b_2\) offer
+different forces into column \(c\), and once one succeeds the
+remaining white has at least two forcing neighbors in column \(b\).
+If \(c_1\) is the leak, use \(b_2\to c_0,\ b_3\to c_2,\
+c_0\to b_1,\ c_3\to b_0\), in that order.
+
+With \(a,b,c\) blue, \(a_0,a_1\) offer different forces into
+column \(d\). After one succeeds, the last white vertex has
+multiple forcing neighbors in \(a\). Thus \(Z_1\leq4n-8\).
+This completes \resultref{Theorem}{thm:paw} and gives counterexamples
+under direct adjacency to the resilience question of Herrman and
+Wisdom \cite[Question 3.1]{hw}.
+
+\section{A direct-product inequality}
+For \(k\geq1\), the map
+\(r\mapsto(r\bmod 2,r\bmod(2k+1))\) identifies \(C_{4k+2}\) with
+\(K_2\times C_{2k+1}\). It is bijective and sends consecutive rows
+to adjacent vertices in the two factors. Both graphs have degree two.
+By Dillman and Kenter \cite[Proposition 3.4]{dk},
+\(Z_0(C_m)=Z_1(C_m)=2\) and \(Z_\ell(C_m)=m\) for \(\ell\geq2\).
+Also \(Z_0(K_2)=1\) and \(Z_\ell(K_2)=2\) for \(\ell\geq1\).
+It follows that \(Z_\ell(K_2\times C_{2k+1})\leq
+Z_\ell(K_2)Z_\ell(C_{2k+1})\) at every leak level, with strict
+inequality at \(\ell=1\). This supplies an example for
+Herrman and Wisdom's Question 2.6 \cite{hw}.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the review of unpublished Gemini research
+and set the verification and publication standards. Google Gemini
+proposed the paw examples and the odd-cycle family and supplied
+the explicit column forcing argument. OpenAI Codex independently
+recomputed the finite cases, checked a second five-row certificate,
+verified the earlier ordinary and cycle results, and prepared the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{benson}
+K. F. Benson et al.,
+\emph{Zero forcing and power domination for graph products},
+Australas. J. Combin. 70 (2018), 221--235.
+\href{https://ajc.maths.uq.edu.au/pdf/70/ajc_v70_p221.pdf}{Journal PDF}.
+\bibitem{hw}
+R. Herrman and G. Wisdom,
+\emph{Leaky forcing and resilience of Cartesian products of \(K_n\)},
+\href{https://arxiv.org/abs/2411.03178v1}{arXiv:2411.03178v1}, 2024.
+\bibitem{dk}
+S. Dillman and F. Kenter, \emph{Leaky forcing: a new variation of zero forcing},
+\href{https://arxiv.org/abs/1910.00168}{arXiv:1910.00168}, 2019.
+\end{thebibliography}
+\end{document}
