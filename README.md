@@ -4,6 +4,8 @@ The [public manuscript archive](public-archive/README.md) mirrors 105 published 
 
 ## Standalone packages
 
+- [Luminal zero-forcing Lean proofs](luminal-lean-zero-forcing-products-2026-12-18/README.md)
+
 - [Luminal guarded knot Lean supplements](luminal-lean-guarded-knot-bridges-2026-12-18/README.md)
 
 - [Luminal finite-search Lean supplements](luminal-lean-finite-search-bridges-2026-12-18/README.md)
