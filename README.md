@@ -262,9 +262,7 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 
 - [Recognizing Resolutions of Finite Convex Geometries](recognizing-resolutions-of-finite-convex-geometries/)
 
-- [A Lower Bound for Monochromatic Sublattices](erdos-1183-sublattice-lower-bound/)
 
-- [Translated Columns in Pairwise Balanced Designs](erdos-734-translated-column-designs/)
 
 - [A One-Vertex Extension Obstruction in the Erdős Degree Game](one-vertex-extension-obstruction-erdos-degree-game/)
 
