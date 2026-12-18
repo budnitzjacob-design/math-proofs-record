@@ -1,0 +1,218 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\hypersetup{pdftitle={One-Leak Forcing Across Three Complete Layers},pdfauthor={Jacob Budnitz}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title[One-leak forcing across three complete layers]{\LARGE\bfseries One-Leak Forcing Across\\Three Complete Layers}
+\author{Jacob Budnitz}
+\date{December 18, 2026}
+\makeatletter
+\renewcommand{\@setdate}{\@date}
+\makeatother
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+The Cartesian product of the complete graph \(K_n\) and the three-vertex
+path \(P_3\) has zero forcing number \(n\). We prove that the minimum
+initial set that tolerates an arbitrary vertex unable to perform a
+force has size \(n+2\) for \(n\geq3\). This answers the Cartesian
+reading of Herrman and Wisdom's question about one-leak resilience,
+and gives the exact cost of one leak on this family.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{Three complete layers}
+A blue vertex can force its unique white neighbor to become blue.
+The zero forcing number \(Z_{(0)}(G)\) is the fewest initially blue
+vertices needed to color the whole graph. The one-leaky forcing
+number \(Z_{(1)}(G)\) is the fewest needed when any one vertex,
+called the leak, is forbidden to perform a force. It can still
+receive a force. The forcing sequence may depend on the leak.
+
+Herrman and Wisdom ask whether products of a complete graph and
+another graph are one-leak resilient, meaning the two numbers
+coincide \cite[Question 3.1]{hw}. Their question names the Cartesian
+product, while their product definition and earlier calculations
+use direct adjacency. We address the Cartesian product.
+
+In \(K_n\square P_3\) write the three complete layers as \(A,B,C\),
+with vertices \(A_i,B_i,C_i\) for \(1\leq i\leq n\).
+The only edges between layers are \(A_iB_i\) and \(B_iC_i\).
+We refer to the three vertices with the same index as a row.
+
+\begin{theorem}\label{thm:exact}
+For every \(n\geq3\),
+\[
+Z_{(0)}(K_n\square P_3)=n,\qquad Z_{(1)}(K_n\square P_3)=n+2.
+\]
+\end{theorem}
+
+\begin{proof}
+The ordinary value is known from Huang, Chang, and Yeh
+\cite[Theorem 12(a)]{hcy}. It also follows directly. A full end layer
+forces each remaining layer in order. With fewer than \(n\) seeds,
+either each layer contains at least two white vertices or one layer
+has exactly \(n-1\) blue vertices and the other layers are white.
+In both cases no force can start.
+
+For the upper bound with one leak, start with all of \(A\) and two
+distinct vertices of \(C\) blue. If the leak is \(A_i\), all of \(B\)
+except \(B_i\) can be colored by \(A\). At least one seeded vertex
+\(C_j\) has \(j\ne i\). Then \(B_j\) has \(B_i\) as its unique white
+neighbor and forces it. All remaining vertices of \(C\) can now be
+forced from \(B\). If the leak lies in \(B\) or \(C\), first color all
+of \(B\) from \(A\). Forces from \(B\) color all of \(C\) except
+possibly the vertex matched to a leak in \(B\). In that case any
+blue vertex of \(C\) forces the last one.
+
+For the lower bound, take \(n+1\) seeds. Proving failure at this size
+suffices by monotonicity in the seed set, since adding blue vertices
+lets one skip any forces onto vertices already blue. If all three
+layers contain two or more whites, no force starts.
+
+Suppose an end layer is full, say \(A\). If the extra seed is in
+\(B\), choose a leak \(A_i\) in a different row. If the seed is
+\(C_i\), choose \(A_i\) in its row. In either case, the coloring
+with all of \(A\), all of \(B\) except \(B_i\), and only the initial
+seeds in \(C\) is closed under forces with this leak. Every blue
+vertex of \(B\) has its matched white vertex of \(C\) as well as
+\(B_i\) white. A seed in \(C\) sees at least two whites in \(C\).
+If instead the middle layer \(B\) is full, the only possible
+initial force is from the row of the extra end seed. Put the leak
+at that row's middle vertex.
+
+It remains to treat colorings without a full layer but with a
+layer containing \(n-1\) seeds. First suppose that this is the
+only layer with at most one white vertex. If the layer is \(B\),
+an initial force requires two end seeds in the same row. There
+are only two seeds outside \(B\), so at most one vertex can force,
+and it can be made the leak. If the layer is \(A\), an initial
+force requires \(A_j\) and \(B_j\) both blue. With at most one
+such row, put the leak at the only possible forcing vertex if one
+exists. Otherwise both extra seeds lie in \(B\), in rows already
+blue in \(A\). Put the leak at the unique white vertex \(A_i\).
+Even after enlarging the blue set to include all of \(A\) and
+all of \(B\) except \(B_i\), with \(C\) white, no further force
+is possible. The same argument works when \(C\) is the sole
+layer with one white.
+
+Two layers can each have \(n-1\) seeds only for \(n=3\).
+Then the two layers have two blue vertices each and the third is
+white. If the two layers are the ends, neither can force, because
+each blue end vertex sees a white in its own layer and a white in
+\(B\). Otherwise name the occupied layers \(A,B\) by reversing
+the path if necessary. Since \(C\) is white, no vertex of \(B\)
+can initiate a force. The possible forcing vertices in \(A\) lie
+in the rows blue in both layers. If there is only one such row,
+put the leak at its \(A\) vertex. If there are two such rows, the
+white vertices of \(A,B\) are in the same row \(i\). With \(A_i\)
+leaky, the enlarged coloring obtained by coloring \(A_i\) is
+closed, since \(B_i\) stays white and every blue middle vertex
+has two white neighbors. This exhausts the cases.
+\end{proof}
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the review of unpublished Gemini results and
+specified the verification and publication standards. Google Gemini
+identified the three-layer Cartesian family as an obstruction.
+OpenAI Codex derived the exact one-leaky forcing number, independently
+checked finite cases, compared the result with earlier work, and
+prepared the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{hw}
+R. Herrman and G. Wisdom,
+\emph{Leaky forcing and resilience of Cartesian products of \(K_n\)},
+\href{https://arxiv.org/abs/2411.03178v1}{arXiv:2411.03178v1}, 2024.
+\bibitem{hcy}
+L.-H. Huang, G. J. Chang, and H.-G. Yeh,
+\emph{On minimum rank and zero forcing sets of a graph},
+Linear Algebra Appl. 432 (2010), 2961--2973.
+\href{https://doi.org/10.1016/j.laa.2010.01.001}{DOI 10.1016/j.laa.2010.01.001}.
+\end{thebibliography}
+\end{document}
