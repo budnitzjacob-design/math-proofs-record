@@ -247,3 +247,9 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 - [Perfect Domination and Packing on Narrow Knight Boards](perfect-domination-and-packing-on-narrow-knight-boards/)
 
 - [Small Move Lists and Large Automata for Word Subtraction](small-move-lists-and-large-automata-for-word-subtraction/)
+
+- [Nonvanishing at a Harmonic Center of a Simple Quadrilateral](nonvanishing-at-a-harmonic-center/)
+
+- [One-Round Forcing on Crown Blow-Ups](one-round-forcing-on-crown-blow-ups/)
+
+- [Recognizing Resolutions of Finite Convex Geometries](recognizing-resolutions-of-finite-convex-geometries/)

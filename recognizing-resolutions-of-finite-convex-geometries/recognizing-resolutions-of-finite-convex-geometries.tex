@@ -1,0 +1,199 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,tikz}
+\emergencystretch=1em
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Recognizing Resolutions\\of Finite Convex Geometries}
+\author{Jacob Budnitz}
+\date{December 18, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\renewcommand{\@setdate}{\@date}
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Given a list of copoints, we find the least shrinkable set containing a prescribed pair or certify that none exists. The algorithm runs in polynomial time in the explicit input. We also compute the Carathéodory number of a resolution and determine exactly which Helly and Radon thresholds survive passage to a resolution or to its factors.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{The recognition problem}
+A finite convex geometry on a nonempty set $X$ is an intersection-closed family of closed sets containing $\varnothing,X$ in which every proper closed set admits a closed one-point extension. Intersecting such extensions with a fixed closed superset gives a chain of one-point additions between any nested closed sets. Write $\operatorname{cl}$ for closure by intersection.
+
+A resolution replaces each point $x$ of a base geometry by a disjoint nonempty fiber geometry $Y_x$. Its closed sets have closed image under the projection $\pi$, closed fiber traces, and full fibers over nonextreme points of that image~\cite{cdgw}. A point of a closed set is extreme if its removal leaves a closed set. A set $S$ with $2\le |S|<|X|$ is shrinkable if it can occur as one fiber. Absence of such sets means primitivity.
+
+We address Problems 1, 3 and 7 in Section 6 of~\cite{cdgw}. Related pair tests and geometric criteria for finite affine point sets appear in~\cite{pair,affine}. Our input consists of all copoints of an abstract geometry. A copoint $(C,x)$ is a maximal closed set avoiding $x$, called its attachment. In particular $C\cup\{x\}$ is closed, by one-point extension. Every closed set omitting $x$ extends to such a copoint.
+
+For the related choice-space model, Cantone, Giarlotta and Watson~\cite{choice} give a shrinkable-menu criterion and discuss the computational cost of detecting resolvability. The input bound here is for an explicit list of copoints. The construction of that list from coordinates can increase the input size.
+
+\section{Two tests on copoints}
+Call $C$ a splitter of $S$ if $\varnothing\ne C\cap S\ne S$. Put $C*_{S}D=(C\setminus S)\cup(D\cap S)$.
+
+\begin{theorem}\label{thm:splice}
+A proper nonsingleton $S$ is shrinkable exactly when both tests hold.
+\begin{enumerate}
+\item Every splitting copoint has attachment in $S$.
+\item For copoints $(C,x),(D,y)$ with $x,y\in S$, the pair $(C*_{S}D,y)$ is a copoint.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem 26 of~\cite{cdgw}, the closed-set tests are (S1) every closed splitter $G$ has closed $G\setminus S$, and (S2) if $G$ is closed, meets $S$ and has closed $G\setminus S$, then $G*_{S}H$ is closed for every closed $H$.
+
+Assume these tests. A splitting copoint avoiding an outside attachment could be enlarged by filling $S$, by (S1) and (S2) with $H=X$. For a copoint attached in $S$ its outside part is closed and can be combined with every closed trace. Indeed, for an empty trace first add the attachment and then apply (S2).
+
+Extend the resulting closed splice $C*_{S}D$ to a copoint $(E,y)$. If its outside part grew, combine that larger part with $C$'s trace to contradict maximality at $x$. If its trace grew, combine the larger trace with $D$'s outside part to contradict maximality at $y$. This proves both tests.
+
+Conversely let $G$ split $S$ and be closed. Extend $G$ to a copoint avoiding some $y\in S\setminus G$. For each $x\in S$ insert the trace of a copoint attached at $x$ into this extension. Intersect the resulting sets with $G$. This leaves exactly $G\setminus S$, proving (S1).
+
+For (S2), extend the closed set $G\setminus S$ by one point inside $G$. The extension misses some point of $S$, so it lies in a copoint $C$ attached there. Separate $G*_{S}H$ from each excluded point $z$. For $z$ outside $S$ extend $G$ to a copoint avoiding $z$. By the first test this copoint contains $S$. For $z\in S\setminus H$, take a copoint containing $H$ and avoiding $z$ and splice its trace into $C$. The second test gives the separating closed set. Intersecting all separators proves (S2).
+\end{proof}
+
+For the generalized shelling in Problem 7, take finite point sets $P,Q$ with $P\cap\operatorname{conv}(Q)=\varnothing$. For each $x\in P$ list the maximal $C\subseteq P\setminus\{x\}$ satisfying $x\notin\operatorname{conv}(C\cup Q)$. These are exactly the copoints, since taking the induced closure preserves avoidance. Thus \resultref{Theorem}{thm:splice} and the following algorithm give a criterion involving only these convex-hull tests. The list may be large compared with the coordinates.
+
+\section{From a pair to the least possible fiber}
+Encode $(C,x)$ by $|X|$ membership bits and a separate attachment coordinate with value $x$. For a current set $S$, let $R_S$ consist of rows attached in $S$. Put the attachment coordinate on the inside along with the bits of $S$. The second test says precisely that these rows form a Cartesian product across the inside and outside coordinates.
+
+\begin{theorem}\label{thm:grow}
+Starting with any pair, the following iteration finds the least shrinkable superset, returning $X$ if no proper one exists. Stop on reaching $X$ or passing both tests of \resultref{Theorem}{thm:splice}.
+\begin{enumerate}
+\item On failure of the first test add the outside attachment.
+\item Otherwise take a missing mixed row of $R_S$. Delete coordinates from that row as long as no row of $R_S$ agrees on all remaining coordinates. Add to $S$ every remaining membership coordinate.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $T$ be any shrinkable superset of $S$. Every splitter of $S$ splits $T$, justifying the first rule. Crucially, $R_S$ itself factors across the cut defined by $T$. Indeed, mixing two rows attached in $S$ on $T$ preserves the donated attachment, which still lies in $S$.
+
+The remaining partial row after deletion is minimally absent. It meets both sides of the $S$ cut, since the two input rows realize its restrictions to either side. A minimally absent row cannot meet both sides of a product cut. Each restriction would be proper, hence realizable, and combining the two realizations would realize the missing row. Thus all remaining coordinates are on the inside of the $T$ cut, because at least one was inside for $S$. At least one new point is forced, and every added point belongs to every possible $T$. Termination and leastness follow.
+\end{proof}
+
+For $n$ points and $m$ copoints, testing all pairs takes at most $O(n^3(nm^3+n^2m))$ elementary comparisons by direct scans. Each of $O(n^3)$ iterations checks at most $m^2$ mixes against $m$ rows and makes at most $n$ deletion scans. A coordinate retained once cannot become deletable later. The geometry is primitive exactly when every pair returns $X$.
+
+One can also see intersection closure directly. A splitter of $S\cap T$ splits both. To splice on the intersection, first insert the donor on $S$, then insert that result into the original recipient on $T$. Both attachments lie in the intersection. This proves the tests whenever the intersection has at least two points.
+
+\section{Generation and verification}
+Begin with the maximal chains of the Boolean lattice. Repeatedly adjoin a maximal chain and close under intersections, retaining each family once. Each resulting family is a convex geometry. For any represented intersection $G$, choose along each chain the least prefix containing $G$. To see accessibility, remove redundant restrictions by increasing prefixes one point at a time until the intersection first grows. This adds exactly one point. Conversely each closed set lies on a maximal chain of closed sets, proving completeness.
+
+Filter these families by \resultref{Theorem}{thm:grow}. The program \texttt{verify.py} also checks every proper nonsingleton against (S1) and (S2), and every pair result against the intersection of all valid supersets, with empty intersection interpreted as $X$.
+\[
+\begin{array}{r|rrrrr}
+n&1&2&3&4&5\\\midrule
+\text{labeled geometries}&1&3&22&485&59386\\
+\text{primitive}&1&3&3&200&45150
+\end{array}
+\]
+
+\section{Three numerical invariants}
+The Carathéodory number $c$ is the least size bound on a subset sufficient to generate any one point of a given closure. The Helly number $h$ is the least bound on the size of a subfamily witnessing empty intersection of closed sets. The Radon number $r$ is the least size at which every set splits into two nonempty parts with intersecting closures, allowing the vacuous value $n+1$.
+
+\begin{theorem}\label{thm:stability}
+For a resolution $Z$ over $B$, one has
+\[
+c(Z)=\max\bigl(\{c(B)\}\cup\{c(Y_x):x\in B\}\bigr).
+\]
+Among thresholds $h\le k$ for $k\ge1$ and $r\le k$ for $k\ge2$, precisely $h\le1$ and $r\le2$ pass from all factors to the resolution. None passes in reverse.
+\end{theorem}
+\begin{proof}
+The extreme points of a closed set belong to every generator, and generate it. Otherwise extend their closure to a maximal proper closed subset inside that set, which misses just one point, necessarily extreme.
+
+For $A\subseteq Z$ put $U=\operatorname{cl}_B\pi(A)$. Its closure upstairs has empty traces off $U$, full traces over nonextreme labels of $U$, and fiber closures of the given traces over extreme labels. This prescription is closed. Every closed superset must contain it because nonextremality persists under enlarging the closed image.
+
+An extreme label thus uses a fiber certificate. A nonextreme label $x$ is generated by $\pi(A)\setminus\{x\}$, so lift one representative per label in a base certificate avoiding $x$. Conversely lift any base instance with one representative per input label, choosing that representative for the target when present. Project any certificate back down. Fiber instances also persist, since $x$ is extreme in the closure of $\{x\}$. This proves the equality.
+
+Helly number one means a common point in every nonempty closed set. This is equivalent to pairwise intersection of singleton closures. Indeed, intersect the singleton closure of a point common to the first few sets with the next singleton closure. The new point retains all earlier memberships. This proves equivalence with $r\le2$, including the one-point case. A common base point and a common point in its fiber give the forward implication.
+
+For the other forward failures use a two-point Boolean base and Boolean fibers of size $m$. Every subset upstairs is closed, giving $h=2m$ and $r=2m+1$. Take $m=k$ for Helly and $m=k-1$ for Radon. In reverse take the base with closed sets $\varnothing,\{0\},\{0,1\}$, a singleton over zero and a Boolean fiber of arbitrary size over one. Every nonempty closed set contains the point over zero.
+\end{proof}
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the review of previously unreported results, set the verification criteria and specified the presentation of proofs and evidence. Google Gemini proposed the numerical results and the copoint conditions. OpenAI Codex supplied the maximality and separation arguments, the algorithm using minimally absent partial rows, and the enumeration and manuscript. Gemini reviewed the attachment rule. A further test on 2,439 six-point geometries checked the restricted product property for 23,833 nested pairs. Budnitz called for reusable local verification programs.
+
+\begin{thebibliography}{9}
+\bibitem{cdgw} D. Cantone, J.-P. Doignon, A. Giarlotta and S. Watson, \href{https://doi.org/10.37236/10328}{Resolutions of convex geometries}, Electron. J. Combin. 28 (2021), P4.26.
+\bibitem{choice} D. Cantone, A. Giarlotta and S. Watson, \href{https://doi.org/10.1007/s00355-020-01285-9}{Choice resolutions}, Soc. Choice Welf. 56 (2021), 713--753.
+\bibitem{pair} Lean4Human, \href{https://github.com/lean4human/L4H-20261210-090134-00B6-CantoneAffinePrimitivityPairCriterion}{Geometric criterion for primitive affine convex geometries}, 2026.
+\bibitem{affine} Trureturing, \href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Geometry/Convex/Resolution/Shrinkability.html}{Geometric characterization of shrinkable subsets}, 2026.
+\end{thebibliography}
+\end{document}
