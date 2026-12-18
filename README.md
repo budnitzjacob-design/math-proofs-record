@@ -4,6 +4,8 @@ The [public manuscript archive](public-archive/README.md) mirrors 105 published 
 
 ## Standalone packages
 
+- [Luminal Lean coverage audit repairs](luminal-lean-coverage-audit-repairs-2026-12-18/README.md)
+
 - [Luminal crossing-ties graph-to-cut Lean supplement](luminal-lean-crossing-cut-bridge-2026-12-18/README.md)
 
 - [Luminal finite combinatorics Lean proofs](luminal-lean-finite-combinatorics-2026-12-18/README.md)
