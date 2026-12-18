@@ -4,6 +4,8 @@ The [public manuscript archive](public-archive/README.md) mirrors 105 published 
 
 ## Standalone packages
 
+- [The Twelve-Row Qualitative Independence Core via Steiner Systems](the-twelve-row-uniform-qualitative-independence-hypergraph/README.md)
+
 - [An Explicit 8₂₁ Knot and Arborescent Links in the Sierpiński Tetrahedron](sierpinski-tetrahedron-knots/README.md)
 
 - [December 16 novelty and priority decisions for 15 papers, with manuscripts and verification](dec16-priority-review/README.md)
