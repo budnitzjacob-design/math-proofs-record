@@ -4,6 +4,8 @@ The [public manuscript archive](public-archive/README.md) mirrors 105 published 
 
 ## Standalone packages
 
+- [Luminal finite-obstruction Lean proofs](luminal-lean-finite-obstructions-2026-12-18/README.md)
+
 - [Luminal graph-index Lean supplements](luminal-lean-graph-index-supplements-2026-12-18/README.md)
 
 - [Luminal Sierpiński Lean supplement](luminal-lean-sierpinski-supplement-2026-12-18/README.md)
