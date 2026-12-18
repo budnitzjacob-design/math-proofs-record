@@ -4,6 +4,8 @@ The [public manuscript archive](public-archive/README.md) mirrors 105 published 
 
 ## Standalone packages
 
+- [Luminal finite combinatorics Lean proofs](luminal-lean-finite-combinatorics-2026-12-18/README.md)
+
 - [Luminal binary grammar Lean driver supplement](luminal-lean-binary-grammar-driver-2026-12-18/README.md)
 
 - [Luminal queens and atomic-weight Lean proofs](luminal-lean-queens-and-support-2026-12-18/README.md)
