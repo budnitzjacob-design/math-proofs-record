@@ -233,3 +233,5 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 - [An IO-Graph That Is Not 5-Coupled-Choosable](an-io-graph-that-is-not-5-coupled-choosable/)
 
 - [Thresholds for a Modular Intersection Bound](thresholds-for-a-modular-intersection-bound/)
+
+- [A Tight Bound for Three-Item Max–Min Bin Packing](a-tight-bound-for-three-item-max-min-bin-packing/)

@@ -1,0 +1,247 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\hypersetup{pdftitle={A Tight Bound for Three-Item Max--Min Bin Packing},pdfauthor={Jacob Budnitz}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title[A tight bound for three-item max--min bin packing]{\LARGE\bfseries A Tight Bound for Three-Item\\Max--Min Bin Packing}
+\author{Jacob Budnitz}
+\date{December 18, 2026}
+\makeatletter
+\renewcommand{\@setdate}{\@date}
+\makeatother
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We prove that the one-open-bin max--min algorithm with a limit of
+three items per bin uses at most \(4\operatorname{OPT}_3/3+1\)
+bins. Together with the lower bound of Fujiwara, Atsumi and Yamamoto,
+this gives the exact asymptotic ratio \(4/3\) for the algorithm
+and for its max--min one-bounded-space class.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{The bound}
+
+Each item has size in \((0,1]\), and each bin may contain at most
+three items with total size at most one. Write \(\operatorname{OPT}_3(I)\)
+for the minimum number of bins on input \(I\). We analyze
+\(\operatorname{MM}_3\), Algorithm~2 of Fujiwara, Atsumi and Yamamoto
+\cite{FAY}. In decreasing size order, the algorithm tries the
+largest remaining item for the current bin. If that item does not
+fit, it tries the smallest. It closes the bin when neither fits or
+the bin holds three items. Only one bin is open at a time.
+
+\begin{theorem}
+For every input \(I\),
+\[
+ \operatorname{MM}_3(I)\le \tfrac43\operatorname{OPT}_3(I)+1 .
+\]
+The asymptotic ratio of \(\operatorname{MM}_3\), and the best
+asymptotic ratio in the max--min one-bounded-space class with
+three items per bin, is \(4/3\).
+\end{theorem}
+
+\begin{proof}
+The empty input is immediate. For other inputs call the last
+bin terminal. If there is a nonterminal singleton bin, let the
+prefix end with the last such bin and let \(a\) be its item size.
+The first item in a bin is called its head. Since heads are
+nonincreasing, every prefix bin has a head of size at least \(a\).
+As an item of size at most \(a\) remained when the singleton bin
+closed, \(a>1/2\). Every item in the suffix has size greater than
+\(1-a\), since otherwise the singleton bin could have taken it.
+If there is no such singleton, take the prefix empty and put \(a=2\).
+In either case every nonterminal suffix bin has at least two items.
+
+\newpage
+Consider the integer weight functions
+\[
+ A(x)=
+ \begin{cases}
+ 4 & x>2/3,\\
+ 3 & 1/3<x\le 2/3,\\
+ 2 & x\le 1/3,
+ \end{cases}
+ \qquad B(x)=\lceil 6x\rceil .
+\]
+For either function, modify the weight to six at \(x\ge a\) and
+zero at \(x\le 1-a\). Leave other weights as given. A prefix bin
+then weighs at least six, and the modification can only increase
+suffix weights. Any feasible bin with an item of size at least
+\(a\) has modified weight six, since all its other items have size
+at most \(1-a\). For a bin with no such item, the modified
+weight is at most its original weight. Under \(A\), a feasible
+triple with one item above \(2/3\) has both others below \(1/3\).
+In any other triple at most two items can exceed \(1/3\).
+Thus a triple weighs at most eight, and the same holds for pairs
+and singletons. Under \(B\), a nonempty bin of \(r\le3\) items
+has original weight strictly below \(6+r\), hence at most eight.
+The total modified weight is consequently at most
+\(8\operatorname{OPT}_3(I)\) for either choice.
+
+We show that one of the choices has a suffix potential
+\(\Phi\) on the remaining item list. The potential starts at
+most six, never increases, and vanishes when the list empties.
+For every suffix bin of modified weight \(w\), its potential
+drop is at least \(6-w\). It suffices to use the original weights
+in these local estimates.
+
+\emph{Case A.}
+Suppose a nonterminal suffix bin with head at most \(1/3\) contains
+an item of size \(v\le1/6\). Use \(A\) and give a nonempty list
+potential four plus the indicator of a remaining item above
+\(1/3\). A nonterminal bin with head above \(2/3\) weighs at
+least six since it takes at least one more item. A head at most
+\(1/3\) in a nonterminal bin yields three items, each of weight two.
+
+For a head in \((1/3,2/3]\), the specified item of size \(v\)
+belongs to a later bin and is still available. If the second
+item is taken from the smallest end, it has size at most \(v\).
+The remaining smallest item has size at most \(v\) as well,
+so a third item fits and the weight is at least six. If the second
+item is taken from the largest end and exceeds \(1/3\), the
+first two already weigh six. The only possible deficit occurs in
+a pair whose second item comes from the largest end and has size
+at most \(1/3\). Its weight is five, and the indicator vanishes.
+Finally the terminal bin weighs at least two and its potential
+drop is at least four.
+
+\newpage
+\emph{Case B.}
+Otherwise use \(B\). A nonempty list has potential four plus
+one for a remaining item above \(1/3\) and one for a remaining
+item at most \(1/6\). A nonterminal bin with head above
+\(2/3\) weighs at least six. A head in \((1/2,2/3]\) weighs four.
+Its only possible deficit in a nonterminal bin is a pair with
+second item at most \(1/6\), of weight one. Any further item at
+most \(1/6\) would fit as the third, so the small-item indicator
+vanishes when such a pair closes.
+
+If the head is in \((1/3,1/2]\), a second item from the largest
+end fits. If that item is at most \(1/6\), every remaining item
+is at most \(1/6\), and the bin must take a third item if it is
+nonterminal. For a triple in this head range, if the second item is at most \(1/6\), the bin weighs five and consumes the last item above \(1/3\), because
+the largest remaining item at the second selection was at most
+\(1/6\). This pays its one-unit deficit. Every other triple in
+this head range weighs at least six. In a nonterminal pair the
+second item is above \(1/6\). If it is at most \(1/3\), the
+pair weighs five and the indicator for items above \(1/3\)
+vanishes. Otherwise the pair weighs six.
+
+If the head is at most \(1/3\), a nonterminal bin takes three
+items. Each exceeds \(1/6\) by the definition of Case B, so the
+weight is at least six. A terminal bin containing an item at
+most \(1/6\) weighs at least one and starts with potential at
+least five. A terminal bin without such an item weighs at least
+two and starts with potential at least four.
+
+Each potential is nonincreasing since items only leave the list.
+Summing its drop over the suffix, and including the prefix
+weights, gives \(6\operatorname{MM}_3(I)\le
+8\operatorname{OPT}_3(I)+6\). Theorem~9 of \cite{FAY} gives an
+asymptotic lower bound of \(4/3\) for the full stated class.
+\end{proof}
+
+\section{Contributions and use of artificial intelligence}
+
+Jacob Budnitz directed the recovery, review and publication of
+the result and set the standards for verification and attribution.
+Gemini proposed the two-regime weighting argument. Codex
+reconstructed and checked the proof, compared the exact algorithm
+and lower bound with the cited preprint, ran the finite replay and
+prepared the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{FAY}
+H.~Fujiwara, R.~Atsumi and H.~Yamamoto, \emph{Max-min and 1-bounded
+space algorithms for the bin packing problem},
+\href{https://arxiv.org/html/2508.18718v3}{arXiv:2508.18718v3},
+Algorithm~2 and Theorem~9. Journal version, Theor. Comput. Sci.
+(2026), \href{https://doi.org/10.1016/j.tcs.2026.116000}{doi:10.1016/j.tcs.2026.116000}.
+\end{thebibliography}
+\end{document}
