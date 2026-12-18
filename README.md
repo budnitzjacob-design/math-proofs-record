@@ -241,3 +241,9 @@ Install Lean and Lake, then run `lake exe cache get` and `lake env lean` followe
 - [Thresholds for a Modular Intersection Bound](thresholds-for-a-modular-intersection-bound/)
 
 - [A Tight Bound for Three-Item Max–Min Bin Packing](a-tight-bound-for-three-item-max-min-bin-packing/)
+
+- [Three Rounds of Fair Division](three-rounds-of-fair-division/)
+
+- [Perfect Domination and Packing on Narrow Knight Boards](perfect-domination-and-packing-on-narrow-knight-boards/)
+
+- [Small Move Lists and Large Automata for Word Subtraction](small-move-lists-and-large-automata-for-word-subtraction/)
