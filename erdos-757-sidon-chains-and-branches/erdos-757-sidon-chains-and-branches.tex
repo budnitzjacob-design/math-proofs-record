@@ -1,0 +1,302 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Sidon Subsets in Chains and Branches}
+\author{Jacob Budnitz}
+\date{December 19, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A finite set of reals is admissible if every four points determine at least five distinct distances. We prove that an admissible chain on $n$ points, assembled along pairs from blocks of orders three through thirteen with all progressions internal, has a Sidon subset of size at least $(10n+b)/18$, where $b$ counts the thirteen-point blocks. We give related bounds for overlapping blocks and for branches attached to a small core. The proofs use finite enumeration. The unrestricted constant in Erdős Problem \#757 remains open.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{Why chains matter}
+
+Write $\alpha(A)$ for the largest size of a subset of $A$ in which all unordered pair sums, including doubles, are distinct. An anonymous eleven-point construction \cite{reader} iterated along pairs gives $\alpha(A)/|A|\to5/9$. A subsequent analysis \cite{chain} considers deletions from that particular chain. Here each block may have its own geometry. For comparison, Davis reports a general lower bound of $95/174$ \cite{davis}. Our results address which constructions can lower the upper bound in \cite{problem}.
+
+A triple means a three-term arithmetic progression of distinct points. Equal sums on different pairs of distinct points would give four points with two repeated distances. Thus a Sidon subset is exactly a subset containing no triple. The triples form a linear system, meaning no two share a pair. Indeed, for a shared pair normalized to $0,1$ the two other points would be chosen from $-1,1/2,2$, giving at most four distances. Every nonempty family of $m$ triples spans at least $m+2$ points, a property we call sparsity. Its midpoints are distinct and neither extreme can be a midpoint. See also Ma and Tang \cite{mt}.
+
+\begin{theorem}\label{th:chain}
+Let an admissible set of $n$ points be the union of ordered blocks of sizes $3$ through $13$. Each has an input and an output pair, possibly overlapping or equal. Each block after the first meets the entire earlier union precisely in its input pair, equal to the preceding output pair. Every triple lies in some block. If $b$ blocks have size $13$, then $18\alpha\ge10n+b$.
+\end{theorem}
+
+We first establish the small cases on which the bounds depend. A cover meets every triple, so its minimum size is $\tau=n-\alpha$. A point is available at cost $s$ if it belongs to some cover of size at most $s$.
+
+\newpage
+\section{Finite bounds and availability}
+
+\begin{lemma}\label{lm:small}
+Every admissible set of order $j\le13$ has $\alpha\ge L(j)$, where
+\[
+\begin{array}{c|rrrrrrrrrrrrrr}
+j&0&1&2&3&4&5&6&7&8&9&10&11&12&13\\ \hline
+L(j)&0&1&2&2&3&4&4&5&5&6&6&7&7&8 .
+\end{array}
+\]
+At order eleven at least nine points are available at cost four if there are nine triples. At order thirteen at least twelve points are available at cost five.
+\end{lemma}
+\begin{proof}
+The enumeration below supplies the bounds at orders seven and nine, the eleven-point availability test, and a four-cover on twelve points with at most nine triples. At most five points need at most one deletion, since any two triples must meet, and three distinct triples in a linear system span at least six points. Orders six and eight follow by retaining an induced set of one fewer point.
+
+At orders ten and eleven, pad the triple system with isolates to twelve points. It has at most nine triples. At order twelve with ten triples, delete a point of degree at least two and use the eleven-point bound. At thirteen, delete a point of degree at least two if there are ten or eleven triples, and any point otherwise. The remaining twelve points have a four-cover.
+
+Suppose the minimum at thirteen is five, since a smaller cover allows any extra point. Deleting an unavailable point leaves minimum five and hence ten triples. Such a point has degree at most one. If there are two unavailable points, the original system has either ten triples and both points isolated, or eleven triples and both points of degree one. Isolates would leave ten triples on eleven points, impossible. If both lie on the same triple, deleting both again leaves ten triples on eleven points.
+
+They are therefore leaves on distinct triples. Delete both. Any four-cover of the remaining nine triples on eleven points avoids both surviving pairs from the deleted triples. Indeed, hitting either pair lets us restore the other leaf to obtain a five-cover containing an unavailable point. The two pairs use at least three points by linearity. This contradicts the eleven-point test.
+\end{proof}
+
+The availability assertion is sensitive to the budget. The Ma--Tang fourteen-point example has minimum six. All fourteen single deletions have minimum five and every remaining point available. The eleven-point block in \cite{reader} has minimum four and two unavailable points. Adding any two of the nine fresh points of its next layer leaves minimum four. These calculations compare existing examples, without asserting new finite existence.
+
+\newpage
+\section{The finite enumeration}
+
+The source bundle uses nauty's \texttt{genbg} to generate bipartite incidence graphs up to colour-preserving isomorphism. The triple side has degree three, the intersection of two triples has size at most one and point degrees are at most $\lfloor(j-1)/2\rfloor$. Isolates are allowed. Test sparsity on subfamilies and inspect covers by subsets of points. Counts for the main tests are
+\[
+\begin{array}{c|r|r|r|l}
+j&m&\text{linear}&\text{sparse}&\text{test}\\ \hline
+7&3\text{--}5&\text{--}&8&\text{two-cover, one exception}\\
+9&4\text{--}7&\text{--}&98&\text{three-cover}\\
+11&9&5754&5078&\text{availability, four exceptions}\\
+12&5&51&51&\text{four-cover}\\
+12&6&213&212&\text{four-cover}\\
+12&7&1039&1032&\text{four-cover}\\
+12&8&5519&5460&\text{four-cover}\\
+12&9&27611&26829&\text{four-cover}
+\end{array}
+\]
+Fewer triples than the first tested value for a cover bound can be hit one at a time. For each exception assign distinct midpoints to its triples in every possible way. Impose twice each midpoint equal to the sum of its ends. Integer elimination always leaves two free coordinates. Distinct coordinates permit affine normalization of these two to zero and one. At seven points, 30 orientations force a coincidence and 24 a repeated distinct-pair sum. At eleven the counts are 923 and 392. These exhaust all orientations.
+
+\begin{lemma}\label{lm:pairs}
+Given two disjoint pairs on twelve admissible points there is a Sidon seven-set containing neither pair in full.
+\end{lemma}
+\begin{proof}
+Up to three triples, discard one point per triple and one per pair. For four through ten triples enumerate linear systems. List independent seven-sets as a bit set. If every such set contains one of two offending pairs, the first set contains one pair. For each choice, the first set left after removing all sets containing it must contain the other pair, if any sets remain. Test all such disjoint choices, testing every disjoint second pair if none remain. A missing seven-set would contradict \resultref{Lemma}{lm:small}.
+
+No sparse obstruction survives through nine triples. At ten, among $113{,}973$ linear systems, the search records eight ordered witnesses. In each, the eight points outside the pairs carry six triples. The same elimination on the distinct labelled interiors yields 406 coincidences and 300 repeated sums, with no rank failure or surviving orientation. Thus none is realizable.
+\end{proof}
+
+\newpage
+\section{The two boundary pairs}
+
+A penalty on a pair has values listed in the order empty, left, right, both. The price is $p$, the number of points sufficient to omit for zero penalty is $u$, and the maximum penalty is $m$.
+\[
+\begin{array}{c|c|ccc}
+ &\text{values}&p&u&m\\ \hline
+0&0000&0&0&0\\
+D&0001&1&1&1\\
+L&0101&2&1&1\\
+R&0011&2&1&1\\
+U&0111&3&2&1\\
+F&0112&4&2&2
+\end{array}
+\]
+For input and output pairs $P,Q$ and penalties $R,S$ on them let $K$ be the maximum of $|I|-R(I\cap P)-S(I\cap Q)$ over Sidon sets $I$ in the block.
+
+\begin{lemma}\label{lm:local}
+On a block of order $3\le j\le13$,
+\[
+18K\ge10j-5\big(p(R)+p(S)\big)+\mathbf1_{\{j=13\}} .
+\]
+\end{lemma}
+\begin{proof}
+Omit points killing both penalties, or take a largest Sidon set. These give
+\[
+K\ge\max\{L(\max(0,j-u(R)-u(S))),\ L(j)-m(R)-m(S)\}.
+\]
+For $j\le6$ the replay directly tests all labelled sparse linear systems, both pairs including overlap, and every penalty combination. For $7\le j\le13$, substitution leaves only the following cases up to symmetry.
+
+At twelve with $D,D$ we need seven points containing neither whole pair. If they meet, discard a common point and use the eleven-point estimate. Otherwise apply \resultref{Lemma}{lm:pairs}.
+
+At thirteen with $D,U$ suppose $K\le6$. Deleting either point of the $D$ pair leaves independence number at most seven since $U$ costs at most one. Each deletion therefore leaves cover number at least five. No five-cover of the full block can contain either point, since its other four points would cover the corresponding deletion. This violates \resultref{Lemma}{lm:small}.
+\end{proof}
+
+\newpage
+\section{Passing along a chain}
+
+\begin{proof}[Proof of \resultref{Theorem}{th:chain}]
+Start at the last output with continuation value zero. Given an outgoing value $h(Y)=c-S(Y)$, define the incoming value on $X\subseteq P$ by
+\[
+h'(X)=\max_{I\cap P\subseteq X}
+\big\{|I\setminus P|+h(I\cap Q)-|X\setminus I|\big\},
+\]
+maximizing over Sidon sets in the block. This gain is achievable. From a prefix selecting $X$ on the boundary discard unused inputs, adjoin the fresh points of $I$ and continue. Every triple is internal to a block, and subsequent deletions cannot create one.
+
+Adding an input point to $X$ loses at most one by ignoring it. It cannot increase the value, since one may remove the newly admitted point from $I$, leaving the fresh count unchanged and the outgoing value no smaller. Thus $h'(X)=c'-r(X)$ with $c'=h'(\varnothing)$ and $r$ one of the six penalties. Indeed the two singleton losses are each zero or one and the loss increases by at most one on each inclusion step.
+
+Taking $X=I\cap P$ gives $c'-c\ge |I\setminus P|+r(X)-S(I\cap Q)$. Hence $c'-c\ge K$ with $R(X)=|X|-r(X)$, of price $4-p(r)$. By \resultref{Lemma}{lm:local}, each block contributes at least $10(j-2)+5p(r)-5p(S)+\mathbf1_{\{j=13\}}$ to $18(c'-c)$. Prices cancel, giving
+\[
+18c_0\ge10(n-2)+5p(r_0)+b
+\]
+at the first input. Start with both points there. The resulting size is at least $2+c_0-r_0(P)$. Every row satisfies $16+5p(r_0)-18r_0(P)\ge0$.
+\end{proof}
+
+\begin{corollary}\label{co:thirteen}
+For $\ell$ blocks all of size thirteen, $\alpha\ge6\ell+2+\lfloor\ell/3\rfloor$.
+\end{corollary}
+\begin{proof}
+Group consecutive blocks in threes. Each group costs at most fourteen cover points if any block has a four-cover, or if a shared point is available at cost five on both sides of a boundary. Otherwise each of the two points at each boundary must be unavailable on one side. Each block has at most one unavailable point. The middle block's unavailable point must occur on both boundaries and be available in both outer blocks. Include it in both outer covers, again saving one. Pay five per leftover block and subtract from $11\ell+2$.
+\end{proof}
+
+\newpage
+\section{Overlapping blocks with the maximum number of triples}
+
+Here the blocks need no ordering. Let $a$ blocks of order eleven and $b$ of order thirteen cover the $n$ points, with $a+b>0$. Require each block of order $j$ to have $j-2$ triples, with no triple shared between blocks. Write $e=n-9a-11b$ and let $r$ count triples in no block. Sparsity gives $e\ge r+2$.
+
+\begin{theorem}\label{th:forest}
+Under these assumptions,
+\[
+\tau\le4a+5b-\max\{0,\lceil(b-e)/8\rceil\}+r .
+\]
+In particular $\alpha>5n/9$ if $r=0$.
+\end{theorem}
+\begin{proof}
+Give the blocks budgets four and five respectively. Removing $d>0$ points available at the block's budget saves at least $(d+1)/4$ from that budget. For $d\le3$ use a cover containing one removed point. For $d\ge4$, apply \resultref{Lemma}{lm:small} to the $j-d$ points left, whose cover cost is at most $(j-d)-L(j-d)$.
+
+For each point join the blocks where it is available by a tree labelled with that point, omitting empty lists. The multigraph has $D\ge9a+12b-n=b-e$ edges. Among any $u>0$ blocks the induced edges are at most the number of repeated incidences, since each label contributes a forest. Their triples are disjoint as families, so sparsity makes the union size at least the sum of the orders minus $2u$ plus two. Thus at most $2(u-1)$ edges occur. Summing over components shows that a spanning forest retains at least $D/2$ edges.
+
+Root each tree and take a deepest nonleaf and its $k$ children. In each child use a cover containing the edge label. If there are $d$ distinct labels, sharing saves at least $k-d$ points. The parent can save $(d+1)/4$ more by treating those points as already removed. In sum we save at least $(k+1)/4$. Delete this star and repeat. At most $k+1$ forest edges disappear per step, so at least $D/8$ points are saved. Pay full budget for isolated blocks and one per remaining triple. This proves the integer bound.
+
+For $r=0$ the excess over $5n/9$ is at least $(4e-b)/9+\max(0,(b-e)/8)$. For $b\le e$ this is at least $e/3$, and for $b>e$ it equals $(23e+b)/72$.
+\end{proof}
+
+\newpage
+\section{Branches from a small core}
+
+\begin{proposition}\label{pr:branches}
+Take an admissible core of $n\le13$ points and $t$ pairs in it, allowing repetitions. Attach a twelve-point block to each pair, adding ten fresh points per block. Suppose the union is admissible and every triple lies in the core or a block. If each block permits six fresh points together with either one of its endpoints or neither, the union contains a Sidon subset of size at least $5(n+10t)/9$.
+\end{proposition}
+\begin{proof}
+We find a Sidon set $S$ of the core containing no whole listed pair with $9|S|\ge5n-4t$. Induct on $n$. If a vertex belongs to $d\ge2$ listed pairs, delete it and those pairs. The inductive bound gains $4d-5>0$. Otherwise the pairs form a matching. Delete one endpoint of each, leaving $j=n-t$ points. Since $t\le\min(j,13-j)$ it suffices to check that $9L(j)-5j-\min(j,13-j)$ is nonnegative. The successive values from zero through thirteen are
+\[
+0,3,6,0,3,6,0,4,0,5,1,6,2,7.
+\]
+Add the six fresh points in each block. The hypotheses give a Sidon set, and $9(|S|+6t)\ge5(n+10t)$.
+\end{proof}
+
+The block $(0,19,23,38,46,53,54,55,87,128,237,474)$ from the census in \cite{tur} passes the local test with its extreme points as endpoints. Its ten interior points have cover number four, unchanged on adding either endpoint alone. Hence a seven-set after adding one must contain that endpoint.
+
+\section{A limit on extending local covers}
+
+An extra point can leave the optimum unchanged on a full set yet increase the cost after five deletions. Double the coordinates in row 122, counting from one, of the fourteen-point, twelve-triple census in \cite{tur}. They become
+\[
+0,242,318,484,636,650,686,788,890,974,1058,1130,1202,1430 .
+\]
+Adjoin $719$. The enlarged set is admissible, with one new triple $(650,719,788)$. Both cover numbers are six. Delete the five smallest original points from each set. The respective cover numbers become three and four. The replay checks the distances and all cover choices directly. This example cautions against inferring a uniform deletion rule from the original optimum.
+
+\newpage
+\section{Two finite tests beyond chains}
+
+One possible reduction would approximate arbitrary Sidon proportions using admissible sets with exactly two fewer triples than points. The following tests concern only two inputs. Let $O$ be the eleven-point example in \cite{reader}. For each of $\{0,1,2,5\}$ and $O$, the supplement builds five new copies of its triple system. Successive copies use a common auxiliary point in a cycle of length five. On the new vertices alone the induced triple system is the disjoint union of the five inputs.
+
+More precisely, take as roots the points that are not midpoints in the input. Let $r$ be twice their number and $m=5(r-1)$. For spacing $g$, put $D=(2m-1)g$. Start with the union of $u_iO$ for $0\le i\le D$, where $u_i=4\cdot269\cdot101^i269^{D-i}$. Adjoin the $m$ averages of $101u_{2jg}$ and $101u_{(2j+1)g}$ for $0\le j<m$. Copy $j$ for $0\le j<5$ takes averages numbered $j$ and $j+1$ modulo five, then $r-2$ private averages from the remaining list in order. Pair these consecutively and take their midpoints as images of the roots in increasing order. For the four-point input complete the progression on the first two roots. For $O$ use the affine map specified by its two roots.
+
+At $g=2$ the respective totals of points, triples and triples on new vertices are $(938,936,5)$ and $(603,601,45)$. The script \texttt{packing.py} tests every repeated positive difference and the full triple lists. At $g=1$ both fail by the scaled relation $49+185=75+159$. Neither a uniform spacing rule nor a general reduction follows from these tests.
+
+\section{Scope of the bounds}
+
+The chain theorem matches the limiting proportion of the eleven-point example \cite{reader,chain}. For chains made entirely of thirteen-point blocks, \resultref{Corollary}{co:thirteen} gives limiting lower proportion $19/33$. The overlap theorem permits intersections outside a chain but needs the full internal triple counts. The branch proposition allows repeated attachment pairs but requires the endpoint test. None of these arguments controls arbitrary triples crossing several pieces.
+
+\newpage
+\section{Reproducibility}
+The verification archive contains a driver, four finite tests, an example comparison, the packing supplement and transcripts. Run \texttt{python3 verify.py} with assertions enabled and nauty's \texttt{genbg} on the executable path. Run the packing supplement separately. The mathematical deductions use the completeness of that generator and the stated finite tests. The search for two disjoint pairs records witnesses in its own search order, without claiming an isomorphism count for marked pairs. The computations are independent of the published census for the proofs of the bounds. We use the census for the concrete comparisons. Related finite verification and transversal results appear in \cite{tur,sal,davis}.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz selected the comparison of independent and collaborating solvers, specified how access to prior work would vary and requested reproducible checks. OpenAI Codex developed the cover, boundary and branching arguments, implemented and checked the enumerations, compared earlier examples and drafted the paper. Google Gemini examined overlap patterns and dynamic programming for the construction problem.
+
+\begin{thebibliography}{9}
+\bibitem{problem} T.~F. Bloom, \href{https://www.erdosproblems.com/757}{\emph{Erdős Problem \#757}}, catalogue.
+\bibitem{mt} J.~Ma and Q.~Tang, \href{https://arxiv.org/abs/2602.23282v2}{\emph{Largest Sidon subsets in weak Sidon sets}}, 2026.
+\bibitem{reader} Anonymous, \href{https://www.erdosproblemaday.com/day/757-reader-five-ninths-refereed}{\emph{Self-similar eleven-point construction}}, submission 7bkzb8 and accompanying analysis, Erdős Problem a Day, 2026.
+\bibitem{chain} wearewell124578, \href{https://github.com/wearewell124578/mymathgame/blob/909235cff3f0e4cef3fe6bee06b08d75627cbfac/CHAIN.md}{\emph{Sidon subsets of the eleven-point chain in Erdős \#757}}, revision 909235c.
+\bibitem{tur} H.~Turcotte, \href{https://github.com/hturcotte1/Erdos-757/tree/19e4584ad10efc9dcff1c781035a97eaeb098fc4}{\emph{Erdős \#757}}, data and computational reports, revision 19e4584.
+\bibitem{sal} R.~Salavatov, \href{https://hexagonmath.org/pdf/2612.01492v1}{\emph{Small (4,5)-sets with few Sidon elements}}, version 1, 2026.
+\bibitem{davis} C.~Davis, \href{https://itsdavis.com/solved-conjectures/results/erdos-757-sidon-subsets/}{\emph{Erdős's Sidon subset problem}}, proofs and source notes, 2026.
+\end{thebibliography}
+\end{document}

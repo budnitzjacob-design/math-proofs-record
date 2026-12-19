@@ -2,6 +2,14 @@
 
 The [public manuscript archive](public-archive/README.md) mirrors 105 published PDFs and 143 linked verification packages from the December 6, 2026 proof index. The snapshot records the source commit and SHA-256 checksums. The individual proof entries and manuscripts describe the scope and publication priority of each claim.
 
+## Erdős progress, December 19, 2026
+
+[Results and open questions across the archive](erdos-progress-december-2026/)
+
+- [Erdős #1183(i) · A Lower Bound for Monochromatic Sublattices](erdos-1183-sublattice-lower-bound/)
+- [Erdős #734 · Translated Columns in Pairwise Balanced Designs](erdos-734-translated-column-designs/)
+- [Erdős #757 · Sidon Subsets in Chains and Branches](erdos-757-sidon-chains-and-branches/)
+
 ## Standalone packages
 
 - [Luminal zero-forcing Lean proofs](luminal-lean-zero-forcing-products-2026-12-18/README.md)
