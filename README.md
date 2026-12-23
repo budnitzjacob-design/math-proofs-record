@@ -2,6 +2,10 @@
 
 The [public manuscript archive](public-archive/README.md) mirrors 105 published PDFs and 143 linked verification packages from the December 6, 2026 proof index. The snapshot records the source commit and SHA-256 checksums. The individual proof entries and manuscripts describe the scope and publication priority of each claim.
 
+## Square trisection, December 22, 2026
+
+[Six Pieces Are Necessary for Square Trisection](square-trisection/) proves the Blanvillain–Pach lower bound. The paper, Lean sources, build logs and priority review are included.
+
 ## Erdős progress, December 19, 2026
 
 [Results and open questions across the archive](erdos-progress-december-2026/)

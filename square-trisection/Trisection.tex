@@ -1,0 +1,329 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Six Pieces Are Necessary for Square Trisection}
+\usepackage{tikz,booktabs}
+\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\author{Jacob Budnitz}
+\makeatletter\def\@setdate{\@date}\makeatother
+\date{December 22, 2026}
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Six pieces are necessary and sufficient for square trisection, as conjectured by Blanvillain and Pach. We allow reflections and closed pieces with shared boundaries of positive area. Five prescribed motions leave a uniform area deficit even with small placement errors.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{Introduction}
+How many pieces are needed to cut three unit squares and assemble one square of side $s=\sqrt3$? Each piece comes from one of the three squares and undergoes a rigid motion. Reversing the motions gives a trisection of the larger square.
+
+Ab\=u al-Waf\=a$'$ described the construction problem in the tenth century \cite[\S II]{BP}. Six-piece solutions were known in the nineteenth century \cite{Fred}. In 2010 Blanvillain and Pach conjectured that five pieces cannot suffice \cite[\S V]{BP}. A 2025 account \cite{DB} still poses this as a conjecture.
+
+\emph{Our priority claim concerns the lower bound. Six-piece constructions were already known.}
+
+\textbf{Six pieces by translations.}\enspace Place the units side by side in $[0,3)\times[0,1)$. Cut along $x+sy=3$ and, below that line, along $x=s$. Keeping the original unit boundaries produces six polygons. Write $L=x+sy$ and translate by
+\[
+ \begin{cases}
+ (0,0) & L<3,\ x<s,\\
+ (-s,1) & L<3,\ x\ge s,\\
+ (s-3,s-1)&L\ge3 .
+ \end{cases}
+\]
+Every translation preserves $L$. For a point of $[0,s)^2$ below the line, the second translation was used exactly when its final height is at least one. On or above the line use the inverse of the third translation. The half-open inequalities make the map a bijection, including cut lines (\lean{Square.six_pieces}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.2,line join=round,font=\small]
+\pgfmathsetmacro{\rt}{sqrt(3)}
+\pgfmathsetmacro{\d}{\rt-1}
+\pgfmathsetmacro{\h}{1/\rt}
+\pgfmathsetmacro{\k}{3-\rt}
+\newcommand{\piece}[4]{\draw[fill=#1,draw=black!80,line width=.55pt] #2 -- cycle;\node at #3 {#4};}
+\newcommand{\one}{\piece{blue!14}{(0,0)--(1,0)--(1,1)--(0,1)}{(.5,.5)}{1}}
+\newcommand{\two}{\piece{green!16!white}{(1,0)--(\rt,0)--(\rt,\d)--(\k,1)--(1,1)}{(1.35,.45)}{2}}
+\newcommand{\three}{\piece{yellow!35}{(\rt,0)--(2,0)--(2,\h)--(\rt,\d)}{(1.865,.32)}{3}}
+\newcommand{\four}{\piece{red!20}{(\k,1)--(2,\h)--(2,1)}{(1.77,.855)}{4}}
+\newcommand{\five}{\piece{orange!35}{(2,0)--(3,0)--(2,\h)}{(2.31,.2)}{5}}
+\newcommand{\six}{\piece{violet!18}{(2,\h)--(3,0)--(3,1)--(2,1)}{(2.56,.645)}{6}}
+\begin{scope}[yshift=.365cm]\one\two\three\four\five\six\end{scope}
+\draw[->,thick] (3.17,.86)--(3.68,.86);
+\begin{scope}[xshift=3.85cm]
+\one\two
+\begin{scope}[shift={(-\rt,1)}]\three\five\end{scope}
+\begin{scope}[shift={({\rt-3},\d)}]\four\six\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{The six pieces before and after translation. Each label follows one piece. The original unit boundaries separate pieces even when the translations agree.}
+\end{figure}
+\section{What five motions would force}
+Let $U=[-1/2,1/2]^2$ and $Q=[0,s]^2$. A motion $i$ has a parent $c_i\in\{1,2,3\}$, an isometry $g_i$ and a nonnegative function $w_i$ on $\R^2$. The two requirements, each holding almost everywhere, are
+\[
+ \sum_{i:c_i=j} w_i(q)=\ind_U(q)\quad(j=1,2,3),
+ \qquad \sum_i w_i(g_i^{-1}p)=\ind_Q(p).
+\]
+Orthogonal maps of either determinant are allowed. Dissections with null overlaps give these identities by taking indicators. We handle closed pieces with arbitrary shared boundaries separately. The formal objects are \lean{Square.Assembly} and \lean{Square.Dissection}.
+
+\textbf{An intact unit.}\enspace Every parent is used. At most one parent can have a single motion. Indeed, an intact unit has to fit in $Q$. Each such placement contains $(s-1,1)^2$ in its interior. To see this, a unit with axes $(a,b)$ and $(-b,a)$ has coordinate widths $w=|a|+|b|$. Each coordinate of its center belongs to $[w/2,s-w/2]$. A point in the open central square therefore has displacement along either axis of absolute value less than
+\[
+ w(1-w/2)\le \tfrac12 .
+\]
+Two intact units would both place density one on this open region, which violates the second identity. Thus four motions are impossible and five have multiplicities $1,2,2$.
+
+\textbf{Boundary points and support.}\enspace All exceptional sets can be discarded at once by intersecting the good sets under the countably many finite compositions of the motions and their inverses. We may also discard the lines with a target coordinate in $\{0,s-1,1,s\}$ and their inverse images before choosing corner representatives. Denote the resulting invariant conull set by $G$. Put
+\[
+ S_i=\overline{\{q\in G:w_i(q)>0\}},\qquad H_i=g_i(S_i).
+\]
+Then $S_i\subset U$ and $H_i\subset Q$. The sets $S_i$ cover each parent and the $H_i$ cover $Q$, by density and finiteness. Membership in $S_i$ asserts neither exclusivity nor a positive value of $w_i$ at the point itself.
+
+\textbf{Transfer between partners.}\enspace Suppose $i,j$ share a parent, $i\ne j$, and $q\in S_i$. If $g_j$ sends a relative neighborhood of $q$ in $U$ into $Q$, then $g_j q\in H_k$ for some $k\ne j$. Otherwise closedness gives a smaller neighborhood avoiding all such $H_k$ under $g_j$. Choose a good $q'$ there with $w_i(q')>0$. Demand at $g_j q'$ forces $w_j(q')=1$, contradicting supply. This is \lean{Square.Assembly.relay}. The relative neighborhood condition is essential on the boundary.
+
+\section{The corner reduction}
+The complete arguments for the geometric reductions are given in the accompanying Lean source. In citing declarations we omit the common prefix \lean{Square} and, where applicable, \lean{Rect}.
+
+\textbf{From the wall to the corner.}\enspace The intact unit must share a full side with $Q$ (\lean{Assembly.on_wall}). If the endpoints of that side lie strictly between two corners, the four other motions must supply the four corners, since a unit square has diameter $\sqrt2<s$. The two corners on the contacted side cannot have a common parent. In the chart on that parent, their required portions on the central line have total available length at most $s-1<1$. The placements on the opposite side are aligned. The aligned and tilted possibilities on the contacted side then give incompatible coverage requirements (\lean{Wall.Layout.no_layout}). Thus the intact placement occupies a corner (\lean{Assembly.corner_required}).
+
+\textbf{Two pairings.}\enspace Use coordinates with the intact square at the lower left. Denote the motions serving $(s,0)$, $(0,s)$ and $(s,s)$ by $T,A,B$ respectively, with $F$ the remaining motion. Choose one representative per corner even when two supports meet there. The ends $T,A$ can share a parent, or one end can share a parent with $B$. In the second case interchange the axes if necessary so that the pairs are $(T,F)$ and $(A,B)$.
+
+The two short walls are $[1,s]\times\{0\}$ and $\{0\}\times[1,s]$. The spare support $H_F$ misses at least one of them. If the ends have a common parent, \lean{Rect.no_clear_pair} excludes missing both. The remaining contact forces constraints on the orientation of the two end charts. The aligned cases use \lean{Loose.no_strip} and \lean{Slide.no_aligned}. In the tilted case a whole interval of the wall must be covered by $F$ and the two length coordinates are reversed. The resulting interval trees give \lean{Rect.no_paired_ends}.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.94,font=\small]
+\pgfmathsetmacro{\sqr}{sqrt(3)}
+\fill[blue!10] (0,0) rectangle (1,1);
+\draw[line width=.65pt] (0,0) rectangle (\sqr,\sqr);
+\draw[line width=.65pt] (0,1)--(1,1)--(1,0);
+\draw[color=ResultBlue,line width=1.55pt] (1,0)--(\sqr,0) (0,1)--(0,\sqr);
+\node at (.5,.5) {$W$};
+\node[above left] at (0,\sqr) {$A$};
+\node[above right] at (\sqr,\sqr) {$B$};
+\node[below right] at (\sqr,0) {$T$};
+\node[left] at (0,1) {$(0,1)$};
+\node[below] at (1,0) {$(1,0)$};
+\node[align=left,text width=6.1cm,anchor=west] at (2.27,.87) {The intact unit $W$ leaves an L-shaped region. Its two short exterior walls are blue. A label at a corner denotes a chosen motion whose closed support reaches that corner. The fourth moving piece $F$ has no assigned corner.};
+\end{tikzpicture}
+\end{center}
+\textbf{Strip placements.}\enspace For the adjacent pairing, \lean{Rect.adjacent_clean} excludes contact of $H_F$ with the lower short wall. An end is called a strip placement when its frame is aligned and the chart at the end has offsets $(0,0)$ or $(2-s,0)$ in the order of the two coordinates of \lean{Wall.Occupied.strip}. This is a restriction on the frame. A support need not fill a rectangle.
+
+If neither end is a strip placement, the opposite corner placement $B$ is exact and the upper end has only shifted or tilted alternatives. The contact, shifted and tilted exclusions together give \lean{CleanCritical.strips}. If $A$ is a strip placement, $B$ must tilt by \lean{CleanCritical.strip_tilt}. These implications reduce the problem to the following cases.
+
+\section{The final certificates}
+First treat all cases in which $A$ is a strip placement. Otherwise $T$ is a strip placement. If $F$ reaches $(0,s)$, assigning this corner to $F$ puts both ends on the same parent, already excluded. On the remaining short wall there are three alternatives for $F$. It can reach $(0,1)$, meet only the relative interior, or miss the wall entirely. For the last two alternatives distinguish a shifted upper frame from a tilted one.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Case & Orientations & Trees\\
+\midrule
+Upper strip, tilted $B$ &192&192\\
+Clear wall, shifted $A$ &64&64\\
+Clear wall, tilted $A$ &32&32\\
+Interior contact, shifted $A$ &64&64\\
+Interior contact, tilted $A$ &32&32\\
+Endpoint contact &128&182\\
+\midrule
+Total&512&566\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Why the endpoint case splits.}\enspace Consider a tilted frame at an assigned corner. In the directed chart its rotation has cosine $c>0$ and sine $r>0$. If the corner pulls back to $(u,v)$, the two inward coordinates at $(0,y)$ are $-cu-r(y-v)$ and $-ru+c(y-v)$. Both must be nonnegative. Since $u\ge0$, this is possible only for $u=0$ and $y=v$. Thus the frame can carry at most one point of the source edge. Its partner carries all the others, hence the entire edge by closedness. This is \lean{Cap.tilt_edge} with \lean{Wing.directed_chart}. Applying it separately to $A$ and $B$ gives four alignment choices. Of the 128 orientations, 110 use a single tree and 18 use four each.
+
+\textbf{What a tree proves.}\enspace Signed permutations account for reflections and choices of axes. A rotation in the first quadrant has coordinates $((1-t^2)/(1+t^2),2t/(1+t^2))$ with $0\le t\le1$. Translations and angle parameters range over closed intervals. Each split covers the parent box, including the dividing value. Integer bounds in millionths enclose the real quantities with outward rounding. A leaf proves, for example, that a required target point has no possible carrier, or that a transfer from a forced point cannot be met. The points tested give necessary conditions only. A rejection applies to every pose in the box.
+
+The theorem \lean{Square.Rect.optimum_of_refined} reduces the lower bound to the six families in the table. Lean checks the trees in the kernel and combines their conclusions in \lean{Minimum.lean}.
+
+\textbf{Coverage in the interval proof.}\enspace To see why a finite list of tests can prove an impossibility for a continuum of placements, let $Z$ be a parameter box and $q$ a required source point. For each of its two motions, enclose the image of $q$ over $Z$. If both enclosures miss the allowed region, no parameter in $Z$ can realize the assembly. A second type of test starts from a required target point and encloses its inverse images. The transfer rule lets either test impose further constraints, with finite recursion depth at each leaf.
+
+Each verifier has a soundness theorem proved by induction. A real solution in a box passes every necessary condition at a leaf. At a split the same solution belongs to at least one child. Consequently an accepted exclusion tree rules out all solutions throughout its root box, including those on subdivision boundaries. A search need not find a certificate when one exists. Only the trees supplied to the checker enter this proof.
+
+\clearpage\section{Closed pieces and shared boundaries}
+\begin{theorem}\label{thm:t1}
+Suppose three closed unit squares are covered by a total of $n$ closed pieces, each assigned to one square, and their rigid images cover the closed square of side $\sqrt3$. Require equality of each union with its square and disjoint interiors within each cover. Then $n\ge6$, with equality attainable by translations. There is no restriction on the area of a piece boundary.
+\end{theorem}
+
+Taking indicators on a shared boundary could count the same point several times. We give a reduction that preserves all the incidences needed by the fractional theorem. It applies even to arbitrary pieces for which the exact single-cover identities hold on a common countable intersection of dense open sets. For the closed case, intersect the complements of all piece frontiers and their images. Each frontier is closed with empty interior. At every point of the intersection, coverage and disjoint interiors imply the single-cover identities.
+
+\textbf{Consistent choices.}\enspace Let $\Gamma$ be the countable group generated by the motions and their inverses. Write $D$ for the dense set obtained by intersecting all translates of the given dense open sets under $\Gamma$. Density follows from the Baire category theorem. In each orbit choose a reference point $r$. At $r$ choose an ultrafilter $\mathcal U_r$ containing $D$ and every neighborhood of $r$. These choices are possible because $r\in\overline D$.
+
+For every point $p$ choose a word $T_p\in\Gamma$ with $T_p p=r$. Replace the original piece $P_i$ by the set of points satisfying
+\[
+ p\in P_i'\quad\Longleftrightarrow\quad
+ \{x:T_p^{-1}x\in P_i\}\in\mathcal U_r .
+\]
+Almost every $p$ has the property that two words agreeing there agree everywhere. Indeed, distinct affine maps coincide on at most a line, and there are only countably many pairs of words. Consequently, simultaneously for all $i$,
+\[
+ T_{g_i^{-1}p}\,g_i^{-1}=T_p,\qquad
+ T_{g_i^{-1}p}^{-1}=g_i^{-1}T_p^{-1}.
+\]
+The reference point in these identities is common to the entire orbit.
+
+Off the square boundaries, square membership is locally constant. At a source point $p$, the original equations hold at $T_p^{-1}x$ for $x\in D$, and the right side agrees with the required indicator near $r$. A finite partition has precisely one member selected by an ultrafilter. Thus the new pieces satisfy the source equations almost everywhere. The second identity above gives the same conclusion at the target, since every inverse image uses the same perturbation. Applying the set theorem proves the lower bound.
+
+\textbf{Attainment.}\enspace Close the six half-open polygons in Figure~1. Finite unions commute with closure and the translations are homeomorphisms. To see that closing creates no common interior, within any nonempty open region choose a smaller open region avoiding the finitely many cutting lines. There the original piece label is constant. Two distinct labels cannot both occur densely there. This argument works before and after translation. The Lean proof constructs these closed pieces explicitly.
+
+\textbf{Scope.}\enspace The lower bound allows disconnected pieces and does not require a polygonal boundary or even zero boundary area. The intermediate sets $P_i'$ are auxiliary sets. No measurability claim about them is needed because the equations hold outside a specified null set. The original closed pieces are used without alteration for the statement of the theorem. See \lean{Square.Construction.exact_closed_minimum}.
+
+\clearpage\section{A finite obstruction and a uniform area gap}
+Take the disjoint union $X$ of the three labeled units and put $Y=Q$. For fixed motions with parent labels, a source point $(j,q)$ may be paired with $p\in Y$ if $g_iq=p$ for some $i$ with $c_i=j$. Discard from both sides the square boundaries and all their translates under $\Gamma$, in the common coordinate plane. This removes only a null set. Every point retained has unambiguous membership in both squares throughout its orbit.
+
+\begin{theorem}\label{thm:t2}
+For any list of at most five labeled motions there is a finite set on one side of this bipartite graph with strictly fewer neighbors on the other.
+\end{theorem}
+
+Indeed, both degrees are finite. If neither side had such a set, the finite-neighborhood form of Hall's marriage theorem would give injections in both directions along graph edges. The relation-preserving Schr\"oder--Bernstein theorem then gives a bijection along the edges. For each matched pair choose one realizing motion. Its source points form a piece, and the matching gives both single-cover equations almost everywhere, contradicting the lower bound. This is \lean{Square.Cut.finite_obstruction}.
+
+\begin{theorem}\label{thm:t3}
+There exist $\epsilon,\delta>0$ such that for any five labeled motions a partial transport of area from $X$ to $Y$ following these motions to within $\epsilon$ has mass at most $3-\delta$. Here a partial transport is a positive Borel measure on $X\times Y$ with marginals bounded by the respective area measures. For almost every transported pair $((j,q),p)$, some $i$ must satisfy $c_i=j$ and $\|g_iq-p\|\le\epsilon$.
+\end{theorem}
+
+\textit{Proof.}\enspace Fix the motions. Take the $m$ points and their $l<m$ neighbors from \resultref{Theorem}{thm:t2}. Work in the direction from the deficient side, using the inverse motions when that side is $Y$. Each inverse motion returns to its prescribed parent. Distances are preserved in either direction. Choose $0<\eta<1$ so that $l(1+\eta)^2<m$.
+
+Center disjoint disks of radius $r>0$ at the $m$ points, each inside its labeled square. Choose $r$ so small that every applicable image of a center falling outside its destination square has distance greater than $3r$ from it. This is possible by finiteness and the boundary exclusions. Take a neighborhood of the motions on which each of these center images, including the ones inside, moves less than $\eta r/2$. Use tolerance $\epsilon_0=\eta r/2$. The disks can now send mass only into the union of $l$ disks of radius $(1+\eta)r$ about the original neighbors. The two marginal bounds force a mass loss at least
+\[
+ \delta_0=\pi r^2\bigl(m-l(1+\eta)^2\bigr)>0 .
+\]
+
+Since $\|q\|\le1/\sqrt2$ and $\|p\|\le\sqrt6$, translation vectors of length at least five cannot connect the squares at tolerance one. Truncate longer vectors radially to length five. After this replacement the parameter space is compact, including the finite choices of labels and both components of the orthogonal group. A finite subcover gives uniform positive minima for $\delta_0$ and $\min(1,\epsilon_0)$. This proves the theorem.\hfill$\square$
+
+\textbf{A grid interpretation.}\enspace Divide each unit into $N\times N$ cells and the target into $N\times3N$ rectangles. All cells have area $N^{-2}$. Join two cells when a permitted motion sends some point of the first into the second. Any matching gives a transport by spreading the mass of each matched source cell uniformly over its partner. The error is at most the sum of the two cell diameters, less than $4/N$. Thus for $N>4/\epsilon$ every matching misses at least $\delta N^2$ source cells, uniformly over the motions.
+
+\clearpage\section{Exact and approximate transport in the plane}
+The preceding proof also gives a general equivalence. Let $X$ be a finite disjoint union of labeled compact planar regions and $Y$ one compact planar region. Assume equal positive total areas and boundaries of area zero. Fix a finite list of plane isometries, each labeled by a source region.
+
+\begin{theorem}\label{thm:transport}
+The following conditions are equivalent for this list.\vspace{3pt}
+\begin{enumerate}
+\item The single-cover equations hold almost everywhere for some sets, with no measurability assumption on the pieces.
+\item There is a full area transport supported on the permitted graphs.
+\item There exists a sequence of partial transports whose tolerances tend to zero and whose masses tend to the total area.
+\end{enumerate}
+\end{theorem}
+
+\textit{From approximation to sets.}\enspace Remove all translates of the boundaries under the group generated by the list. The remaining graph is locally finite. If condition~1 fails, the matching argument of \resultref{Theorem}{thm:t2} gives a finite deficient set. The disk argument of \resultref{Theorem}{thm:t3}, for this one fixed list, contradicts condition~3. Condition~2 immediately implies condition~3.
+
+\textit{From sets to area.}\enspace We supply the argument because the pieces chosen by a matching may be nonmeasurable. There is a positive linear functional $L$ on all bounded real functions of bounded support in the plane, agreeing with Lebesgue integration on measurable functions and invariant under every plane isometry.
+
+Indeed, apply Hahn--Banach to integration with the sublinear bound
+\[
+ p(f)=\inf\{\textstyle\int h:h\ge f,\ h\text{ bounded, measurable, of bounded support}\}.
+\]
+This bound is finite by bounding $f$ above and below on a containing disk. The inequality for $-f$ gives positivity when $f\ge0$. All positive extensions form a compact convex set in the product topology, since the value at $f$ is confined to $[-p(-f),p(f)]$ and the defining conditions are closed. Isometries act continuously and affinely by precomposition. A commuting family of such maps has a common fixed point. For one map take a cluster point of Cesàro averages of an orbit. Applying the map changes the average of the first $N$ terms by the difference of two orbit points divided by $N$, which tends to zero in each coordinate. For finitely many, repeat on the previous common fixed set, then use compactness. First impose translations. Rotations about the origin preserve the resulting set by conjugation, so impose these next. A reflection preserves this new set and averaging with its action finishes the construction.
+
+For each piece $P_i$ put $\nu_i(E)=L(\ind_{E\cap P_i})$ on Borel sets $E$, restricting the piece to the source and inverse target if necessary. This restriction changes the equations only on null sets. Domination by area on the bounded source gives countable additivity by continuity at the empty set. The sum of the $\nu_i$ for each label is source area, and isometry invariance makes the sum of their image measures target area. Indeed $L$ vanishes on bounded functions supported on bounded null sets. Transporting each $\nu_i$ along its graph proves condition~2.\hfill$\square$
+
+\clearpage\section{Verification guide}
+The proof archive contains the geometry, the Boolean tests, proofs of their soundness and explicit trees. The discovery programs are unnecessary for replay. The individual tree files use \lean{decide +kernel} on small subtrees and combine their results by Boolean conjunction.
+
+\textbf{Example.}\enspace In the endpoint case $F$ reaches $(0,1)$ and must carry its inverse image. The two contacts on the left bound the reach of $A,F$ by the unit diameter, and \lean{CleanCritical.height} controls $T$. Thus $B$ alone must cover $[1415/1000,s]\times[21/20,s]$. See \lean{Knee.model} and \lean{Knee.Survives.branch}.
+
+\textbf{Reproduction.}\enspace The archive pins Lean 4.36.0 and the Mathlib revision. From its root, with elan installed, run
+\begin{verbatim}
+lake update
+lake exe cache get
+lake env python3 verify.py
+\end{verbatim}
+This builds the project and requests a fresh kernel replay. The roots \lean{Square.Rect.minimum_six} and \lean{Square.Rect.minimum_six_sets} give the fractional and set versions respectively.
+
+\textbf{Extensions.}\enspace From the same directory compile \lean{Orbit}, \lean{Transfer}, \lean{Closed}, \lean{Exact} and \lean{FiniteCut} in that order. See the included instructions. The first two files establish \lean{Square.Orbit.residual_minimum}. The next two give the exact closed minimum, and the last gives \resultref{Theorem}{thm:t2}.
+
+\textbf{Verification status.}\enspace Lean checked the main minimum theorem and the finite obstruction. The integration file and five extensions passed kernel replay against their imports. The final statements report only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. This report does not claim a second replay of the entire development from an empty environment. \resultref{Theorem}{thm:t3} and \resultref{Theorem}{thm:transport} are written proofs. The constants in the area estimate are existential.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz selected the problem and directed the investigation toward the five-piece exclusion and its formal verification.
+
+OpenAI Codex developed the geometric arguments, the orbit reduction, the finite obstruction, the area estimate and the transport equivalence. It designed and ran the interval searches, wrote the Lean formalization and verification code, and drafted this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{BP} C. Blanvillain and J. Pach, \emph{Square Trisection}, \href{https://www.renyi.hu/~pach/publications/BIAAReprint2010.pdf}{B.I.A.A. \textbf{86}} (2010), Sections I, II and V. Also \href{https://arxiv.org/abs/1012.0827}{arXiv:1012.0827}.
+\bibitem{Fred} G. N. Frederickson, \emph{Dissections: Plane and Fancy}, Cambridge University Press, 1997, \href{https://www.cs.purdue.edu/homes/gnf/book/Booknews/ch4.html}{Chapter 4} and the author's online updates to Figure 4.11 on Perigal and Kelland.
+\bibitem{DB} F. Drissi and C. Blanvillain, \emph{De l'art de d\'ecouper un carr\'e en trois carr\'es \'egaux}, APMEP Lorraine, \href{https://partage.apmeplorraine.fr/jr/2025Ateliers/A07_Trisection_DuCarre_Poster.pdf}{workshop A07, poster, 2025}.
+\end{thebibliography}
+\end{document}
