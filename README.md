@@ -2,6 +2,10 @@
 
 The [public manuscript archive](public-archive/README.md) mirrors 105 published PDFs and 143 linked verification packages from the December 6, 2026 proof index. The snapshot records the source commit and SHA-256 checksums. The individual proof entries and manuscripts describe the scope and publication priority of each claim.
 
+## A Vertex Test for Optimal Disk Packings, December 22, 2026
+
+[Manuscript and Lean proofs](polygon-vertex/) for a short-chord vertex criterion and two conditional global disk-packing results. The verification package includes the theorem audit and priority review.
+
 ## Square trisection, December 22, 2026
 
 [Six Pieces Are Necessary for Square Trisection](square-trisection/) proves the Blanvillain–Pach lower bound. The paper, Lean sources, build logs and priority review are included.
