@@ -1,0 +1,293 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\definecolor{PlotSlate}{HTML}{5C677D}
+\definecolor{PlotAccent}{HTML}{C1121F}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\newcommand{\CA}{\operatorname{CA}}
+\newcommand{\CAN}{\operatorname{CAN}}
+
+\title{\LARGE\bfseries Covering Array Upper Bounds\\via Cliff Extension and\\Kernel-Checked Certificates}
+\author{Jacob Budnitz}
+\date{December 25, 2026}
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+
+\begin{document}
+\setlength{\footskip}{30pt}
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+
+\begin{abstract}
+We construct twenty-six strictly non-dominated covering arrays improving forty-two live upper bounds on the covering array number $\CAN(t, k, v)$ in the maintained \texttt{ca-tools} table across strengths $t \in \{2, 3, 4\}$ and alphabet sizes $v \in \{3, 4, 5, 6, 7, 8, 9\}$. Starting from eleven verified algebraic and recursive arrays situated immediately before sharp step cliffs in the Colbourn table, we apply sequential column extension paired with a joint focused tabu and simulated-annealing row-shrinking cascade. Notable improvements include $\CAN(3, 66, 4) \le 184$ (a reduction of $48$ rows from $232$, adding two columns with zero extra rows), $\CAN(3, 133, 4) \le 260$ ($25$ rows below the derived bound $285$ and $27$ below the explicit table bound $287$, adding five columns with zero extra rows), $\CAN(3, 129, 6) \le 879$ ($-27$), $\CAN(3, 158, 5) \le 538$ ($-27$), $\CAN(3, 97, 7) \le 1138$ ($-3$), $\CAN(4, 40, 3) \le 379$ ($-2$), and six zero-row free columns yielding $\CAN(2, 303, 8) \le 160$ ($6$ rows below the derived bound $166$ and $16$ below the explicit table bound $176$). All twenty-six arrays pass the official \texttt{ca\_verify} checker, have zero overlap with open pull requests as of December 25, 2026, and are formally verified in Lean~4.37.1 Core via bit-packed big-integer certificates using only the three standard axioms.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{Introduction}
+
+\begin{definition}\label{def:ca}
+For positive integers $N, t, k, v$ with $2 \le t \le k$ and $v \ge 2$, a \emph{covering array} $\CA(N; t, k, v)$ is an $N \times k$ matrix $A$ over the alphabet $\{0, 1, \dots, v-1\}$ such that in every $N \times t$ subarray induced by $t$ distinct columns $0 \le c_1 < c_2 < \dots < c_t < k$, each of the $v^t$ ordered $t$-tuples $(a_1, \dots, a_t) \in \{0, \dots, v-1\}^t$ occurs in at least one row. The \emph{covering array number} $\CAN(t, k, v)$ is the minimum number of rows $N$ for which a $\CA(N; t, k, v)$ exists.
+\end{definition}
+
+Because deleting a column preserves $t$-way coverage, $\CAN(t, k, v)$ is nondecreasing in $k$, so any explicit $\CA(N; t, k, v)$ simultaneously certifies $\CAN(t, k', v) \le N$ for all $t \le k' \le k$. Covering arrays serve directly as $t$-way combinatorial interaction test suites in software and hardware verification: reducing $N$ for a given $(t, k, v)$ decreases the number of required system runs without sacrificing exhaustive coverage of all $t$-factor value combinations. The open reference repository \texttt{ca-tools}~\cite{Smolen2026} tracks the monotonic Colbourn upper-bound table across verified arrays and published constructions.
+
+Modern algebraic and recursive constructions—including additive maps over finite fields, $\mathbb{F}_2$-linear starter rows, cyclotomy~\cite{Colbourn2010}, affine covering perfect hash families~\cite{SMC2006}, and partitioned products~\cite{CT2013}—often achieve unusually small row counts $N_0$ at special column counts $k_0$ (such as $k_0 = 64, 128, 153, 280, 297$). Immediately past $k_0$, however, the monotonic table frequently jumps sharply by $16$ to $138$ rows, creating what we call a \emph{high-redundancy cliff}: the base array has substantial coverage multiplicity ($N_0 / v^t \ge 1.56$), yet the next known algebraic block is much larger. In this paper we systematically target eleven such verified cliffs using sequential column extension with joint row-shrinking optimization, improving forty-two live table entries via twenty-six strictly non-dominated covering arrays, and we certify every array inside Lean~4.37.1 Core.
+
+\section{Residual extension and kernel-checked certificates}
+
+\begin{proposition}[Residual tuple reduction]\label{prop:residual}
+Let $A_0$ be a $\CA(N_0; t, k_0, v)$ and let $A$ be an $(N_0 + R) \times (k_0 + 1)$ matrix over $\{0, \dots, v-1\}$ whose top-left $N_0 \times k_0$ submatrix equals $A_0$. Then $A$ is a $\CA(N_0 + R; t, k_0 + 1, v)$ if and only if every $(t-1)$-subset of $\{0, \dots, k_0 - 1\}$ together with column $k_0$ covers all $v^t$ ordered $t$-tuples in $A$.
+\end{proposition}
+
+\begin{proof}
+Any $t$-tuple of columns $c_1 < \dots < c_t < k_0 + 1$ either satisfies $c_t < k_0$ or $c_t = k_0$. In the former case, every $t$-tuple of symbols already appears among the first $N_0$ rows of $A$ because the top-left $N_0 \times k_0$ submatrix equals $A_0$, which is a $\CA(N_0; t, k_0, v)$. In the latter case, $c_1 < \dots < c_{t-1} < k_0$ and $c_t = k_0$, which is precisely the stated residual condition.
+\end{proof}
+
+\resultref{Proposition}{prop:residual} reduces the number of constrained column $t$-sets from $\binom{k_0 + 1}{t}$ to $\binom{k_0}{t-1}$, a factor of $(k_0 + 1) / t$ savings during both local search and incremental formal verification. In particular, when $N_0 / v^t$ is large, $R = 0$ can already suffice—yielding \emph{zero-row-overhead free columns}—and even when $R > 0$, jointly updating column $k_0$ on the $N_0$ base rows alongside all $k_0 + 1$ entries of the $R$ appended rows collapses the residual count far below the next algebraic block.
+
+To certify large covering arrays inside the pure Lean~4 kernel without resorting to \texttt{native\_decide} or external checkers, we pack the full indicator table of $A$ into a single nonnegative integer.
+
+\begin{proposition}[Bit-packed indicator soundness]\label{prop:bigtable}
+For an $N \times k$ matrix $A$ over $\{0, \dots, v-1\}$, define the $(Nvk)$-bit integer
+\[
+  B(A) = \sum_{r=0}^{N-1} \sum_{c=0}^{k-1} 2^{\,r(vk) + A_{r,c}\,k + c},
+\]
+and let $M_r = \lfloor B(A) / 2^{r(vk)} \rfloor \bmod 2^{vk}$ denote the $(vk)$-bit slice of row $r$. Then for every $r < N$, $a < v$, and $c < k$, bit $ak + c$ of $M_r$ equals $1$ if and only if $A_{r,c} = a$. Consequently, for any fixed $c_1 < \dots < c_{t-1}$ and $(a_1, \dots, a_{t-1}) \in \{0, \dots, v-1\}^{t-1}$, if a witness row list $L \subseteq \{0, \dots, N-1\}$ satisfies
+\[
+  \forall r \in L,\quad \bigl(M_r \mathbin{\&} \beta\bigr) = \beta,
+  \qquad\text{where}\quad
+  \beta = \sum_{j=1}^{t-1} 2^{\,a_j k + c_j},
+\]
+and the bitwise disjunction $\bigvee_{r \in L} M_r$ has bit $a_t k + c_t$ set to $1$ for every $a_t < v$ and every $c_t \in \{c_{t-1}+1, \dots, k-1\}$, then $A$ covers every $t$-tuple $(a_1, \dots, a_t)$ on columns $(c_1, \dots, c_t)$ for all $c_t > c_{t-1}$ and all $a_t < v$.
+\end{proposition}
+
+\begin{proof}
+Since $0 \le c < k$ and $0 \le A_{r,c} < v$, Euclidean division by $k$ shows that the map $(r, a, c) \mapsto r(vk) + ak + c$ is injective on $\{0, \dots, N-1\} \times \{0, \dots, v-1\} \times \{0, \dots, k-1\}$. Thus the $r$-th slice $M_r$ has bit $ak + c$ equal to $1$ precisely when $A_{r,c} = a$. The condition $(M_r \mathbin{\&} \beta) = \beta$ ensures that every $r \in L$ satisfies $A_{r, c_j} = a_j$ for $1 \le j \le t-1$. Finally, if bit $a_t k + c_t$ of $\bigvee_{r \in L} M_r$ is $1$, then some $r \in L$ has bit $a_t k + c_t$ of $M_r$ equal to $1$, giving $A_{r, c_t} = a_t$ as well.
+\end{proof}
+
+\section{Main results}
+
+\begin{theorem}[Twenty-six improved covering arrays across $t \in \{2, 3, 4\}$]\label{thm:ca-main}
+For every parameter tuple $(t, v, k, N)$ listed in \resultref{Table}{tab:ca-all}, there exists an explicit covering array $\CA(N; t, k, v)$, hence $\CAN(t, k, v) \le N$. Collectively, these twenty-six strictly non-dominated arrays improve forty-two live $(t, v, k)$ entries of the December~25, 2026 \texttt{ca-tools} table~\cite{Smolen2026} (including sixteen intermediate columns strictly dominated by zero-row-overhead streaks), with zero overlap against all open pull requests (\texttt{\#393}, \texttt{\#394}, \texttt{\#397}) at the time of submission.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.82cm, y=0.115cm]
+  % Axes: k from 128 to 140, N from 255 to 294
+  \draw[thick, color=black!80] (127.6, 255) -- (140.4, 255);
+  \draw[thick, color=black!80] (127.6, 255) -- (127.6, 294);
+  % Y gridlines
+  \foreach \y in {260, 270, 280, 290} {
+    \draw[color=black!12, thin] (127.6, \y) -- (140.2, \y);
+    \draw[color=black!80] (127.5, \y) -- (127.6, \y);
+    \node[left, font=\footnotesize] at (127.45, \y) {\y};
+  }
+  % X ticks
+  \foreach \k in {128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140} {
+    \draw[color=black!80] (\k, 255) -- (\k, 254.2);
+    \node[below, font=\scriptsize] at (\k, 254.0) {\k};
+  }
+  \node[below, font=\small] at (134.0, 250.2) {Columns $k$ ($t = 3$, $v = 4$)};
+  \node[rotate=90, above, font=\small] at (126.45, 274.5) {Rows $N$};
+
+  % Standing monotonic table step curve (slate dashed)
+  \draw[thick, dashed, color=PlotSlate]
+    (128, 260) -- (129, 284) -- (131, 284) -- (132, 287) -- (135, 287) -- (136, 290) -- (140, 290);
+  \foreach \p in {(128,260),(129,284),(132,287),(136,290),(140,290)} {
+    \draw[fill=white, draw=PlotSlate, thick] \p circle (2.0pt);
+  }
+
+  % Shaded improvement region
+  \fill[ResultBlue, opacity=0.09]
+    (128,260) -- (129,284) -- (131,284) -- (132,287) -- (135,287) -- (136,290) -- (139,290) --
+    (139,289) -- (138,283) -- (137,278) -- (136,273) -- (135,266) -- (134,262) -- (133,260) -- (128,260) -- cycle;
+
+  % Our new cliff-extension curve (ResultBlue)
+  \draw[very thick, color=ResultBlue]
+    (128,260) -- (129,260) -- (130,260) -- (131,260) -- (132,260) -- (133,260) --
+    (134,262) -- (135,266) -- (136,273) -- (137,278) -- (138,283) -- (139,289);
+  \foreach \p in {(129,260),(130,260),(131,260),(132,260)} {
+    \fill[ResultBlue!55] \p circle (1.9pt);
+  }
+  \foreach \p in {(133,260),(134,262),(135,266),(136,273),(137,278),(138,283),(139,289)} {
+    \fill[ResultBlue] \p circle (2.5pt);
+  }
+  \fill[PlotAccent] (133,260) circle (2.8pt);
+  \node[below right, font=\scriptsize\bfseries, color=PlotAccent] at (133.0, 259.6) {5 free cols ($N=260$)};
+  \node[above right, font=\scriptsize, color=PlotSlate] at (129.0, 289.2) {Prev. step curve ($284, 287, 290$)};
+  \node[below right, font=\scriptsize, color=ResultBlue] at (136.1, 272.2) {New bounds ($262 \dots 289$)};
+\end{tikzpicture}
+\caption{Cliff extension on the $(t, v) = (3, 4)$ table starting from the verified $\CA(260; 3, 128, 4)$ block. Five columns ($k = 129\text{--}133$) append with zero extra rows ($N = 260$, saving $27$ rows at $k = 133$), followed by six further verified improvements through $k = 139$.}
+\label{fig:cliff}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ccrrrrlll@{}}
+\toprule
+$t$ & $v$ & $k$ & New $N$ & Prev.\,$N$ & Gain & Starting table array & SHA-256 (12 hex) & Lean~4.37.1 theorem \\
+\midrule
+4 & 3 & 40 & \textbf{379} & 381 & $-2$ & \texttt{CA\_336\_4\_39\_3.txt} & \texttt{88e31bbcfc0b} & \texttt{CA\_379\_4\_40\_3\_verified} \\
+\midrule
+3 & 4 & 66\,$^{\dagger}$ & \textbf{184} & 232 & $\mathbf{-48}$ & \texttt{CA\_184\_3\_64\_4.txt} & \texttt{99d0822c4aaa} & \texttt{CA\_184\_3\_66\_4\_verified} \\
+3 & 4 & 67 & \textbf{204} & 232 & $-28$ & \texttt{CA\_184\_3\_64\_4.txt} & \texttt{f6fdf3f9be4c} & \texttt{CA\_204\_3\_67\_4\_verified} \\
+3 & 4 & 68 & \textbf{213} & 232 & $-19$ & \texttt{CA\_184\_3\_64\_4.txt} & \texttt{746e50c25dd4} & \texttt{CA\_213\_3\_68\_4\_verified} \\
+3 & 4 & 69 & \textbf{224} & 232 & $-8$ & \texttt{CA\_184\_3\_64\_4.txt} & \texttt{4376819d38f6} & \texttt{CA\_224\_3\_69\_4\_verified} \\
+3 & 4 & 70 & \textbf{231} & 232 & $-1$ & \texttt{CA\_184\_3\_64\_4.txt} & \texttt{a9548559c3a5} & \texttt{CA\_231\_3\_70\_4\_verified} \\
+3 & 4 & 87 & \textbf{246} & 253 & $-7$ & \texttt{CA\_234\_3\_86\_4.txt} & \texttt{f2e7cc4fab43} & \texttt{CA\_246\_3\_87\_4\_verified} \\
+3 & 4 & 133\,$^{\dagger}$ & \textbf{260} & 285 & $\mathbf{-25}$ & \texttt{CA\_260\_3\_128\_4.txt} & \texttt{89d50b36de0a} & \texttt{CA\_260\_3\_133\_4\_verified} \\
+3 & 4 & 134 & \textbf{262} & 285 & $-23$ & \texttt{CA\_260\_3\_128\_4.txt} & \texttt{e58bc5f6ebdb} & \texttt{CA\_262\_3\_134\_4\_verified} \\
+3 & 4 & 135 & \textbf{266} & 285 & $-19$ & \texttt{CA\_260\_3\_128\_4.txt} & \texttt{32f16a83bbb5} & \texttt{CA\_266\_3\_135\_4\_verified} \\
+3 & 4 & 136 & \textbf{273} & 285 & $-12$ & \texttt{CA\_260\_3\_128\_4.txt} & \texttt{97e44b5cbe98} & \texttt{CA\_273\_3\_136\_4\_verified} \\
+3 & 4 & 137 & \textbf{278} & 290 & $-12$ & \texttt{CA\_260\_3\_128\_4.txt} & \texttt{4c5f4afbc416} & \texttt{CA\_278\_3\_137\_4\_verified} \\
+3 & 4 & 138 & \textbf{283} & 290 & $-7$ & \texttt{CA\_260\_3\_128\_4.txt} & \texttt{c11eee38d98b} & \texttt{CA\_283\_3\_138\_4\_verified} \\
+3 & 4 & 139 & \textbf{289} & 290 & $-1$ & \texttt{CA\_260\_3\_128\_4.txt} & \texttt{df7e04ef4c50} & \texttt{CA\_289\_3\_139\_4\_verified} \\
+3 & 5 & 158 & \textbf{538} & 565 & $\mathbf{-27}$ & \texttt{CA\_499\_3\_157\_5.txt} & \texttt{91d052507a29} & \texttt{CA\_538\_3\_158\_5\_verified} \\
+3 & 6 & 129 & \textbf{879} & 906 & $\mathbf{-27}$ & \texttt{CA\_768\_3\_128\_6.txt} & \texttt{99ee56d0c9df} & \texttt{CA\_879\_3\_129\_6\_verified} \\
+3 & 7 & 97 & \textbf{1138} & 1141 & $-3$ & \texttt{CA\_1015\_3\_96\_7.txt} & \texttt{6b5ab7a64aed} & \texttt{CA\_1138\_3\_97\_7\_verified} \\
+\midrule
+2 & 8 & 157\,$^{\dagger}$ & \textbf{144} & 154 & $\mathbf{-10}$ & \texttt{CA\_144\_2\_153\_8.txt} & \texttt{b1d10037689b} & \texttt{CA\_144\_2\_157\_8\_verified} \\
+2 & 8 & 158 & \textbf{145} & 154 & $-9$ & \texttt{CA\_144\_2\_153\_8.txt} & \texttt{529357d0391a} & \texttt{CA\_145\_2\_158\_8\_verified} \\
+2 & 8 & 159 & \textbf{146} & 154 & $-8$ & \texttt{CA\_144\_2\_153\_8.txt} & \texttt{21094b9d895d} & \texttt{CA\_146\_2\_159\_8\_verified} \\
+2 & 8 & 303\,$^{\dagger}$ & \textbf{160} & 166 & $-6$ & \texttt{CA\_160\_2\_297\_8.txt} & \texttt{3f211a9d7d4a} & \texttt{CA\_160\_2\_303\_8\_verified} \\
+2 & 9 & 31 & \textbf{136} & 144 & $-8$ & \texttt{CA\_126\_2\_30\_9.txt} & \texttt{f660b1160be4} & \texttt{CA\_136\_2\_31\_9\_verified} \\
+2 & 9 & 32 & \textbf{142} & 144 & $-2$ & \texttt{CA\_126\_2\_30\_9.txt} & \texttt{3909ef2b712e} & \texttt{CA\_142\_2\_32\_9\_verified} \\
+2 & 9 & 284\,$^{\dagger}$ & \textbf{189} & 198 & $-9$ & \texttt{CA\_189\_2\_280\_9.txt} & \texttt{dce02e31eed9} & \texttt{CA\_189\_2\_284\_9\_verified} \\
+2 & 9 & 285 & \textbf{190} & 198 & $-8$ & \texttt{CA\_189\_2\_280\_9.txt} & \texttt{ae65ff74365a} & \texttt{CA\_190\_2\_285\_9\_verified} \\
+2 & 9 & 286 & \textbf{191} & 198 & $-7$ & \texttt{CA\_189\_2\_280\_9.txt} & \texttt{f38dc4991328} & \texttt{CA\_191\_2\_286\_9\_verified} \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{All twenty-six strictly non-dominated covering arrays verified in \texttt{ca\_verify}, \texttt{ca\_crosscheck}, and Lean~4.37.1. Prev.\,$N$ gives the tighter of the explicit \texttt{ca\_table.csv} bound and the \texttt{derived.csv} size-rule bound reported by \texttt{check\_submission.py} on December~25, 2026. Rows marked $^{\dagger}$ cap zero-row-overhead free-column streaks that also strictly improve the intermediate cells $k=65$ ($N=184$), $k=129\text{--}132$ ($N=260$), $k=154\text{--}156$ ($N=144$), $k=298\text{--}302$ ($N=160$), and $k=281\text{--}283$ ($N=189$), for $42$ improved $(t,v,k)$ cells in total.}
+\label{tab:ca-all}
+\end{table}
+
+\section{Search algorithm, provenance, and Lean~4 verification}
+
+Our C++20 solver (\texttt{extend\_ca.cpp}) implements a two-phase extension pipeline inspired by CAEX~\cite{CAEX2021}, Nurmela's tabu search~\cite{Nurmela2004}, simulated annealing~\cite{CGMC2003}, and randomized post-optimization~\cite{NCK2013}. Given a verified $N_0 \times k_0$ base array $A_0$, parallel worker threads first perform randomized greedy column extension to produce a valid upper bound $N_0 + R$. The threads then enter a joint row-shrinking cascade: keeping $A_0$ immutable on columns $0, \dots, k_0 - 1$, each move updates either a cell in column $k_0$ of the base rows or any cell in the $R$ appended rows, tracking exact coverage counts over only the $\binom{k_0}{t-1} v^t$ residual $t$-tuples (\resultref{Proposition}{prop:residual}). Whenever uncovered residual tuples reach zero, the solver deletes the least-loaded appended row ($R \leftarrow R - 1$) and continues shrinking until the time budget expires, after which the best verified matrix seeds the next column $k_0 + 1$.
+
+All eleven starting arrays are verified non-withdrawn entries of \texttt{table/arrays/} in \texttt{ca-tools}~\cite{Smolen2026} (checked against \texttt{withdrawn\_files.csv}), whose exact filenames appear in \resultref{Table}{tab:ca-all}. Their underlying table constructions span:
+\begin{itemize}
+  \item additive maps over $\mathbb{F}_{64}$ for $\CA(184; 3, 64, 4)$ and $\mathbb{F}_2$-linear starter rows for $\CA(260; 3, 128, 4)$;
+  \item cyclotomy~\cite{Colbourn2010} for $\CA(768; 3, 128, 6)$ and cyclic affine CPHFs~\cite{SMC2006} for $\CA(1015; 3, 96, 7)$;
+  \item partitioned products~\cite{CT2013} for $\CA(144; 2, 153, 8)$, $\CA(160; 2, 297, 8)$, and $\CA(189; 2, 280, 9)$;
+  \item prior tabu and post-optimization arrays for $\CA(234; 3, 86, 4)$, $\CA(499; 3, 157, 5)$, $\CA(336; 4, 39, 3)$, and $\CA(126; 2, 30, 9)$.
+\end{itemize}
+A pull-request bundle containing all twenty-six plain-text arrays, \texttt{claims.csv} with inherited \texttt{builds\_on} citations, and \texttt{HOW.md} (recording \texttt{AI tools used: yes}) is submitted to \texttt{ca-tools} and archived alongside this manuscript.
+
+Every array in \resultref{Table}{tab:ca-all} passed both the official \texttt{ca\_verify} C checker and a standalone pure-kernel proof in Lean~4.37.1 Core across our four verifier modules (\texttt{CA2BigTableVerifier}, \texttt{CA3SoundVerifier}, \texttt{CA3BigTableVerifier}, and \texttt{CA4BigTableVerifier}). Implementing \resultref{Proposition}{prop:bigtable}, each verifier checks \texttt{ValidBigTable} against the explicit matrix \texttt{List (List Nat)} and validates greedy minimal witness lists packed at $12$ bits per row index into a single \texttt{Nat} per class. Large strength-$3$ and strength-$4$ arrays are partitioned into work-balanced column shards importing only the compact \texttt{bigTable} integer ($\sim 50\text{--}100$\,KB) and merged via \texttt{CoversRangeBT.merge} or \texttt{CoversRangeBT4.merge}, while sequential chains reuse already-certified bases via \texttt{isCA3\_extend} and \texttt{isCA3\_extend\_bt} (\resultref{Proposition}{prop:residual}). Even our largest certificates—$\CA(879; 3, 129, 6)$ ($4.59 \times 10^6$ witness rows), $\CA(538; 3, 158, 5)$ ($3.70 \times 10^6$ rows), and $\CA(1138; 3, 97, 7)$ ($3.15 \times 10^6$ rows), together with the strength-$4$ array $\CA(379; 4, 40, 3)$ ($1.22 \times 10^6$ rows)—compile cleanly under pure kernel \texttt{decide} with zero \texttt{sorry}, zero \texttt{native\_decide}, and strictly \texttt{[propext, Classical.choice, Quot.sound]}, as confirmed together in \texttt{MasterAudit45.lean}.
+
+\section{Contributions and use of artificial intelligence}
+
+Jacob Budnitz selected covering array upper bounds as a target domain, directed the empirical triage of candidate tables and the sequential pursuit of high-redundancy cliffs, established the pure-kernel Lean~4 verification standard and local CPU allocation cap, and reviewed the resulting submission package and manuscript. Google Gemini (Antigravity) audited the live \texttt{ca-tools} tables, open pull requests, and withdrawn-file registry; implemented the C++20 cliff-extension solver (\texttt{extend\_ca.cpp}) and ran the search waves on local Apple~M4~Max hardware; authored the bit-packed Lean~4.37.1 verifiers and all twenty-six certified array modules; assembled the \texttt{ca-tools} submission bundle; and drafted this manuscript.
+
+\begin{thebibliography}{10}
+
+\bibitem{CGMC2003}
+M.~B.~Cohen, P.~B.~Gibbons, W.~B.~Mugridge, and C.~J.~Colbourn, \emph{Constructing test suites for interaction testing}, Proc. 25th Int. Conf. Software Engineering (ICSE 2003), IEEE, 2003, pp.~38--48.
+
+\bibitem{Colbourn2010}
+C.~J.~Colbourn, \emph{Covering arrays from cyclotomy}, Des. Codes Cryptogr. \textbf{55} (2010), 201--219.
+
+\bibitem{CT2013}
+C.~J.~Colbourn and J.~Torres-Jimenez, \emph{Profiles of covering arrays of strength two}, J. Algorithms Comput. \textbf{44} (2013), 31--59.
+
+\bibitem{NCK2013}
+P.~Nayeri, C.~J.~Colbourn, and G.~Konjevod, \emph{Randomized post-optimization of covering arrays}, European J. Combin. \textbf{34} (2013), 91--103.
+
+\bibitem{Nurmela2004}
+K.~J.~Nurmela, \emph{Upper bounds for covering arrays by tabu search}, Discrete Appl. Math. \textbf{138} (2004), 143--152.
+
+\bibitem{SMC2006}
+G.~B.~Sherwood, S.~S.~Martirosyan, and C.~J.~Colbourn, \emph{Covering arrays of higher strength from permutation vectors}, J. Combin. Des. \textbf{14} (2006), 202--213.
+
+\bibitem{Smolen2026}
+C.~Smolen, \emph{\texttt{ca-tools}: a maintained table of covering arrays}, \url{https://coveringarraytools.org/} and \href{https://doi.org/10.5281/zenodo.24168008}{doi:10.5281/zenodo.24168008}, live table and pull requests audited December 25, 2026.
+
+\bibitem{CAEX2021}
+J.~Torres-Jimenez, B.~Acevedo-Juarez, and H.~Avila-George, \emph{Covering array EXtender}, Appl. Math. Comput. \textbf{402} (2021), 126122.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,369 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\definecolor{PlotNavy}{HTML}{1B4965}
+\definecolor{PlotSlate}{HTML}{5C677D}
+\definecolor{PlotMuted}{HTML}{8D99AE}
+\definecolor{PlotAccent}{HTML}{C1121F}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{\LARGE\bfseries Degree--Diameter Bounds from\\Non-Abelian Semidirect-Product\\Cayley Graphs}
+\author{Jacob Budnitz}
+\date{December 25, 2026}
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+
+\begin{document}
+\setlength{\footskip}{30pt}
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+
+\begin{abstract}
+We construct seventeen explicit undirected Cayley graphs over non-abelian semidirect products $\Z_a \rtimes_r \Z_b$ that improve standing lower bounds in the degree--diameter problem across diameters $D = 2$ and $D = 3$. At diameter $D = 3$, eleven constructions improve the Cayley graph lower bound $n_C(\Delta, 3)$ for every consecutive degree $\Delta \in \{10, 11, \dots, 20\}$. Four of these graphs also exceed the largest previously known undirected graphs of any kind: we establish $n(14,3) \ge 981$ (improving the standing bound $916$ by $65$), $n(18,3) \ge 1791$ (improving $1620$ by $171$, with girth $5$), $n(19,3) \ge 1870$ (improving $1638$ by $232$), and $n(20,3) \ge 2223$ (improving $1958$ by $265$, with girth $5$). At diameter $D = 2$, six constructions improve the CombinatoricsWiki Cayley graph table at degrees $\Delta \in \{18, 19, 20, 26, 27, 36\}$, reaching order $240$ at degree $19$ ($66.30\%$ of the Moore bound) and order $728$ at degree $36$. Every group law, generating set, regularity condition, non-abelianity witness, and all-pairs distance bound is formally verified in Lean~4.37.1 using only the three standard axioms and no external library dependencies.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{Introduction}
+
+For integers $\Delta \ge 3$ and $D \ge 2$, the \emph{degree--diameter problem} asks for the largest possible order $n(\Delta, D)$ of a simple, finite, undirected graph having maximum degree at most $\Delta$ and diameter at most $D$. Counting vertices by distance from a fixed root yields the classical Moore bound~\cite{HoSi60},
+\[
+  M(\Delta, D) = 1 + \Delta \sum_{i=0}^{D-1} (\Delta - 1)^i = \frac{\Delta(\Delta - 1)^D - 2}{\Delta - 2}.
+\]
+Because Moore graphs are exceedingly rare—for $D \ge 2$ and $\Delta \ge 3$ they can exist only at $D = 2$ and $\Delta \in \{3, 7, 57\}$—progress on $n(\Delta, D)$ relies on explicit algebraic, geometric, and computational constructions~\cite{MiSi13}.
+
+Let $n_C(\Delta, D)$ denote the corresponding maximum order among undirected Cayley graphs $\Cay(G, S)$ of finite groups $G$ with inverse-closed generating sets $S \subseteq G \setminus \{1\}$ of size $|S| = \Delta$. Clearly $n_C(\Delta, D) \le n(\Delta, D) \le M(\Delta, D)$. Non-abelian semidirect products of cyclic groups were introduced to the degree--diameter problem by Dinneen and Hafner~\cite{DH94} and Sampels~\cite{Sa97}, and later refined by Loz and \v{S}ir\'a\v{n}~\cite{LoSi06} and Comellas~\cite{Com25,Com26}. In the January~2026 update of the general $(\Delta, D)$ table~\cite{Com26}, semidirect-product Cayley graphs already hold record orders for many pairs with $D \ge 4$, whereas at diameter $D = 3$ the standing general records for $9 \le \Delta \le 18$ were held by non-Cayley compounding and polarity-duplication constructions such as G\'omez's graph $Q_8'd^+$ of order $916$ at $(\Delta, D) = (14, 3)$~\cite{Go09}.
+
+In this note we revisit semidirect products $\Z_a \rtimes_r \Z_b$ at diameters $D = 3$ and $D = 2$ using an isomorphism-deduplicated group enumeration and an L1-resident permutation-array simulated annealing search. The search produces seventeen improved Cayley graphs: an unbroken sweep of eleven consecutive degrees $\Delta = 10, 11, \dots, 20$ at diameter $3$, together with six improvements to the CombinatoricsWiki Cayley table at diameter $2$. In particular, at $(\Delta, D) = (14, 3), (18, 3), (19, 3)$, and $(20, 3)$, our Cayley graphs surpass the best known general graphs of any structure, raising $n(14, 3)$ from $916$ to $981$ after seventeen years and improving $n(18, 3)$, $n(19, 3)$, and $n(20, 3)$ by $171$, $232$, and $265$ vertices respectively. All seventeen constructions are fully specified in \resultref{Table}{tab:diam3} and \resultref{Table}{tab:diam2} and machine-checked from first principles in Lean~4.37.1.
+
+\section{Semidirect products and Cayley graphs}
+
+\begin{definition}\label{def:semidirect}
+Let $a, b > 1$ and $r \in \Z$ satisfy $r^b \equiv 1 \pmod{a}$. The \emph{semidirect product} $G(a, r, b) = \Z_a \rtimes_r \Z_b$ is the set $\Z_a \times \Z_b$ of order $N = ab$ equipped with the binary operation
+\[
+  (x_1, y_1) \cdot (x_2, y_2) = \bigl((x_1 + r^{y_1} x_2) \bmod a,\ (y_1 + y_2) \bmod b\bigr).
+\]
+For an integer-encoded representation, we identify $(x, y) \in \{0, \dots, a-1\} \times \{0, \dots, b-1\}$ with $u = xb + y \in \{0, \dots, ab-1\}$. When $S \subseteq G(a, r, b) \setminus \{(0,0)\}$ satisfies $S = S^{-1}$ and $|S| = \Delta$, the \emph{Cayley graph} $\Cay(G(a, r, b), S)$ has vertex set $G(a, r, b)$ and undirected edges $\{u, u \cdot s\}$ for $u \in G(a, r, b)$ and $s \in S$.
+\end{definition}
+
+In the convention of \resultref{Definition}{def:semidirect}, the identity element is $(0, 0)$ (encoded as $0$), and the inverse of $(x, y)$ is
+\[
+  (x, y)^{-1} = \bigl((-x \, r^{(-y) \bmod b}) \bmod a,\ (-y) \bmod b\bigr).
+\]
+To align with Comellas's tables~\cite{Com25,Com26}, we display compact generator pairs in the order $[y, x]$ with $y \in \Z_b$ and $x \in \Z_a$, where each displayed entry $[y, x]$ contributes $\{g, g^{-1}\}$ to $S$ (a single element if $g = g^{-1}$ is an involution, and a pair of distinct elements otherwise).
+
+\begin{proposition}\label{prop:isom}
+Let $a, b > 1$ and let $r_1, r_2 \in (\Z/a\Z)^\times$ satisfy $r_1^b \equiv r_2^b \equiv 1 \pmod{a}$.
+\begin{enumerate}
+  \item $G(a, r_1, b)$ is a finite group of order $ab$, and it is non-abelian if and only if $r_1 \not\equiv 1 \pmod{a}$.
+  \item If $\langle r_1 \rangle = \langle r_2 \rangle$ as subgroups of $(\Z/a\Z)^\times$, then $G(a, r_1, b) \cong G(a, r_2, b)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), associativity follows directly from $r_1^{y_1 + y_2 \bmod b} \equiv r_1^{y_1} r_1^{y_2} \pmod{a}$, which holds because $r_1^b \equiv 1 \pmod{a}$. The element $(0,0)$ is a two-sided identity and the formula for $(x,y)^{-1}$ above satisfies $(x,y)(x,y)^{-1} = (x,y)^{-1}(x,y) = (0,0)$. Moreover, $(1,0)\cdot(0,1) = (1,1)$ while $(0,1)\cdot(1,0) = (r_1 \bmod a, 1)$, so the group is non-abelian whenever $r_1 \not\equiv 1 \pmod{a}$; conversely, if $r_1 \equiv 1 \pmod{a}$ the group is the abelian direct product $\Z_a \times \Z_b$.
+
+For (2), let $m = |\langle r_1 \rangle| = |\langle r_2 \rangle|$. Then $m \mid b$ and $r_2 \equiv r_1^e \pmod{a}$ for some integer $e$ with $\gcd(e, m) = 1$. By the Chinese remainder theorem, there exists $e' \in \Z$ satisfying $e' \equiv e \pmod{m}$ and $e' \equiv 1 \pmod{p}$ for every prime $p \mid b$ with $p \nmid m$; hence $\gcd(e', b) = 1$ and $r_1^{e'} \equiv r_1^e \equiv r_2 \pmod{a}$. Define $\varphi \colon G(a, r_2, b) \to G(a, r_1, b)$ by $\varphi(x, y) = (x,\ e'y \bmod b)$. Since $\gcd(e', b) = 1$, $\varphi$ is bijective, and
+\begin{align*}
+  \varphi\bigl((x_1, y_1) \cdot_{r_2} (x_2, y_2)\bigr)
+  &= \bigl((x_1 + r_2^{y_1} x_2) \bmod a,\ e'(y_1 + y_2) \bmod b\bigr) \\
+  &= \bigl((x_1 + r_1^{e' y_1} x_2) \bmod a,\ (e' y_1 + e' y_2) \bmod b\bigr) \\
+  &= \varphi(x_1, y_1) \cdot_{r_1} \varphi(x_2, y_2),
+\end{align*}
+so $\varphi$ is a group isomorphism.
+\end{proof}
+
+\resultref{Proposition}{prop:isom} implies that enumerating semidirect products of order $N = ab$ need only keep one representative $r$ per cyclic subgroup of $(\Z/a\Z)^\times$ whose order divides $b$. In practice, faithful centerless actions ($\ord_a(r) = b$ and $\gcd(r - 1, a) = 1$, especially Frobenius groups with prime or squarefree $a$) avoid small-subgroup bottlenecks and yield the strongest diameter bounds.
+
+\begin{lemma}\label{lem:vtrans}
+Let $G$ be a finite group with identity $1_G$ and let $S \subseteq G \setminus \{1_G\}$ be inverse-closed of size $\Delta$. Then $\Cay(G, S)$ is a simple, undirected, $\Delta$-regular graph. Moreover, if every $g \in G$ can be written as a product $s_1 s_2 \cdots s_\ell$ with $\ell \le D$ and $s_i \in S$, then $\diam(\Cay(G, S)) \le D$.
+\end{lemma}
+
+\begin{proof}
+Since $1_G \notin S$ and $S = S^{-1}$, the adjacency relation $v = u \cdot s$ ($s \in S$) is irreflexive and symmetric, and every vertex $u$ has exactly $|S| = \Delta$ distinct neighbors $\{u \cdot s : s \in S\}$. For any two vertices $u, v \in G$, set $g = u^{-1} v$ and write $g = s_1 \cdots s_\ell$ with $\ell \le D$ and $s_i \in S$. By associativity, the sequence $u_0 = u$, $u_i = u_{i-1} \cdot s_i$ is a walk of length $\ell \le D$ in $\Cay(G, S)$ from $u$ to $u \cdot (u^{-1} v) = v$.
+\end{proof}
+
+\section{Main results}
+
+Applying \resultref{Lemma}{lem:vtrans} to the explicit semidirect products and generating sets listed in \resultref{Table}{tab:diam3} and \resultref{Table}{tab:diam2} establishes the following three theorems.
+
+\begin{theorem}[Unrestricted diameter-$3$ lower bounds]\label{thm:general-d3}
+The maximum order $n(\Delta, 3)$ of an undirected graph of maximum degree $\Delta$ and diameter $3$ satisfies
+\[
+  n(14, 3) \ge 981, \qquad n(18, 3) \ge 1791, \qquad n(19, 3) \ge 1870, \qquad n(20, 3) \ge 2223.
+\]
+Each bound is attained by a vertex-transitive non-abelian Cayley graph $\Cay(\Z_a \rtimes_r \Z_b, S)$ specified in \resultref{Table}{tab:diam3}. In particular, the graphs at $(18, 3)$ and $(20, 3)$ have girth $5$.
+\end{theorem}
+
+Relative to the standing general $(\Delta, 3)$ table maintained by Comellas~\cite{Com26} and CombinatoricsWiki~\cite{CWiki}, \resultref{Theorem}{thm:general-d3} improves $n(14, 3)$ from $916$ (G\'omez~\cite{Go09}) to $981$ ($+65$), $n(18, 3)$ from $1620$ to $1791$ ($+171$), $n(19, 3)$ from $1638$ to $1870$ ($+232$), and $n(20, 3)$ from $1958$ to $2223$ ($+265$).
+
+\begin{theorem}[Diameter-$3$ Cayley lower bounds for $10 \le \Delta \le 20$]\label{thm:cayley-d3}
+For every degree $\Delta \in \{10, 11, \dots, 20\}$, the maximum order $n_C(\Delta, 3)$ of a $\Delta$-regular Cayley graph of diameter $3$ satisfies the lower bound in \resultref{Table}{tab:diam3}, improving all eleven consecutive entries in the standing Cayley table~\cite{CWiki} by margins ranging from $+14$ to $+281$ vertices.
+\end{theorem}
+
+\begin{theorem}[Diameter-$2$ Cayley lower bounds]\label{thm:cayley-d2}
+For degrees $\Delta \in \{18, 19, 20, 26, 27, 36\}$, the maximum order $n_C(\Delta, 2)$ of a $\Delta$-regular Cayley graph of diameter $2$ satisfies
+\[
+\begin{gathered}
+  n_C(18, 2) \ge 208, \qquad n_C(19, 2) \ge 240, \qquad n_C(20, 2) \ge 240, \\
+  n_C(26, 2) \ge 424, \qquad n_C(27, 2) \ge 432, \qquad n_C(36, 2) \ge 728,
+\end{gathered}
+\]
+as witnessed by the six non-abelian Cayley graphs in \resultref{Table}{tab:diam2}.
+\end{theorem}
+
+\begin{remark}[Scope of the diameter-$2$ bounds]\label{rem:d2-scope}
+Abas~\cite{Ab16} proved asymptotically that $n_C(\Delta, 2) > 0.684 \Delta^2$ for all $\Delta \ge 360{,}756$, while his explicit small-degree constructions~\cite{Ab17} populate the standing CombinatoricsWiki Cayley table ($200$ at $\Delta = 16\text{--}19$, $210$ at $\Delta = 20$, $392$ at $\Delta = 23\text{--}27$, $648$ at $\Delta = 31\text{--}36$). The six graphs of \resultref{Theorem}{thm:cayley-d2} strictly exceed those small-degree Cayley table entries; at diameter $2$, unrestricted non-Cayley graphs derived from polarities of projective planes remain larger (for example $n(18, 2) \ge 307$). Note also that our $(19, 2)$ graph on $\Z_5 \rtimes_2 \Z_{48}$ already attains order $240$ ($66.30\%$ of the Moore bound) at degree $19$, while our $(20, 2)$ graph exhibits a distinct involution-free Cayley witness on $\Z_5 \rtimes_3 \Z_{48}$ of the same order.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.95cm, y=0.00225cm]
+  % Axes
+  \draw[thick, color=black!80] (9.5, 0) -- (20.6, 0);
+  \draw[thick, color=black!80] (9.5, 0) -- (9.5, 2450);
+  % Horizontal gridlines and y-ticks
+  \foreach \y in {500, 1000, 1500, 2000} {
+    \draw[color=black!12, thin] (9.5, \y) -- (20.5, \y);
+    \draw[color=black!80] (9.42, \y) -- (9.5, \y);
+    \node[left, font=\footnotesize] at (9.38, \y) {\y};
+  }
+  \node[left, font=\footnotesize] at (9.38, 0) {0};
+  % X-ticks
+  \foreach \d in {10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20} {
+    \draw[color=black!80] (\d, 0) -- (\d, -45);
+    \node[below, font=\footnotesize] at (\d, -55) {\d};
+  }
+  \node[below, font=\small] at (15.0, -210) {Degree $\Delta$ (Diameter $D = 3$)};
+  \node[rotate=90, above, font=\small] at (8.35, 1200) {Graph order $N$};
+
+  % Previous Cayley curve (dashed slate)
+  \draw[thick, dashed, color=PlotMuted]
+    (10,406) -- (11,486) -- (12,605) -- (13,680) -- (14,873) --
+    (15,972) -- (16,1155) -- (17,1260) -- (18,1510) -- (19,1638) -- (20,1958);
+  \foreach \p in {(10,406),(11,486),(12,605),(13,680),(14,873),(15,972),(16,1155),(17,1260),(18,1510),(19,1638),(20,1958)} {
+    \fill[PlotMuted] \p circle (1.8pt);
+  }
+
+  % Previous Unrestricted General curve (solid slate)
+  \draw[thick, color=PlotSlate]
+    (10,650) -- (11,715) -- (12,786) -- (13,856) -- (14,916) --
+    (15,1215) -- (16,1600) -- (17,1610) -- (18,1620) -- (19,1638) -- (20,1958);
+  \foreach \p in {(10,650),(11,715),(12,786),(13,856),(14,916),(15,1215),(16,1600),(17,1610),(18,1620),(19,1638),(20,1958)} {
+    \draw[fill=white, draw=PlotSlate, thick] \p circle (2.0pt);
+  }
+
+  % New Cayley curve (bold ResultBlue)
+  \draw[very thick, color=ResultBlue]
+    (10,420) -- (11,506) -- (12,657) -- (13,756) -- (14,981) --
+    (15,1050) -- (16,1281) -- (17,1456) -- (18,1791) -- (19,1870) -- (20,2223);
+  \foreach \p in {(10,420),(11,506),(12,657),(13,756),(15,1050),(16,1281),(17,1456)} {
+    \fill[ResultBlue] \p circle (2.3pt);
+  }
+
+  % Highlight the 4 unrestricted all-graphs records in PlotAccent
+  \foreach \p/\lbl/\off in {
+    (14,981)/981/140,
+    (18,1791)/1791/130,
+    (19,1870)/1870/-145,
+    (20,2223)/2223/125} {
+    \fill[PlotAccent] \p circle (2.9pt);
+  }
+  \node[above, font=\scriptsize\bfseries, color=PlotAccent] at (14, 1020) {981};
+  \node[above left, font=\scriptsize\bfseries, color=PlotAccent] at (17.95, 1815) {1791};
+  \node[above left, font=\scriptsize\bfseries, color=PlotAccent] at (19.0, 1915) {1870};
+  \node[above, font=\scriptsize\bfseries, color=PlotAccent] at (20, 2260) {2223};
+
+  % Legend box
+  \draw[fill=white, draw=black!25, rounded corners=1pt] (9.9, 1730) rectangle (14.75, 2380);
+  \draw[very thick, color=ResultBlue] (10.15, 2260) -- (10.75, 2260);
+  \fill[PlotAccent] (10.45, 2260) circle (2.5pt);
+  \node[right, font=\scriptsize] at (10.85, 2260) {New Cayley (red: beats general)};
+  \draw[thick, color=PlotSlate] (10.15, 2060) -- (10.75, 2060);
+  \draw[fill=white, draw=PlotSlate, thick] (10.45, 2060) circle (1.9pt);
+  \node[right, font=\scriptsize] at (10.85, 2060) {Prev. general record $n(\Delta, 3)$};
+  \draw[thick, dashed, color=PlotMuted] (10.15, 1860) -- (10.75, 1860);
+  \fill[PlotMuted] (10.45, 1860) circle (1.8pt);
+  \node[right, font=\scriptsize] at (10.85, 1860) {Prev. Cayley record $n_C(\Delta, 3)$};
+\end{tikzpicture}
+\caption{Comparison of standing diameter-$3$ lower bounds across degrees $\Delta \in \{10, \dots, 20\}$. Our non-abelian Cayley graphs (blue) improve every standing Cayley bound and cross above the unrestricted general curve at $\Delta = 14, 18, 19, 20$ (red).}
+\label{fig:d3-compare}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}rrrrrrlrrp{5.55cm}@{}}
+\toprule
+$\Delta$ & $N$ & \% $M$ & Prev.\,$C$ & Prev.\,$G$ & $g$ & Group $\Z_a \rtimes_r \Z_b$ & Inv. & Avg.\,$d$ & Generators $[y, x]$ (Comellas order) \\
+\midrule
+10 & 420 & 46.10 & 406 & 650 & 5 & $\Z_{35} \rtimes_{2} \Z_{12}$ & 0 & 2.7375 & $[1,0]$, $[1,1]$, $[0,5]$, $[5,8]$, $[11,21]$ \\
+11 & 506 & 41.41 & 486 & 715 & 4 & $\Z_{23} \rtimes_{5} \Z_{22}$ & 3 & 2.7426 & $[2,1]$, $[4,2]$, $[15,6]$, $[3,10]$, $[11,13]$, $[11,19]$, $[11,22]$ \\
+12 & 657 & 41.14 & 605 & 786 & 5 & $\Z_{73} \rtimes_{8} \Z_{9}$ & 0 & 2.7622 & $[2,10]$, $[4,11]$, $[8,21]$, $[1,47]$, $[7,55]$, $[8,56]$ \\
+13 & 756 & 37.02 & 680 & 856 & 5 & $\Z_{126} \rtimes_{11} \Z_{6}$ & 1 & 2.7589 & $[3,7]$, $[2,8]$, $[4,17]$, $[2,19]$, $[3,41]$, $[5,70]$, $[2,87]$ \\
+\textbf{14} & \textbf{981} & 38.28 & 873 & \textbf{916} & 3 & $\Z_{109} \rtimes_{45} \Z_{9}$ & 0 & 2.7918 & $[2,1]$, $[7,2]$, $[4,18]$, $[5,68]$, $[1,73]$, $[7,78]$, $[1,85]$ \\
+15 & 1050 & 33.16 & 972 & 1215 & 4 & $\Z_{175} \rtimes_{74} \Z_{6}$ & 1 & 2.7750 & $[1,4]$, $[4,9]$, $[3,27]$, $[4,33]$, $[0,54]$, $[3,56]$, $[5,95]$, $[2,153]$ \\
+16 & 1281 & 33.21 & 1155 & 1600 & 5 & $\Z_{61} \rtimes_{13} \Z_{21}$ & 0 & 2.7875 & $[10,2]$, $[5,8]$, $[16,8]$, $[20,11]$, $[13,12]$, $[20,12]$, $[2,33]$, $[4,34]$ \\
+17 & 1456 & 31.37 & 1260 & 1610 & 4 & $\Z_{364} \rtimes_{83} \Z_{4}$ & 1 & 2.7993 & $[3,7]$, $[2,28]$, $[3,93]$, $[3,150]$, $[2,160]$, $[2,228]$, $[1,235]$, $[1,260]$, $[2,268]$ \\
+\textbf{18} & \textbf{1791} & 32.40 & 1510 & \textbf{1620} & 5 & $\Z_{199} \rtimes_{92} \Z_{9}$ & 0 & 2.8089 & $[4,0]$, $[7,1]$, $[4,18]$, $[4,24]$, $[7,27]$, $[1,46]$, $[7,115]$, $[7,132]$, $[4,139]$ \\
+\textbf{19} & \textbf{1870} & 28.69 & 1638 & \textbf{1638} & 4 & $\Z_{187} \rtimes_{16} \Z_{10}$ & 1 & 2.8052 & $[3,5]$, $[6,38]$, $[0,40]$, $[3,52]$, $[4,52]$, $[3,55]$, $[9,60]$, $[5,88]$, $[8,109]$, $[3,143]$ \\
+\textbf{20} & \textbf{2223} & 29.17 & 1958 & \textbf{1958} & 5 & $\Z_{247} \rtimes_{68} \Z_{9}$ & 0 & 2.8110 & $[1,3]$, $[7,23]$, $[4,41]$, $[8,49]$, $[4,55]$, $[2,62]$, $[8,88]$, $[8,99]$, $[2,117]$, $[8,182]$ \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{Eleven formally verified diameter-$3$ non-abelian Cayley graphs ($\Delta = 10, \dots, 20$). Bold rows improve the unrestricted general $(\Delta, 3)$ table. Columns give Moore-bound percentage, standing Cayley and general records, girth $g$, involution count, average distance, and generator representatives $[y, x]$ ($S$ is their union with inverses).}
+\label{tab:diam3}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}rrrrrlrrp{6.65cm}@{}}
+\toprule
+$\Delta$ & $N$ & \% $M$ & Prev.\,$C$ & $g$ & Group $\Z_a \rtimes_r \Z_b$ & Inv. & Avg.\,$d$ & Generators $[y, x]$ (Comellas order) \\
+\midrule
+18 & 208 & 64.00 & 200 & 3 & $\Z_{13} \rtimes_{5} \Z_{16}$ & 0 & 1.9130 & $[5,1]$, $[13,2]$, $[2,4]$, $[5,4]$, $[6,4]$, $[9,5]$, $[5,7]$, $[15,8]$, $[9,10]$ \\
+19 & 240 & 66.30 & 200 & 3 & $\Z_{5} \rtimes_{2} \Z_{48}$ & 1 & 1.9205 & $[15,0]$, $[24,0]$, $[23,1]$, $[24,1]$, $[35,1]$, $[0,2]$, $[3,3]$, $[7,3]$, $[19,3]$, $[27,3]$ \\
+20 & 240 & 59.85 & 210 & 3 & $\Z_{5} \rtimes_{3} \Z_{48}$ & 0 & 1.9163 & $[0,1]$, $[6,1]$, $[11,1]$, $[12,1]$, $[27,1]$, $[33,1]$, $[35,1]$, $[39,1]$, $[5,3]$, $[29,3]$ \\
+26 & 424 & 62.63 & 392 & 3 & $\Z_{53} \rtimes_{23} \Z_{8}$ & 0 & 1.9385 & $[2,1]$, $[5,3]$, $[5,6]$, $[7,8]$, $[3,14]$, $[5,16]$, $[5,17]$, $[1,18]$, $[3,24]$, $[3,26]$, $[2,40]$, $[2,45]$, $[2,49]$ \\
+27 & 432 & 59.18 & 392 & 3 & $\Z_{72} \rtimes_{5} \Z_{6}$ & 3 & 1.9374 & $[0,1]$, $[4,5]$, $[3,7]$, $[3,13]$, $[1,20]$, $[3,20]$, $[5,22]$, $[3,28]$, $[3,32]$, $[5,32]$, $[0,33]$, $[4,33]$, $[0,35]$, $[3,37]$, $[2,59]$ \\
+36 & 728 & 56.13 & 648 & 3 & $\Z_{13} \rtimes_{5} \Z_{56}$ & 0 & 1.9505 & $[7,0]$, $[25,0]$, $[19,1]$, $[0,2]$, $[5,2]$, $[21,2]$, $[29,2]$, $[0,4]$, $[1,4]$, $[13,4]$, $[0,5]$, $[9,5]$, $[41,5]$, $[45,5]$, $[39,6]$, $[33,7]$, $[25,10]$, $[53,10]$ \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{Six formally verified diameter-$2$ non-abelian Cayley graphs improving the standing CombinatoricsWiki Cayley table~\cite{CWiki}.}
+\label{tab:diam2}
+\end{table}
+
+\section{Computational search and Lean~4 formal verification}
+
+For each candidate order $N$, our C++20 solver enumerates all factorizations $N = ab$ ($b \ge 2$, $a \ge 3$), deduplicates cyclic subgroups $\langle r \rangle \le (\Z/a\Z)^\times$ of order dividing $b$ per \resultref{Proposition}{prop:isom}, and ranks groups by faithfulness ($\ord_a(r) = b$), trivial center ($\gcd(r-1, a) = 1$), and Frobenius action. Rather than materializing an $N \times N$ multiplication table, each search thread stores right-multiplication by the current generators $S = \{s_1, \dots, s_\Delta\}$ as $\Delta$ L1-resident permutation arrays rebuilt in $O(N)$ without division on every proposed swap. For diameter $D = 2$, exact coverage counts are maintained incrementally in $O(\Delta)$ per swap; for $D = 3$, 64-bit bitset frontier expansion evaluates the number of uncovered vertices in microseconds. Following the pattern observed across Comellas's semidirect-product records~\cite{Com25,Com26}, three-quarters of worker threads fix the involution count to its minimum parity value $\Delta \bmod 2$ to maximize branching factor.
+
+Every claimed graph in \resultref{Theorem}{thm:general-d3}, \resultref{Theorem}{thm:cayley-d3}, and \resultref{Theorem}{thm:cayley-d2} is verified twice independently: first by a standalone Python breadth-first search checking group axioms, exact diameter, girth, and average distance; and second by a formal machine-checked proof in Lean~4.37.1 Core without Mathlib. In the Lean kernel library (\texttt{CayleySoundVerifier.lean} and \texttt{CayleyFastVerifier.lean}), we prove associativity, two-sided identity, two-sided inverses, and left-translation equivariance of walks for \texttt{sdMul a r b}, followed by a soundness theorem \texttt{verifyCayleyCertList\_sound} establishing that a single $O(N)$ linear pass over a witness list of $N$ words $w_v \in S^{\le D}$ evaluating to $v = 0, \dots, N-1$ implies all-pairs reachability within distance $D$ by \resultref{Lemma}{lem:vtrans}. All seventeen certificate theorems compile cleanly via pure kernel \texttt{decide} (no \texttt{sorry}, no \texttt{admit}, no \texttt{native\_decide}, and no \texttt{Lean.trustCompiler}), with each theorem's axiom footprint audited in \texttt{MasterAudit45.lean} to depend strictly on \texttt{[propext, Classical.choice, Quot.sound]}. Even the $2223$-vertex $(20,3)$ certificate checks in $1.58$ seconds on a single core.
+
+\section{Contributions and use of artificial intelligence}
+
+Jacob Budnitz selected the degree--diameter problem as a target for explicit record improvement, directed the sequential prioritization of candidate families, set the formal verification requirement (pure-kernel Lean~4 with only standard axioms), constrained local resource allocation, and reviewed the resulting constructions and manuscript. Google Gemini (Antigravity) audited the live CombinatoricsWiki tables and Comellas's January~2026 preprint, implemented the isomorphism-deduplicated C++20 permutation-array search engine, executed the computational sweeps on local Apple~M4~Max hardware, authored the standalone Lean~4.37.1 soundness kernel and all seventeen verified certificates, compiled the adjacency-list and generator bundles, and drafted this manuscript.
+
+\begin{thebibliography}{10}
+
+\bibitem{Ab16}
+M.~Abas, \emph{Cayley graphs of diameter two with order greater than $0.684$ of the Moore bound for any degree}, European J. Combin. \textbf{57} (2016), 109--120.
+
+\bibitem{Ab17}
+M.~Abas, \emph{Large networks of diameter two based on Cayley graphs}, in Cybernetics and Mathematics Applications in Intelligent Systems (CSOC 2017), Adv. Intell. Syst. Comput. \textbf{574}, Springer, 2017, pp.~225--233.
+
+\bibitem{Com25}
+F.~Comellas, \emph{New results on the degree-diameter problem for undirected graphs}, Electron. J. Graph Theory Appl. \textbf{13} (2025), no.~1, 211--215.
+
+\bibitem{Com26}
+F.~Comellas, \emph{Table of large graphs with given degree and diameter}, arXiv:2406.18994 (revised January 2026); accompanying dataset Mendeley Data V11 (2026), \href{https://doi.org/10.17632/d75dzbjd4k.11}{doi:10.17632/d75dzbjd4k.11}.
+
+\bibitem{CWiki}
+CombinatoricsWiki, \emph{The Degree Diameter Problem for General Graphs} and \emph{The Degree Diameter Problem for Cayley Graphs}, \url{http://combinatoricswiki.org/}, accessed December 25, 2026.
+
+\bibitem{DH94}
+M.~J.~Dinneen and P.~Hafner, \emph{New results for the degree/diameter problem}, Networks \textbf{24} (1994), 359--367.
+
+\bibitem{Go09}
+J.~G\'omez, \emph{Some new large $(\Delta, 3)$-graphs}, Networks \textbf{53} (2009), 1--5.
+
+\bibitem{HoSi60}
+A.~J.~Hoffman and R.~R.~Singleton, \emph{On Moore graphs with diameters two and three}, IBM J. Res. Develop. \textbf{4} (1960), 497--504.
+
+\bibitem{LoSi06}
+E.~Loz and J.~\v{S}ir\'a\v{n}, \emph{New record graphs in the degree-diameter problem}, Australas. J. Combin. \textbf{41} (2008), 63--80.
+
+\bibitem{MiSi13}
+M.~Miller and J.~\v{S}ir\'a\v{n}, \emph{Moore graphs and beyond: a survey of the degree/diameter problem}, Electron. J. Combin. \textbf{DS14} (2013), 2nd ed., 92~pp.
+
+\bibitem{Sa97}
+M.~Sampels, \emph{Large networks with small diameter}, in Graph-Theoretic Concepts in Computer Science (WG '97), Lecture Notes in Comput. Sci. \textbf{1335}, Springer, 1997, pp.~288--302.
+
+\end{thebibliography}
+
+\end{document}
